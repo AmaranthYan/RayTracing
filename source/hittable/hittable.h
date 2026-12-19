@@ -64,7 +64,7 @@ public:
 
 	static __forceinline void calc_uv(const vec3& unit, double& u, double& v)
 	{
-		auto theta = acos(-unit.y);
+		auto theta = acos(std::max(-1.0, std::min(1.0, -unit.y)));
 		auto phi = atan2(-unit.z, unit.x) + M_PI; // atan2(a, b) = atan2(-a, -b) + pi
 		u = phi / (2.0 * M_PI);
 		v = theta / M_PI;
@@ -193,7 +193,8 @@ template<unsigned AXIS>
 double aligned_rectangle<AXIS>::pdf(const vec3& p, const vec3& dir, double tm) const
 {
 	hit_result res;
-	if (!this->hit(ray(p, dir, tm), ray::epsilon, std::numeric_limits<double>::infinity(), res))
+	const ray sample(p, dir, tm);
+	if (!this->hit(sample, sample.min_t(), std::numeric_limits<double>::infinity(), res))
 	{
 		return 0.0;
 	}

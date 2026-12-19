@@ -36,7 +36,7 @@ bool sphere::hit(const ray& r, double t_min, double t_max, hit_result& res) cons
 	{
 		res.frac = t;
 		res.pos = r.pos(t);
-		res.norm = (res.pos - this->cent) / this->rad;
+		res.norm = (res.pos - this->center(r.tm())) / this->rad;
 		sphere::calc_uv(res.norm, res.u, res.v);
 		res.mat = this->mat;
 		return true;
@@ -44,14 +44,21 @@ bool sphere::hit(const ray& r, double t_min, double t_max, hit_result& res) cons
 	return false;
 }
 
-__forceinline vec3 random_to_sphere(double rad, double dist_sqr)
+// Rationalizing 1 - cos(theta) avoids cancellation for distant spheres.
+static double cone_height(double radius_sqr, double dist_sqr)
+{
+	const double ratio = radius_sqr / dist_sqr;
+	return ratio / (1.0 + sqrt(1.0 - ratio));
+}
+
+static vec3 random_to_sphere(double height)
 {
 	auto r1 = drand();
 	auto r2 = drand();
 	
 	auto phi = 2.0 * M_PI * r1;
-	auto cos_theta = 1.0 + r2 * (sqrt(1.0 - rad * rad / dist_sqr) - 1.0);
-	auto sin_theta = sqrt(1.0 - cos_theta * cos_theta);
+	auto cos_theta = 1.0 - r2 * height;
+	auto sin_theta = sqrt(r2 * height * (1.0 + cos_theta));
 	return vec3
 	{
 		cos(phi) * sin_theta,
@@ -62,23 +69,25 @@ __forceinline vec3 random_to_sphere(double rad, double dist_sqr)
 
 double sphere::pdf(const vec3& p, const vec3& dir, double tm) const
 {
-	hit_result res;
-	if (!this->hit(ray(p, dir, tm), ray::epsilon, std::numeric_limits<double>::infinity(), res))
-	{
+	const vec3 axis = center(tm) - p;
+	const double d2 = axis.length_sqr();
+	const double r2 = rad * rad;
+	if (d2 < r2 || r2 == 0.0) return 1.0 / (4.0 * M_PI);
+
+	// On the surface the cone is exactly the inward-facing hemisphere.
+	const double projection = vec3::dot(axis, dir);
+	if (projection <= 0.0 || projection * projection < (d2 - r2) * dir.length_sqr())
 		return 0.0;
-	}
-	
-	auto dist = this->center(tm) - p;
-	auto cos_theta = sqrt(1.0 - this->rad * this->rad / dist.length_sqr());
-	auto solid_angle = 2.0 * M_PI * (1.0 - cos_theta);
-	return 1.0 / solid_angle;
+	return 1.0 / (2.0 * M_PI * cone_height(r2, d2));
 }
 
 vec3 sphere::random(const vec3& p, double tm) const
 {
-	auto dir = this->center(tm) - p;
-	onb ortho(dir);
-	return ortho.local(random_to_sphere(this->rad, dir.length_sqr()));
+	const vec3 axis = center(tm) - p;
+	const double d2 = axis.length_sqr();
+	const double r2 = rad * rad;
+	if (d2 < r2 || r2 == 0.0) return vec3::random_unit_vector();
+	return onb(axis).local(random_to_sphere(cone_height(r2, d2)));
 }
 
 bool moving_sphere::bounding_box(double tm0, double tm1, aabb& bbox) const
@@ -280,6 +289,8 @@ bool scale::hit(const ray& r, double t_min, double t_max, hit_result& res) const
 	if (this->entity->hit(scaled, t_min, t_max, res))
 	{
 		res.pos *= this->ratio;
+		if (!res.norm.near_zero())
+			res.norm = vec3::unit(res.norm * inv_ratio);
 		return true;
 	}
 	return false;
@@ -289,7 +300,9 @@ bool scale::bounding_box(double tm0, double tm1, aabb& bbox) const
 {
 	if (this->entity->bounding_box(tm0, tm1, bbox))
 	{
-		bbox = aabb(bbox.minimum * this->ratio, bbox.maximum * this->ratio);
+		const vec3 a = bbox.minimum * ratio;
+		const vec3 b = bbox.maximum * ratio;
+		bbox = aabb(vec3::vmin(a, b), vec3::vmax(a, b));
 		return true;
 	}
 	return false;
@@ -341,7 +354,7 @@ triangle::triangle(const std::shared_ptr<std::vector<vec3>>& vlist, int vidx[3],
 
 bool triangle::hit(const ray& r, double t_min, double t_max, hit_result& res) const
 {
-	// Möller-Trumbore algorithm
+	// Moeller-Trumbore algorithm
 	const vec3 d = r.dir(); // D
 	const vec3 t = r.ori() - this->vertex<0>(); // O - A
 	const vec3 e0 = this->edge<0, 1>(); // B - A
@@ -374,7 +387,8 @@ bool triangle::hit(const ray& r, double t_min, double t_max, hit_result& res) co
 
 		res.frac = t_hit;
 		res.pos = r.pos(res.frac);
-		res.norm = a * this->normal<0>() + b * this->normal<1>() + c * this->normal<2>();
+		const vec3 normal = a * this->normal<0>() + b * this->normal<1>() + c * this->normal<2>();
+		res.norm = vec3::unit(normal.near_zero() ? vec3::cross(e0, e1) : normal);
 		res.u = a * this->u<0>() + b * this->u<1>() + c * this->u<2>();
 		res.v = a * this->v<0>() + b * this->v<1>() + c * this->v<2>();
 		res.mat = this->mat;

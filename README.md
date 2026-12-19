@@ -45,4 +45,7 @@ The original random 3D vector generation in the books adopted a loop and retry s
 *  expendable threaded rendering and fixed-size thread buffer memory  
 A CPU worker thread pool designed for pixel-level rendering jobs that is scalable to maximize CPU core usage, with fixed yet adjustable memory consumption.
 *  simple model loading and triangle mesh support  
-A simple OBJ model file parser that supports limited OBJ data formats including vertices, normals and texture coordinates.
+The OBJ loader accepts triangular faces with positive or relative indices and optional normals and texture coordinates. Triangulate polygons before loading. The loader reports unsupported faces and invalid indices with their line numbers.
+
+## Regression checks
+Run `.\tests\run.ps1` from the repository root in a Visual Studio Developer PowerShell with the C++ tools installed. The script builds and runs the checks in a temporary directory. The mesh tests deliberately supply malformed files, so expect a few parser diagnostics before the success message.

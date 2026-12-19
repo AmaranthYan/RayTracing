@@ -2,7 +2,10 @@
 #define _CRT_SECURE_NO_WARNINGS 1
 
 #include <chrono>
+#include <fstream>
 #include <iostream>
+#include <stdexcept>
+#include <vector>
 #include "lib/stb_image_write.h"
 #include "3d/bvh.h"
 #include "camera.h"
@@ -27,8 +30,6 @@ double aspect_ratio = 1.0;
 unsigned image_width = 1200;
 unsigned image_height = static_cast<unsigned>(image_width / aspect_ratio);
 
-stbi_uc* out; // output uint8 array
-
 constexpr int samples_per_pixel = 1024;
 constexpr int max_depth = 50;
 #define USE_BVH
@@ -48,7 +49,7 @@ vec3 color(const ray& r, const std::shared_ptr<hittable>& world, const std::shar
 		return vec3(0.0, 0.0, 0.0);
 	}
 
-	if (!world->hit(r, ray::epsilon, std::numeric_limits<double>::infinity(), result))
+	if (!world->hit(r, r.min_t(), std::numeric_limits<double>::infinity(), result))
 	{
 		return background;
 	}
@@ -78,7 +79,7 @@ vec3 color(const ray& r, const std::shared_ptr<hittable>& world, const std::shar
 		auto proba = pdf->value(scatt.dir(), r.tm());
 
 		// avoid NaN caused by very low probability rays
-		if (proba > 0.0)
+		if (proba > 0.0 && std::isfinite(proba))
 		{
 			auto atten = result.mat->brdf_cos(r, result, scatt);
 			// early out if BRDF yields 0
@@ -241,13 +242,15 @@ void sah_bvh(shared_ptr<hittable_list>& world, shared_ptr<hittable_list>& lights
 {
 	cornell_box(world, lights);
 	
-#ifdef DEBUG_BVH
-	shared_ptr<hittable> bunny = make_shared<mesh>("assets/bunny.obj", nullptr);
+#ifndef DEBUG_BVH
+	std::cout << "Rendering the mesh without BVH colors. Define DEBUG_BVH to enable them.\n";
+#endif
+	auto white = make_shared<lambertian>(vec3(0.73, 0.73, 0.73));
+	shared_ptr<hittable> bunny = make_shared<mesh>("assets/bunny.obj", white);
 	bunny = make_shared<rotate>(bunny, vec3(0, 1, 0), 180);
 	bunny = make_shared<scale>(bunny, 120.0);
 	bunny = make_shared<translate>(bunny, vec3(225, 36, 275));
 	world->add_hittable(bunny);
-#endif // DEBUG_BVH
 }
 
 void glossy_material(shared_ptr<hittable_list>& world, shared_ptr<hittable_list>& lights)
@@ -306,18 +309,20 @@ void demo_scene(shared_ptr<hittable_list>& world, shared_ptr<hittable_list>& lig
 *  SIMD ray-AABB intersection(MSVC complier auto-vectorization is doing an excellent job, thought profiling shows hand-written SSEs run faster in Debug)
 */
 
-int main()
+int main() try
 {
 	std::shared_ptr<hittable> scene;
 	std::shared_ptr<hittable_list> world;
 	std::shared_ptr<hittable_list> lights;
 
-	switch (4)
+	switch (5)
 	{
 	case 0: // Ray Tracing in One Weekend
 		aspect_ratio = 3.0 / 2.0;
 		image_width = 1200;
 		image_height = static_cast<int>(image_width / aspect_ratio);
+		tm[0] = 0.0;
+		tm[1] = 1.0;
 
 		world = std::make_shared<hittable_list>(final_scene_part_1());
 		lights = nullptr;
@@ -327,7 +332,7 @@ int main()
 
 		scene = std::make_shared<bvh>(world->list, tm[0], tm[1]);
 #ifdef DEBUG_BVH
-		bvh::_debug_tint(std::dynamic_pointer_cast<bvh>(world), DEBUG_BVH_LEVEL);
+		bvh::_debug_tint(std::dynamic_pointer_cast<bvh>(scene), DEBUG_BVH_LEVEL);
 #endif
 
 		end = std::chrono::high_resolution_clock::now();
@@ -342,9 +347,6 @@ int main()
 		vfov = 20.0;
 		focus_dist = 10.0;
 		aperture = 0.1;
-
-		tm[0] = 0.0;
-		tm[1] = 1.0;
 
 		background = vec3(0.7, 0.8, 1.0);
 		// note that the actual background in book 1 depends on ray direction, use solid color here for simplicity		
@@ -432,7 +434,12 @@ int main()
 
 	}
 
-	out = static_cast<stbi_uc*>(malloc(image_width * image_height * 3 * sizeof(stbi_uc)));
+	// stb uses signed int lengths, including a filter byte for each scanline.
+	constexpr unsigned max_bytes = std::numeric_limits<int>::max();
+	if (!image_width || !image_height || image_width > (max_bytes - 1) / 3 ||
+		image_height > max_bytes / (image_width * 3 + 1))
+		throw std::length_error("Invalid PNG dimensions");
+	std::vector<stbi_uc> out(static_cast<size_t>(image_width) * image_height * 3);
 
 	camera cam(origin, lookat, vup, vfov, aspect_ratio, aperture, focus_dist);
 
@@ -440,7 +447,7 @@ int main()
 		begin = std::chrono::high_resolution_clock::now();
 
 		auto tracer = std::make_shared<parallel_tracer<cpu_cores>>(color, output);
-		tracer->render<samples_per_pixel, max_depth>(image_width, image_height, cam, scene, lights, tm[0], tm[1], out);
+		tracer->render<samples_per_pixel, max_depth>(image_width, image_height, cam, scene, lights, tm[0], tm[1], out.data());
 
 		end = std::chrono::high_resolution_clock::now();
 		delta = std::chrono::duration_cast<std::chrono::milliseconds>(end - begin);
@@ -448,17 +455,34 @@ int main()
 	}
 	
 	char output_file[64];
-	std::sprintf(output_file, "output/threaded_output_%d_%d_%d.png", image_width, image_height, samples_per_pixel);
+	std::snprintf(output_file, sizeof(output_file), "output/threaded_output_%u_%u_%d.png", image_width, image_height, samples_per_pixel);
 
 	{
 		begin = std::chrono::high_resolution_clock::now();
 
-		stbi_write_png(output_file, image_width, image_height, 3, out, image_width * 3);
+		// Check the actual write and close too. stb's file helper ignores both errors.
+		std::ofstream file(output_file, std::ios::binary);
+		auto write = [](void* context, void* bytes, int count)
+		{
+			static_cast<std::ofstream*>(context)->write(static_cast<const char*>(bytes), count);
+		};
+		const bool encoded = file && stbi_write_png_to_func(write, &file, image_width, image_height, 3, out.data(), image_width * 3);
+		file.close();
+		if (!encoded || !file)
+		{
+			std::cerr << "Failed to write " << output_file << std::endl;
+			return EXIT_FAILURE;
+		}
 
 		end = std::chrono::high_resolution_clock::now();
 		delta = std::chrono::duration_cast<std::chrono::milliseconds>(end - begin);
 		std::cout << "output " << delta.count() / 1000.0f << std::endl;
 	}
 
-	free(out);
+	return EXIT_SUCCESS;
+}
+catch (const std::exception& e)
+{
+	std::cerr << "Render failed: " << e.what() << std::endl;
+	return EXIT_FAILURE;
 }

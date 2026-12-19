@@ -20,10 +20,6 @@ vec3 glossy::brdf_cos(const ray& r, const hit_result& hit, const ray& scatt) con
 	{
 		const vec3 half = vec3::unit(view + incident);
 
-		const double vh = vec3::dot(view, half);
-		const double hn = vec3::dot(half, hit.norm);
-		const double ih = vec3::dot(incident, half);
-
 		const auto rough_metal_refract = this->roughness_metallic_refractive->sample(hit.u, hit.v, hit.pos);
 		const double rough = rough_metal_refract.r;
 		const double metal = rough_metal_refract.g;
@@ -36,7 +32,7 @@ vec3 glossy::brdf_cos(const ray& r, const hit_result& hit, const ray& scatt) con
 
 		const auto f = glossy::fresnel(view, half, refract, color, metal); // also ks
 		const auto d = glossy::distribution(half, hit.norm, aa);
-		const auto g = glossy::geometry(view, incident, half, aa);
+		const auto g = glossy::geometry(vn, in, aa);
 
 		// metallic surface doesn't diffuse light hence the (1.0 - metal)
 		const auto kd = vec3(1.0 - f.r, 1.0 - f.g, 1.0 - f.b) * (1.0 - metal);

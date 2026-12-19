@@ -11,15 +11,9 @@ vec3 checker_texture::sample(double u, double v, const vec3& pos) const
 	return (sign < 0 ? this->tex[1]->sample(u, v, pos) : this->tex[0]->sample(u, v, pos));
 }
 
-image_texture::image_texture(const char* file) : image_texture()
+image_texture::image_texture(const char* file)
 {
-	this->data = stbi_load(file, &this->width, &this->height, &this->channels, 0);
-	bytes_scanline = this->width * this->channels;
-}
-
-image_texture::~image_texture()
-{
-	STBI_FREE(this->data);
+	data.reset(stbi_load(file, &width, &height, nullptr, STBI_rgb), stbi_image_free);
 }
 
 vec3 image_texture::sample(double u, double v, const vec3& pos) const
@@ -37,7 +31,7 @@ vec3 image_texture::sample(double u, double v, const vec3& pos) const
 	size_t j = std::min(static_cast<int>(v * this->height), this->height - 1);
 
 	constexpr double color_scale = 1.0 / 255.0;
-	auto pixel = this->data + j * this->bytes_scanline + i * this->channels;
+	auto pixel = data.get() + (j * width + i) * STBI_rgb;
 	return vec3
 	{
 		pixel[0] * color_scale,

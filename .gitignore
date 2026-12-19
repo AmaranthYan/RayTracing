@@ -2,6 +2,10 @@
 /.vs/*
 /x64/*
 /Debug/*
+/Release/*
+/RayTracer/x64/
+/RayTracer/Debug/
+/RayTracer/Release/
 
 # Output Image
 /output/*

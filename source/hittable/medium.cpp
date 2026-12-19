@@ -1,42 +1,45 @@
 #include "medium.h"
 
-bool uniform_medium::hit(const ray& r, double t_min, double t_max, hit_result& res) const
+bool medium::hit(const ray& r, double t_min, double t_max, hit_result& res) const
 {
-	double t0 = t_min;
-	double t1 = t0 - ray::epsilon;
-	double inv_len = 1.0 / r.dir().length();
+	if (!boundary || max_density <= 0.0 || t_min >= t_max) return false;
 
-	double t_hit;
-	bool once = true;
+	const double step_scale = inv_density / r.dir().length();
+	constexpr double infinity = std::numeric_limits<double>::infinity();
+	double start = t_min;
+	double cursor = t_min;
+	hit_result crossing;
 
-	hit_result h;
-
-	while (this->boundary->hit(r, t1 + ray::epsilon, t_max, h))
+	// An exit beyond the closest surface still tells us that the ray was inside.
+	// If the first crossing is an exit, the occupied interval starts at t_min.
+	while (boundary->hit(r, cursor, infinity, crossing))
 	{
-		t1 = h.frac;
-		if (!vec3::is_back(r.dir(), h.norm))
+		if (vec3::is_back(r.dir(), crossing.norm))
 		{
-			t0 = h.frac;
-			continue;
+			const double end = std::min(t_max, crossing.frac);
+			// Exponential free paths are memoryless, so restart at each occupied interval.
+			double t = start;
+			for (;;)
+			{
+				t -= step_scale * std::log1p(-drand());
+				if (t >= end) break;
+
+				const vec3 pos = r.pos(t);
+				const double local_density = density(pos);
+				if (local_density >= max_density || local_density > drand() * max_density)
+				{
+					res = hit_result{};
+					res.frac = t;
+					res.pos = pos;
+					res.mat = phase;
+					return true;
+				}
+			}
 		}
 
-		if (once)
-		{
-			t_hit = -this->inv_density * log(1.0 - drand()) * inv_len;
-			once = false;
-		}
-
-		const double t_depth = t1 - t0;
-		if (t_hit < t_depth)
-		{
-			res.frac = t0 + t_hit;
-			res.pos = r.pos(res.frac);			
-			res.mat = this->phase;
-			return true;
-		}
-
-		t_hit -= t_depth;
+		if (crossing.frac >= t_max) break;
+		start = crossing.frac;
+		cursor = std::nextafter(crossing.frac, infinity);
 	}
-	
 	return false;
 }

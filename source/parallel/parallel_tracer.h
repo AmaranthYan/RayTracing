@@ -2,158 +2,129 @@
 
 #include <array>
 #include <atomic>
-#include "camera.h"
+#include <chrono>
+#include <iostream>
+#include <stdexcept>
+#include <thread>
+#include <vector>
+#include "../camera.h"
 #include "../hittable/hittable.h"
 
 template<unsigned THREADS, unsigned BUFFER = 32768>
 class parallel_tracer
 {
+	static_assert(THREADS > 0 && BUFFER > 0, "Rendering requires workers and buffer space");
+
 public:
 	using ray_shader = vec3(*)(const ray& r, const std::shared_ptr<hittable>& world, const std::shared_ptr<hittable>& lights, int depth);
 	using data_writer = void(*)(size_t pixel, vec3 color, void* data);
 
-	parallel_tracer(ray_shader trace_func, data_writer output_func) : batch_buffer{}, process_buffer{}, done_buffer{}, trace(trace_func), output(output_func) {}
+	parallel_tracer(ray_shader trace_func, data_writer output_func) : trace(trace_func), output(output_func) {}
 
 	template<unsigned SAMPLES, unsigned DEPTH>
-	void render(unsigned width, unsigned height, const camera& cam, const std::shared_ptr<hittable> world, const std::shared_ptr<hittable>& lights, double time0, double time1, void* out);
+	void render(unsigned width, unsigned height, const camera& cam, const std::shared_ptr<hittable>& world, const std::shared_ptr<hittable>& lights, double time0, double time1, void* out);
 
 private:
-	std::array<std::atomic<unsigned>, BUFFER> batch_buffer;
-	std::array<std::atomic<unsigned>, BUFFER> process_buffer;
-	std::array<std::atomic<unsigned>, BUFFER> done_buffer;
-	vec3 merge_buffer[THREADS * BUFFER]; // shared color buffer that all render threads write to
+	struct pixel_work
+	{
+		size_t index;
+		std::atomic<unsigned> claimed{ 0 };
+		std::atomic<unsigned> done{ 0 };
+		std::array<vec3, THREADS> sums;
+	};
 
 	ray_shader trace;
 	data_writer output;
 };
 
-
 template<unsigned THREADS, unsigned BUFFER>
 template<unsigned SAMPLES, unsigned DEPTH>
-void parallel_tracer<THREADS, BUFFER>::render(unsigned width, unsigned height, const camera& cam, const std::shared_ptr<hittable> world, const std::shared_ptr<hittable>& lights, double time0, double time1, void* out)
+void parallel_tracer<THREADS, BUFFER>::render(unsigned width, unsigned height, const camera& cam, const std::shared_ptr<hittable>& world, const std::shared_ptr<hittable>& lights, double time0, double time1, void* out)
 {
-	const unsigned data_size = width * height;
-	constexpr unsigned samples_per_thread = SAMPLES / THREADS;
-	
-	std::atomic<unsigned> completed(0);
+	static_assert(SAMPLES > 0, "At least one sample per pixel is required");
+	if (!width || !height) return;
+	if (width > std::numeric_limits<size_t>::max() / height)
+		throw std::overflow_error("Image dimensions overflow the pixel index");
+
+	const size_t pixels = static_cast<size_t>(width) * height;
+	constexpr unsigned jobs = SAMPLES < THREADS ? SAMPLES : THREADS;
+	constexpr unsigned retired = std::numeric_limits<unsigned>::max();
+
+	// Each frame starts with fresh counters and only as many slots as it can use.
+	std::vector<pixel_work> buffer(std::min<size_t>(pixels, BUFFER));
+	for (size_t i = 0; i < buffer.size(); ++i)
+		buffer[i].index = i;
 
 	auto render_pixel = [&]()
 	{
-		unsigned finished = 0;
-		while (finished < BUFFER)
+		size_t finished = 0;
+		while (finished < buffer.size())
 		{
 			finished = 0;
-			for (int i = 0; i < BUFFER; i++)
+			for (auto& pixel : buffer)
 			{
-				auto slot = process_buffer[i].load(std::memory_order::memory_order_acquire);
-
-				while (slot < THREADS && !process_buffer[i].compare_exchange_weak(slot, slot + 1, std::memory_order::memory_order_release));
-
-				if (slot < THREADS)
+				auto slot = pixel.claimed.load(std::memory_order_relaxed);
+				while (slot < jobs && !pixel.claimed.compare_exchange_weak(slot, slot + 1, std::memory_order_acquire)) {}
+				if (slot >= jobs)
 				{
-					auto k = batch_buffer[i].load(std::memory_order::memory_order_acquire);
-					auto index = k * BUFFER + i;
-
-					assert(index < data_size);
-					
-					auto w = index % width;
-					auto h = height - 1 - index / width;
-
-					// render pixel samples
-					vec3 col(0, 0, 0);
-					for (unsigned s = 0; s < samples_per_thread; s++)
-					{
-						double u = double(w + drand()) / width;
-						double v = double(h + drand()) / height;
-						ray r = cam.get_ray(u, v, time0, time1);
-						col += this->trace(r, world, lights, DEPTH);
-					}
-
-					// remove NaN components
-					if (col.r != col.r) { col.r = 0.0; }
-					if (col.g != col.g) { col.g = 0.0; }
-					if (col.b != col.b) { col.b = 0.0; }
-
-					col /= samples_per_thread;
-					merge_buffer[i * THREADS + slot] = col;
-
-					done_buffer[i].fetch_add(1, std::memory_order::memory_order_acq_rel);
-				}
-				else if (slot == UINT_MAX)
-				{
-					finished++;
-				}
-			}
-		}
-	};
-
-	auto average_color = [&]()
-	{
-		vec3 color_buffer[THREADS];
-
-		unsigned c = 0;
-		while (c < data_size)
-		{
-			for (int i = 0; i < BUFFER; i++)
-			{
-				auto finish = done_buffer[i].load(std::memory_order::memory_order_acquire);
-				if (finish < THREADS)
-				{
+					finished += slot == retired;
 					continue;
 				}
-				assert(finish == THREADS);
 
-				auto k = batch_buffer[i].fetch_add(1, std::memory_order_consume);
-				auto index = k * BUFFER + i;
-
-				memcpy_s(color_buffer, sizeof(color_buffer), merge_buffer + i * static_cast<uintptr_t>(THREADS), THREADS * sizeof(vec3));
-				done_buffer[i].store(0, std::memory_order_relaxed);
-				process_buffer[i].store(index + BUFFER < data_size ? 0 : UINT_MAX, std::memory_order_release); // release the merge buffer block to render threads
-
-				assert(index < data_size);
-
-				vec3 col(0, 0, 0);
-				for (int j = 0; j < THREADS; j++)
+				const auto x = pixel.index % width;
+				const auto y = height - 1 - pixel.index / width;
+				const unsigned count = SAMPLES / jobs + (slot < SAMPLES % jobs);
+				vec3 sum;
+				for (unsigned s = 0; s < count; ++s)
 				{
-					col += color_buffer[j];
+					double u = (x + drand()) / width;
+					double v = (y + drand()) / height;
+					auto sample = trace(cam.get_ray(u, v, time0, time1), world, lights, DEPTH);
+					for (int c = 0; c < 3; ++c)
+						if (std::isfinite(sample[c])) sum[c] += sample[c];
 				}
-				col /= THREADS;
 
-				// color in linear space
-				this->output(index, col, out);
-
-				c = completed.fetch_add(1, std::memory_order_release) + 1;
+				pixel.sums[slot] = sum;
+				pixel.done.fetch_add(1, std::memory_order_release);
 			}
 		}
 	};
 
-	auto print_progress = [&]()
-	{
-		char percent[8];
+	std::array<std::thread, THREADS> workers;
+	for (auto& worker : workers)
+		worker = std::thread(render_pixel);
 
-		unsigned c = 0;
-		while (c < data_size)
+	// Only this thread writes output. All jobs publish their sums before reuse.
+	size_t completed = 0;
+	auto last_report = std::chrono::steady_clock::now();
+	while (completed < pixels)
+	{
+		for (auto& pixel : buffer)
 		{
-			std::this_thread::sleep_for(std::chrono::seconds(1));
+			if (pixel.done.load(std::memory_order_acquire) != jobs) continue;
 
-			c = completed.load(std::memory_order_consume);
-			sprintf(percent, "%.2f", 100.f * c / data_size);
-			std::cout << "rendering progress " << percent << "%" << std::endl;
+			const size_t index = pixel.index;
+			vec3 sum;
+			for (unsigned slot = 0; slot < jobs; ++slot)
+				sum += pixel.sums[slot];
+
+			const bool more = pixels - index > buffer.size();
+			if (more) pixel.index += buffer.size();
+			pixel.done.store(0, std::memory_order_relaxed);
+			pixel.claimed.store(more ? 0 : retired, std::memory_order_release);
+
+			output(index, sum / SAMPLES, out);
+			++completed;
 		}
-	};
 
-	std::thread reporter(print_progress);
-	std::thread renderer[THREADS];
-	for (int i = 0; i < THREADS; i++)
-	{
-		renderer[i] = std::thread(render_pixel);
+		const auto now = std::chrono::steady_clock::now();
+		if (completed == pixels || now - last_report >= std::chrono::seconds(1))
+		{
+			std::cout << "rendering progress " << 100.0 * completed / pixels << "%" << std::endl;
+			last_report = now;
+		}
 	}
-	std::thread merger(average_color);
 
-	merger.join();
-	for (int i = 0; i < THREADS; i++)
-	{
-		renderer[i].join();
-	}
-	reporter.join();
+	for (auto& worker : workers)
+		worker.join();
 }

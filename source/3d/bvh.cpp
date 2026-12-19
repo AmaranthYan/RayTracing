@@ -11,7 +11,7 @@ bvh::bvh(const std::vector<std::shared_ptr<hittable>>& list, double tm0, double 
 
 	if (list.size() == 1)
 	{
-		this->child[0] = this->child[1] = list[0];
+		this->child[0] = list[0];
 		this->child[0]->bounding_box(time0, time1, this->box);
 		return;
 	}
@@ -122,10 +122,10 @@ bool bvh::hit(const ray& r, double t_min, double t_max, hit_result& res) const
 	// the bvh bounding box is invalid if ray time is not in [time0, time1]
 	assert(this->time0 <= r.tm() && this->time1 >= r.tm());
 
-	if (this->box.intersect_ray(r, t_min, t_max))
+	if (child[0] && this->box.intersect_ray(r, t_min, t_max))
 	{
 		bool hit0 = this->child[0]->hit(r, t_min, t_max, res);
-		bool hit1 = this->child[1]->hit(r, t_min, hit0 ? res.frac : t_max, res);
+		bool hit1 = child[1] && child[1]->hit(r, t_min, hit0 ? res.frac : t_max, res);
 
 #ifdef DEBUG_BVH
 		if ((hit0 || hit1) && this->_debug_color)

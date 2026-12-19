@@ -32,7 +32,7 @@ public:
 
 	static __forceinline vec3 fresnel(const vec3& v, const vec3& h, double ri, const vec3& a, double m); // Fresnel function
 	static __forceinline double distribution(const vec3& h, const vec3& n, double aa); // normal Distribution function
-	static __forceinline double geometry(const vec3& v, const vec3& i, const vec3& h, double aa); // Geometry shadowing function
+	static __forceinline double geometry(double vn, double in, double aa);
 
 private:
 	std::shared_ptr<texture> albedo;
@@ -45,19 +45,10 @@ __forceinline vec3 glossy::fresnel(const vec3& v, const vec3& h, double ri, cons
 	const auto vh = vec3::dot(v, h);
 	if (vh > 0.0)
 	{
-		// use albedo for metal color and metallic for dielectric color
-		// use f0 to lerp between the 2 colors, metal ri < 1, dielectric ri > 1
+		// Metallic interpolates between neutral dielectric F0 and the metal's base color.
 		double f0 = (1.0 - ri) / (1.0 + ri);
 		f0 *= f0;
-
-		const auto metal = f0 * a;
-		const auto dielect = (1.0 - f0) * m;
-		const vec3 r0
-		{
-			metal.r + dielect,
-			metal.g + dielect,
-			metal.b + dielect,
-		};
+		const vec3 r0 = (1.0 - m) * vec3(f0, f0, f0) + m * a;
 
 		// Fresnel-Schlick approximation
 		return r0 + vec3(1.0 - r0.r, 1.0 - r0.g, 1.0 - r0.b) * pow(1.0 - vh, 5);
@@ -77,18 +68,14 @@ __forceinline double glossy::distribution(const vec3& h, const vec3& n, double a
 	return 0.0;
 }
 
-__forceinline double glossy::geometry(const vec3& v, const vec3& i, const vec3& h, double aa)
+__forceinline double glossy::geometry(double vn, double in, double aa)
 {
-	// Smith GGX Disney
-	const auto vh = vec3::dot(v, h);
-	if (vh > 0.0)
+	// Separable Smith GGX uses the surface cosine of each direction.
+	auto g1 = [aa](double cosine)
 	{
-		// Disney G1
-		const auto g1 = 2.0 * vh / (vh + sqrt(aa + (1.0 - aa) * vh * vh));
-		// G2 = G1(v) * G1(i), Disney G1(v) = G1(i)
-		return g1 * g1;
-	}
-	return 0.0;
+		return 2.0 * cosine / (cosine + sqrt(aa + (1.0 - aa) * cosine * cosine));
+	};
+	return vn > 0.0 && in > 0.0 ? g1(vn) * g1(in) : 0.0;
 }
 
 class ggx_pdf : public pdf
