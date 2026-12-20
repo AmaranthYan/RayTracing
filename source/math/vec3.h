@@ -182,11 +182,16 @@ __forceinline vec3 vec3::unit(const vec3& v)
 	return v / v.length();
 }
 
+__forceinline vec3 reflect(const vec3& v, const vec3& n)
+{
+	return v - 2 * vec3::dot(v, n) * n;
+}
+
 __forceinline double drand()
 {
 	thread_local auto thread_seed = std::hash<std::thread::id>()(std::this_thread::get_id());
 	thread_local std::mt19937 rand(static_cast<std::mt19937::result_type>(thread_seed));
-	static std::uniform_real_distribution<double> dist(0.0, 1.0);
+	thread_local std::uniform_real_distribution<double> dist(0.0, 1.0);
 	return dist(rand);
 	//return double(rand()) / rand.max();
 }
@@ -195,7 +200,7 @@ __forceinline double drand_normal()
 {
 	thread_local auto thread_seed = std::hash<std::thread::id>()(std::this_thread::get_id());
 	thread_local std::mt19937 rand(static_cast<std::mt19937::result_type>(thread_seed));
-	static std::normal_distribution<double> dist(0.0, 1.0);
+	thread_local std::normal_distribution<double> dist(0.0, 1.0);
 	return dist(rand);
 	//return double(rand()) / rand.max();
 }
@@ -254,9 +259,9 @@ __forceinline vec3 vec3::random_hemi_sphere(const vec3& n)
 
 __forceinline vec3 vec3::random_unit_disk()
 {
-	vec3 v = 2.0 * vec3(drand(), drand(), 0) - vec3(1.0, 1.0, 0);
-	double u = drand();
-	return ::sqrt(u) * vec3::unit(v);
+	const double phi = 2.0 * M_PI * drand();
+	const double radius = ::sqrt(drand());
+	return vec3(radius * cos(phi), radius * sin(phi), 0.0);
 }
 
 __forceinline vec3 vec3::vmin(const vec3& a, const vec3& b)

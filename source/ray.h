@@ -10,6 +10,9 @@ public:
 	
 	static constexpr double epsilon = 0.0001;
 
+	// Convert the world-space cutoff once, before any object-space transforms.
+	__forceinline double min_t() const { return epsilon / direction.length(); }
+
 	__forceinline vec3 ori() const { return origin; }
 	__forceinline vec3 dir() const { return direction; }
 	__forceinline double tm() const { return time; }

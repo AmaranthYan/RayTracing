@@ -1,0 +1,82 @@
+# Ray Tracing: The Next Week
+Version 1
+
+Render {
+    resolution [800 800]
+    samples    1024
+    max_depth  50
+    background [0 0 0]
+}
+
+Camera : perspective {
+    position       [478 278 -600]
+    look_at        [278 278 0]
+    up             [0 1 0]
+    vfov           40
+    aperture       0
+    focus_distance 10
+    shutter        [0 1]
+}
+
+Texture "earth_map" : image { file "../textures/earthmap.jpg" }
+Texture "marble"    : perlin { scale [0 0 0.1] turbulence 10 }
+
+Material "ground" : lambertian { albedo [0.48 0.83 0.53] }
+Material "light"  : diffuse_light { emission [7 7 7] }
+Material "clay"   : lambertian { albedo [0.7 0.3 0.1] }
+Material "glass"  : dielectric { ior 1.5 }
+Material "metal"  : metal { albedo [0.8 0.8 0.9] fuzz 1 }
+Material "earth"  : lambertian { albedo "earth_map" }
+Material "stone"  : lambertian { albedo "marble" }
+Material "white"  : lambertian { albedo [0.73 0.73 0.73] }
+
+# Keep the visible glass shell and the blue fog boundary together.
+Parameter "fog_center" : vec3 [360 150 145]
+Parameter "fog_radius" : float 70
+
+World {
+    Instance "../prefabs/objects/ground_blocks.prefab" {
+        Set "surface" "ground"
+    }
+
+    Shape : rectangle {
+        x [123 423]
+        y 554
+        z [147 412]
+        normal [0 -1 0]
+        material "light"
+    }
+
+    Shape : moving_sphere {
+        from [400 400 200]
+        to   [430 400 200]
+        time [0 1]
+        radius 50
+        material "clay"
+    }
+
+    Shape : sphere { center [260 150 45] radius 50 material "glass" }
+    Shape : sphere { center [0 150 145] radius 50 material "metal" }
+
+    Shape : sphere { center $fog_center radius $fog_radius material "glass" }
+    Medium : uniform {
+        density 0.2
+        albedo [0.2 0.4 0.9]
+        Boundary : sphere { center $fog_center radius $fog_radius }
+    }
+
+    Medium : uniform {
+        density 0.0001
+        albedo [1 1 1]
+        Boundary : sphere { center [0 0 0] radius 5000 }
+    }
+
+    Shape : sphere { center [400 200 400] radius 100 material "earth" }
+    Shape : sphere { center [220 280 300] radius 80 material "stone" }
+
+    Instance "../prefabs/objects/sphere_cluster.prefab" {
+        Translate -100 270 395
+        Rotate 15 0 1 0
+        Set "surface" "white"
+    }
+}

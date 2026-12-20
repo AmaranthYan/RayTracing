@@ -1,0 +1,36 @@
+# Ray Tracing in One Weekend
+Version 1
+
+Render {
+    resolution [1200 800]
+    samples    1024
+    max_depth  50
+    background [0.7 0.8 1]
+}
+
+Camera : perspective {
+    position       [13 2 3]
+    look_at        [0 0 0]
+    up             [0 1 0]
+    vfov           20
+    aperture       0.1
+    focus_distance 10
+    shutter        [0 1]
+}
+
+Material "ground" : lambertian { albedo [0.5 0.5 0.5] }
+Material "glass"  : dielectric { ior 1.5 }
+Material "clay"   : lambertian { albedo [0.4 0.2 0.1] }
+Material "mirror" : metal { albedo [0.7 0.6 0.5] fuzz 0 }
+
+World {
+    Shape : sphere { center [0 -1000 0] radius 1000 material "ground" }
+
+    Instance "../prefabs/objects/sphere_field.prefab" {
+        Set "glass" "glass"
+    }
+
+    Shape : sphere { center [0 1 0] radius 1 material "glass" }
+    Shape : sphere { center [-4 1 0] radius 1 material "clay" }
+    Shape : sphere { center [4 1 0] radius 1 material "mirror" }
+}

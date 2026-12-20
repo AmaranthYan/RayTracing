@@ -1,5 +1,6 @@
 #pragma once
 
+#include <memory>
 #include "../lib/stb_image.h"
 #include "../math/vec3.h"
 #include "../math/noise.h"
@@ -104,18 +105,13 @@ private:
 class image_texture : public texture
 {
 public:
-	static constexpr int bytes_pixel = 3;
-
-	image_texture() : data(nullptr), width(0), height(0), channels(0), bytes_scanline(0) {}
+	image_texture() = default;
 	image_texture(const char* file);
-
-	virtual ~image_texture();
+	bool loaded() const { return static_cast<bool>(data); }
 
 	virtual vec3 sample(double u, double v, const vec3& pos) const override;
 
 private:
-	stbi_uc* data;
-	int width, height;
-	int channels;
-	int bytes_scanline;
+	std::shared_ptr<stbi_uc> data;
+	int width = 0, height = 0;
 };

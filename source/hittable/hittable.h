@@ -64,7 +64,7 @@ public:
 
 	static __forceinline void calc_uv(const vec3& unit, double& u, double& v)
 	{
-		auto theta = acos(-unit.y);
+		auto theta = acos(std::max(-1.0, std::min(1.0, -unit.y)));
 		auto phi = atan2(-unit.z, unit.x) + M_PI; // atan2(a, b) = atan2(-a, -b) + pi
 		u = phi / (2.0 * M_PI);
 		v = theta / M_PI;
@@ -192,8 +192,12 @@ bool aligned_rectangle<AXIS>::bounding_box(double tm0, double tm1, aabb& bbox) c
 template<unsigned AXIS>
 double aligned_rectangle<AXIS>::pdf(const vec3& p, const vec3& dir, double tm) const
 {
+	// Sampling covers the entire forward rectangle. The visibility ray's world-space
+	// cutoff cannot be reapplied here, where the direction may be in local units.
+	if (dir[AXIS] == 0.0) return 0.0;
 	hit_result res;
-	if (!this->hit(ray(p, dir, tm), ray::epsilon, std::numeric_limits<double>::infinity(), res))
+	const ray sample(p, dir, tm);
+	if (!hit(sample, 0.0, std::numeric_limits<double>::max(), res) || res.frac <= 0.0)
 	{
 		return 0.0;
 	}
@@ -293,6 +297,8 @@ public:
 
 	virtual bool hit(const ray& r, double t_min, double t_max, hit_result& res) const override;
 	virtual bool bounding_box(double tm0, double tm1, aabb& bbox) const override;
+	double pdf(const vec3& p, const vec3& dir, double tm) const override;
+	vec3 random(const vec3& p, double tm) const override;
 
 private:
 	std::shared_ptr<hittable> entity;	

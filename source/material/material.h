@@ -3,6 +3,7 @@
 #include "../hittable/hittable.h"
 #include "texture.h"
 #include "../math/pdf.h"
+#include <variant>
 
 struct scatter_record
 {
@@ -13,28 +14,29 @@ struct scatter_record
 		spec_atten = atten;
 	}
 
-	void set_non_specular(const std::shared_ptr<pdf>& pdf, double rate = 0.5)
+	template<class T>
+	void set_non_specular(const T& sampler, double rate = 0.5)
 	{
 		is_specular = false;
-		sample_pdf = pdf;
+		distribution.emplace<T>(sampler);
 		sample_rate = rate;
 	}
 
-	// non-specular ray
-	std::shared_ptr<pdf> sample_pdf;
-	double sample_rate; // mixture rate of pdf sampling and light sampling, default to 0.5
-	
-	// specular ray
-	ray spec_scatt; 
+	const pdf& sample_pdf() const
+	{
+		return std::visit([](const pdf& sampler) -> const pdf& { return sampler; }, distribution);
+	}
+
+	double sample_rate; // Probability of sampling the material when light targets exist.
+	ray spec_scatt;
 	vec3 spec_atten;
 
 	bool is_specular;
-};
 
-__forceinline vec3 reflect(const vec3& v, const vec3& n)
-{
-	return v - 2 * vec3::dot(v, n) * n;
-}
+private:
+	// Own the active sampler inline. Copies of a record also own their sampler.
+	std::variant<uniform_pdf, cos_pdf, ggx_pdf> distribution;
+};
 
 __forceinline vec3 refract(const vec3& uv, const vec3& n, double r)
 {

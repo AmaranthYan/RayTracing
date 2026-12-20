@@ -5,8 +5,10 @@
 class mesh : public hittable
 {
 public:
-	mesh() : vertices(), normals(), uvs(), faces(), mat() {}
+	mesh() = default;
 	mesh(const char* file, const std::shared_ptr<material>& m);
+	// Instances share immutable triangles and their BVH, with a separate surface.
+	mesh(const mesh& geometry, const std::shared_ptr<material>& m) : mat(m), faces(geometry.faces) {}
 
 	bool load_from_obj(const char* obj_file);
 
@@ -15,8 +17,5 @@ public:
 
 private:
 	std::shared_ptr<material> mat;
-	std::shared_ptr<std::vector<vec3>> vertices;
-	std::shared_ptr<std::vector<vec3>> normals;
-	std::shared_ptr<std::vector<triangle::text_coord>> uvs;
 	std::shared_ptr<hittable> faces;
 };

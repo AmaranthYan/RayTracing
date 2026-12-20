@@ -1,4 +1,5 @@
 #include "bvh.h"
+#include <utility>
 
 thread_local decltype(bvh::_constructor_buffer) bvh::_constructor_buffer;
 
@@ -11,14 +12,14 @@ bvh::bvh(const std::vector<std::shared_ptr<hittable>>& list, double tm0, double 
 
 	if (list.size() == 1)
 	{
-		this->child[0] = this->child[1] = list[0];
+		this->child[0] = list[0];
 		this->child[0]->bounding_box(time0, time1, this->box);
 		return;
 	}
 
 	bool allocate = bvh::_constructor_buffer._allocate(list, time0, time1);
 
-	new (this) bvh(bvh::_constructor_buffer, 0, list.size());
+	new (this) bvh(bvh::_constructor_buffer, 0, list.size(), 0);
 
 	if (allocate)
 	{
@@ -27,21 +28,22 @@ bvh::bvh(const std::vector<std::shared_ptr<hittable>>& list, double tm0, double 
 }
 
 // [start, end)
-bvh::bvh(decltype(bvh::_constructor_buffer)& _buffer, size_t start, size_t end)
+bvh::bvh(decltype(bvh::_constructor_buffer)& _buffer, size_t start, size_t end, unsigned depth)
 {
 	assert(_buffer.allocated);
 
 	this->time0 = _buffer.time0;
 	this->time1 = _buffer.time1;
 
-	auto size = end - start;
-	size_t mid = start + 1;
+	const auto size = end - start;
+	size_t mid = start + size / 2;
 
-	if (size > 2)
+	if (size > 2 && depth < BVH_MAX_SAH_DEPTH)
 	{
 		std::vector<std::shared_ptr<hittable>> temp = { _buffer.sortable.cbegin() + start, _buffer.sortable.cbegin() + end };
 
-		double sah = std::numeric_limits<double>::max();
+		// For equal costs, prefer the split with the smaller largest child.
+		auto best = std::make_pair(std::numeric_limits<double>::infinity(), size);
 
 		// Surface Area Heuristic along the axis
 		auto sort_axis = [&](auto cmp) // auto lambda param is a c++14 feature
@@ -61,23 +63,24 @@ bvh::bvh(decltype(bvh::_constructor_buffer)& _buffer, size_t start, size_t end)
 				_buffer.right[ridx] = rbox.half_area();
 			}
 
-			double min = sah;
-			size_t idx = 1;
+			auto axis_best = best;
+			size_t idx = size / 2;
 
 			for (size_t i = 1; i < size; i++)
 			{
-				auto area = i * _buffer.left[i - 1] + (size - i) * _buffer.right[i];
-				if (area < min)
+				const double area = i * _buffer.left[i - 1] + (size - i) * _buffer.right[i];
+				const auto score = std::make_pair(area, std::max(i, size - i));
+				if (score < axis_best)
 				{
-					min = area;
+					axis_best = score;
 					idx = i;
 				}
 			}
 
-			if (min < sah)
+			if (axis_best < best)
 			{
 				std::copy(temp.cbegin(), temp.cend(), _buffer.sortable.begin() + start);
-				sah = min;
+				best = axis_best;
 				mid = start + idx;
 			}
 		};
@@ -96,7 +99,7 @@ bvh::bvh(decltype(bvh::_constructor_buffer)& _buffer, size_t start, size_t end)
 	}
 	else
 	{
-		auto sub_bvh = std::make_shared<bvh>(_buffer, start, mid);
+		auto sub_bvh = std::make_shared<bvh>(_buffer, start, mid, depth + 1);
 		this->child[0] = sub_bvh;
 		box0 = sub_bvh->box;
 	}
@@ -109,7 +112,7 @@ bvh::bvh(decltype(bvh::_constructor_buffer)& _buffer, size_t start, size_t end)
 	}
 	else
 	{
-		auto sub_bvh = std::make_shared<bvh>(_buffer, mid, end);
+		auto sub_bvh = std::make_shared<bvh>(_buffer, mid, end, depth + 1);
 		this->child[1] = sub_bvh;
 		box1 = sub_bvh->box;
 	}
@@ -122,10 +125,10 @@ bool bvh::hit(const ray& r, double t_min, double t_max, hit_result& res) const
 	// the bvh bounding box is invalid if ray time is not in [time0, time1]
 	assert(this->time0 <= r.tm() && this->time1 >= r.tm());
 
-	if (this->box.intersect_ray(r, t_min, t_max))
+	if (child[0] && this->box.intersect_ray(r, t_min, t_max))
 	{
 		bool hit0 = this->child[0]->hit(r, t_min, t_max, res);
-		bool hit1 = this->child[1]->hit(r, t_min, hit0 ? res.frac : t_max, res);
+		bool hit1 = child[1] && child[1]->hit(r, t_min, hit0 ? res.frac : t_max, res);
 
 #ifdef DEBUG_BVH
 		if ((hit0 || hit1) && this->_debug_color)

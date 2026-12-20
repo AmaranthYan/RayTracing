@@ -1,0 +1,1014 @@
+# Fixed layout of the small spheres in Book 1.
+# Material suffixes give the zero-based row and column of each grid cell.
+Version 1
+
+Parameter "glass" : material
+
+Material "diffuse_00_00" : lambertian { albedo [0.189395 0.000336 0.380859] }
+Material "metal_00_01" : metal { albedo [0.901102 0.99589 0.664224] fuzz 0.265462 }
+Material "diffuse_00_02" : lambertian { albedo [0.597646 0.196281 0.015466] }
+Material "diffuse_00_03" : lambertian { albedo [0.681 0.053439 0.39184] }
+Material "diffuse_00_04" : lambertian { albedo [0.372275 0.011731 0.05759] }
+Material "diffuse_00_06" : lambertian { albedo [0.213879 0.16317 0.000476] }
+Material "diffuse_00_07" : lambertian { albedo [0.329152 0.052769 0.075232] }
+Material "diffuse_00_08" : lambertian { albedo [0.013355 0.740208 0.222084] }
+Material "diffuse_00_09" : lambertian { albedo [0.336606 0.174125 0.070353] }
+Material "diffuse_00_10" : lambertian { albedo [0.591838 0.841324 0.373657] }
+Material "diffuse_00_11" : lambertian { albedo [0.202332 0.136996 0.361292] }
+Material "diffuse_00_12" : lambertian { albedo [0.538095 0.081746 0.176637] }
+Material "diffuse_00_13" : lambertian { albedo [0.109707 0.087405 0.761061] }
+Material "diffuse_00_14" : lambertian { albedo [0.00131 0.089815 0.854021] }
+Material "diffuse_00_15" : lambertian { albedo [0.295373 0.143638 0.095939] }
+Material "diffuse_00_16" : lambertian { albedo [0.239888 0.172343 0.000101] }
+Material "diffuse_00_17" : lambertian { albedo [0.066536 0.303508 0.145879] }
+Material "diffuse_00_18" : lambertian { albedo [0.222208 0.294904 0.556948] }
+Material "metal_00_19" : metal { albedo [0.868339 0.50152 0.552197] fuzz 0.405633 }
+Material "diffuse_00_20" : lambertian { albedo [0.134634 0.243861 0.09328] }
+Material "diffuse_00_21" : lambertian { albedo [0.352259 0.708349 0.113017] }
+
+Material "diffuse_01_00" : lambertian { albedo [0.309487 0.170153 0.235577] }
+Material "diffuse_01_01" : lambertian { albedo [0.506801 0.172676 0.388064] }
+Material "metal_01_02" : metal { albedo [0.797738 0.744436 0.912774] fuzz 0.119512 }
+Material "diffuse_01_03" : lambertian { albedo [0.174212 0.052112 0.428761] }
+Material "metal_01_04" : metal { albedo [0.736103 0.982716 0.553814] fuzz 0.478942 }
+Material "diffuse_01_05" : lambertian { albedo [0.058462 0.14461 0.134236] }
+Material "diffuse_01_06" : lambertian { albedo [0.324818 0.007237 0.671505] }
+Material "diffuse_01_07" : lambertian { albedo [0.246662 0.309917 0.888985] }
+Material "diffuse_01_08" : lambertian { albedo [0.241146 0.221192 0.014366] }
+Material "diffuse_01_09" : lambertian { albedo [0.058522 0.653527 0.079399] }
+Material "diffuse_01_10" : lambertian { albedo [0.674296 0.173648 0.464531] }
+Material "diffuse_01_11" : lambertian { albedo [0.222214 0.174353 0.156995] }
+Material "metal_01_12" : metal { albedo [0.74029 0.661928 0.630026] fuzz 0.366847 }
+Material "diffuse_01_13" : lambertian { albedo [0.057269 0.608226 0.110235] }
+Material "diffuse_01_14" : lambertian { albedo [0.659875 0.636012 0.005408] }
+Material "diffuse_01_15" : lambertian { albedo [0.432234 0.032198 0.558666] }
+Material "diffuse_01_16" : lambertian { albedo [0.029791 0.462802 0.351587] }
+Material "diffuse_01_17" : lambertian { albedo [0.15187 0.536775 0.057349] }
+Material "diffuse_01_18" : lambertian { albedo [0.130537 0.300103 0.236147] }
+Material "diffuse_01_19" : lambertian { albedo [0.093716 0.02352 0.454467] }
+Material "metal_01_20" : metal { albedo [0.805674 0.775217 0.957545] fuzz 0.117774 }
+Material "metal_01_21" : metal { albedo [0.791617 0.917707 0.807193] fuzz 0.05085 }
+
+Material "diffuse_02_00" : lambertian { albedo [0.209328 0.259477 0.136555] }
+Material "diffuse_02_01" : lambertian { albedo [0.250099 0.288151 0.050398] }
+Material "metal_02_02" : metal { albedo [0.756152 0.518295 0.971265] fuzz 0.081974 }
+Material "diffuse_02_03" : lambertian { albedo [0.037006 0.201945 0.196888] }
+Material "metal_02_04" : metal { albedo [0.648775 0.56263 0.658686] fuzz 0.272383 }
+Material "metal_02_05" : metal { albedo [0.519736 0.515603 0.557548] fuzz 0.030041 }
+Material "diffuse_02_06" : lambertian { albedo [0.058992 0.138017 0.44359] }
+Material "diffuse_02_07" : lambertian { albedo [0.010882 0.035124 0.009515] }
+Material "diffuse_02_08" : lambertian { albedo [0.032585 0.045063 0.028973] }
+Material "diffuse_02_09" : lambertian { albedo [0.211787 0.002134 0.000047] }
+Material "diffuse_02_10" : lambertian { albedo [0.02928 0.68554 0.266089] }
+Material "diffuse_02_11" : lambertian { albedo [0.184825 0.333967 0.515531] }
+Material "diffuse_02_12" : lambertian { albedo [0.20383 0.392977 0.125822] }
+Material "diffuse_02_13" : lambertian { albedo [0.4456 0.145431 0.223034] }
+Material "diffuse_02_14" : lambertian { albedo [0.100386 0.026697 0.842114] }
+Material "diffuse_02_15" : lambertian { albedo [0.0557 0.837281 0.011173] }
+Material "metal_02_16" : metal { albedo [0.658108 0.510711 0.754154] fuzz 0.415337 }
+Material "diffuse_02_17" : lambertian { albedo [0.006494 0.104052 0.002895] }
+Material "diffuse_02_18" : lambertian { albedo [0.007732 0.017928 0.013325] }
+Material "diffuse_02_19" : lambertian { albedo [0.0421 0.074739 0.147349] }
+Material "diffuse_02_20" : lambertian { albedo [0.339959 0.025918 0.167138] }
+Material "metal_02_21" : metal { albedo [0.637875 0.655323 0.504599] fuzz 0.022377 }
+
+Material "diffuse_03_00" : lambertian { albedo [0.043342 0.645247 0.146172] }
+Material "diffuse_03_01" : lambertian { albedo [0.083004 0.050473 0.040134] }
+Material "diffuse_03_02" : lambertian { albedo [0.212247 0.110664 0.189702] }
+Material "diffuse_03_03" : lambertian { albedo [0.271682 0.357924 0.382458] }
+Material "diffuse_03_04" : lambertian { albedo [0.070645 0.254777 0.323947] }
+Material "diffuse_03_05" : lambertian { albedo [0.011505 0.224162 0.002887] }
+Material "diffuse_03_06" : lambertian { albedo [0.45131 0.152332 0.030084] }
+Material "diffuse_03_07" : lambertian { albedo [0.073976 0.003241 0.54952] }
+Material "diffuse_03_08" : lambertian { albedo [0.023296 0.143389 0.873204] }
+Material "metal_03_09" : metal { albedo [0.640804 0.906599 0.810007] fuzz 0.11141 }
+Material "diffuse_03_10" : lambertian { albedo [0.428251 0.358108 0.122132] }
+Material "diffuse_03_11" : lambertian { albedo [0.044442 0.383721 0.34745] }
+Material "diffuse_03_12" : lambertian { albedo [0.019964 0.269454 0.182152] }
+Material "diffuse_03_14" : lambertian { albedo [0.126521 0.018786 0.297714] }
+Material "diffuse_03_15" : lambertian { albedo [0.271431 0.272952 0.967282] }
+Material "diffuse_03_16" : lambertian { albedo [0.132383 0.108344 0.028042] }
+Material "diffuse_03_17" : lambertian { albedo [0.007735 0.008763 0.62104] }
+Material "diffuse_03_18" : lambertian { albedo [0.011348 0.010478 0.096992] }
+Material "diffuse_03_19" : lambertian { albedo [0.024933 0.176635 0.09924] }
+Material "metal_03_20" : metal { albedo [0.580112 0.981211 0.977127] fuzz 0.398881 }
+Material "diffuse_03_21" : lambertian { albedo [0.090452 0.595922 0.652783] }
+
+Material "metal_04_00" : metal { albedo [0.684179 0.95332 0.56876] fuzz 0.075429 }
+Material "diffuse_04_01" : lambertian { albedo [0.117288 0.605687 0.076309] }
+Material "diffuse_04_03" : lambertian { albedo [0.236721 0.298666 0.174732] }
+Material "diffuse_04_04" : lambertian { albedo [0.88224 0.158407 0.097435] }
+Material "diffuse_04_05" : lambertian { albedo [0.430442 0.022076 0.238874] }
+Material "diffuse_04_06" : lambertian { albedo [0.653816 0.347859 0.238206] }
+Material "diffuse_04_07" : lambertian { albedo [0.589368 0.497726 0.406872] }
+Material "diffuse_04_08" : lambertian { albedo [0.052705 0.026867 0.533522] }
+Material "metal_04_09" : metal { albedo [0.628486 0.966061 0.982413] fuzz 0.14251 }
+Material "diffuse_04_10" : lambertian { albedo [0.088638 0.108882 0.118952] }
+Material "diffuse_04_11" : lambertian { albedo [0.290183 0.352514 0.045888] }
+Material "metal_04_12" : metal { albedo [0.623867 0.836246 0.775797] fuzz 0.235652 }
+Material "diffuse_04_13" : lambertian { albedo [0.341246 0.018015 0.712394] }
+Material "diffuse_04_14" : lambertian { albedo [0.336737 0.3867 0.322966] }
+Material "diffuse_04_15" : lambertian { albedo [0.132742 0.828779 0.016485] }
+Material "diffuse_04_16" : lambertian { albedo [0.256367 0.07449 0.100956] }
+Material "diffuse_04_17" : lambertian { albedo [0.185084 0.143018 0.354065] }
+Material "diffuse_04_18" : lambertian { albedo [0.01869 0.031989 0.168835] }
+Material "diffuse_04_19" : lambertian { albedo [0.162176 0.000673 0.006044] }
+Material "diffuse_04_20" : lambertian { albedo [0.274989 0.171094 0.027801] }
+Material "metal_04_21" : metal { albedo [0.889363 0.537406 0.586463] fuzz 0.143101 }
+
+Material "diffuse_05_00" : lambertian { albedo [0.152009 0.001844 0.328192] }
+Material "diffuse_05_01" : lambertian { albedo [0.139075 0.59371 0.521219] }
+Material "metal_05_02" : metal { albedo [0.696022 0.869943 0.756015] fuzz 0.249391 }
+Material "diffuse_05_03" : lambertian { albedo [0.295102 0.392321 0.824657] }
+Material "diffuse_05_04" : lambertian { albedo [0.905489 0.034178 0.25514] }
+Material "diffuse_05_05" : lambertian { albedo [0.12669 0.27018 0.4554] }
+Material "diffuse_05_06" : lambertian { albedo [0.575483 0.360276 0.656739] }
+Material "diffuse_05_07" : lambertian { albedo [0.129369 0.27185 0.004405] }
+Material "diffuse_05_08" : lambertian { albedo [0.077015 0.076198 0.570097] }
+Material "diffuse_05_09" : lambertian { albedo [0.018782 0.240763 0.024751] }
+Material "metal_05_10" : metal { albedo [0.545178 0.747954 0.594509] fuzz 0.408591 }
+Material "diffuse_05_11" : lambertian { albedo [0.349011 0.290296 0.162225] }
+Material "diffuse_05_12" : lambertian { albedo [0.150362 0.004798 0.291397] }
+Material "diffuse_05_13" : lambertian { albedo [0.26304 0.039762 0.865402] }
+Material "diffuse_05_14" : lambertian { albedo [0.005752 0.112898 0.698566] }
+Material "diffuse_05_15" : lambertian { albedo [0.057582 0.033854 0.276149] }
+Material "diffuse_05_16" : lambertian { albedo [0.369009 0.320626 0.270409] }
+Material "diffuse_05_17" : lambertian { albedo [0.251547 0.234462 0.02037] }
+Material "diffuse_05_18" : lambertian { albedo [0.016906 0.010006 0.341184] }
+Material "metal_05_19" : metal { albedo [0.723055 0.55619 0.721972] fuzz 0.322244 }
+Material "diffuse_05_20" : lambertian { albedo [0.726451 0.411817 0.123917] }
+Material "diffuse_05_21" : lambertian { albedo [0.096592 0.265312 0.328423] }
+
+Material "diffuse_06_00" : lambertian { albedo [0.194027 0.454581 0.271255] }
+Material "diffuse_06_02" : lambertian { albedo [0.18953 0.102418 0.76227] }
+Material "diffuse_06_03" : lambertian { albedo [0.674943 0.535414 0.405667] }
+Material "diffuse_06_04" : lambertian { albedo [0.035374 0.139379 0.307682] }
+Material "metal_06_06" : metal { albedo [0.844552 0.901191 0.645478] fuzz 0.431467 }
+Material "diffuse_06_07" : lambertian { albedo [0.170624 0.003658 0.569311] }
+Material "diffuse_06_08" : lambertian { albedo [0.013674 0.439568 0.482281] }
+Material "diffuse_06_09" : lambertian { albedo [0.172095 0.112501 0.540955] }
+Material "metal_06_10" : metal { albedo [0.526485 0.884119 0.968922] fuzz 0.484805 }
+Material "metal_06_11" : metal { albedo [0.508475 0.821115 0.671437] fuzz 0.243576 }
+Material "diffuse_06_12" : lambertian { albedo [0.654633 0.284417 0.033334] }
+Material "diffuse_06_13" : lambertian { albedo [0.034741 0.094725 0.13116] }
+Material "metal_06_14" : metal { albedo [0.913766 0.628334 0.967573] fuzz 0.066773 }
+Material "diffuse_06_15" : lambertian { albedo [0.021619 0.700538 0.144842] }
+Material "diffuse_06_16" : lambertian { albedo [0.035159 0.341826 0.086323] }
+Material "diffuse_06_17" : lambertian { albedo [0.199602 0.274547 0.006926] }
+Material "diffuse_06_18" : lambertian { albedo [0.191747 0.033029 0.448154] }
+Material "diffuse_06_20" : lambertian { albedo [0.120994 0.190575 0.14116] }
+Material "diffuse_06_21" : lambertian { albedo [0.230818 0.01147 0.535658] }
+
+Material "metal_07_00" : metal { albedo [0.811582 0.573773 0.900408] fuzz 0.391425 }
+Material "diffuse_07_01" : lambertian { albedo [0.912403 0.138268 0.535033] }
+Material "diffuse_07_03" : lambertian { albedo [0.2831 0.185053 0.331837] }
+Material "diffuse_07_04" : lambertian { albedo [0.466337 0.045462 0.053748] }
+Material "diffuse_07_05" : lambertian { albedo [0.004273 0.368246 0.510112] }
+Material "diffuse_07_06" : lambertian { albedo [0.61498 0.27525 0.607677] }
+Material "diffuse_07_07" : lambertian { albedo [0.329288 0.221315 0.041328] }
+Material "metal_07_08" : metal { albedo [0.651355 0.769979 0.930407] fuzz 0.097462 }
+Material "diffuse_07_09" : lambertian { albedo [0.362094 0.128512 0.208994] }
+Material "metal_07_10" : metal { albedo [0.693244 0.500459 0.926567] fuzz 0.328406 }
+Material "diffuse_07_11" : lambertian { albedo [0.293741 0.378961 0.124595] }
+Material "diffuse_07_12" : lambertian { albedo [0.05626 0.139285 0.760061] }
+Material "diffuse_07_13" : lambertian { albedo [0.308676 0.824829 0.186252] }
+Material "diffuse_07_14" : lambertian { albedo [0.418349 0.195971 0.027079] }
+Material "diffuse_07_15" : lambertian { albedo [0.092869 0.385131 0.162393] }
+Material "diffuse_07_16" : lambertian { albedo [0.284751 0.029791 0.435592] }
+Material "diffuse_07_17" : lambertian { albedo [0.583866 0.227529 0.951144] }
+Material "diffuse_07_18" : lambertian { albedo [0.128975 0.160529 0.099385] }
+Material "diffuse_07_19" : lambertian { albedo [0.279977 0.401909 0.072303] }
+Material "metal_07_20" : metal { albedo [0.715925 0.699881 0.636993] fuzz 0.148061 }
+Material "diffuse_07_21" : lambertian { albedo [0.240473 0.296694 0.867298] }
+
+Material "diffuse_08_00" : lambertian { albedo [0.103571 0.378535 0.051425] }
+Material "diffuse_08_01" : lambertian { albedo [0.707368 0.073834 0.334226] }
+Material "diffuse_08_02" : lambertian { albedo [0.077085 0.017625 0.066156] }
+Material "diffuse_08_03" : lambertian { albedo [0.72094 0.267057 0.27234] }
+Material "diffuse_08_04" : lambertian { albedo [0.180069 0.451249 0.083717] }
+Material "diffuse_08_05" : lambertian { albedo [0.089453 0.081496 0.139372] }
+Material "diffuse_08_06" : lambertian { albedo [0.619103 0.688356 0.053432] }
+Material "diffuse_08_07" : lambertian { albedo [0.117591 0.030985 0.350313] }
+Material "diffuse_08_08" : lambertian { albedo [0.025835 0.254383 0.363526] }
+Material "diffuse_08_09" : lambertian { albedo [0.342154 0.039139 0.102433] }
+Material "diffuse_08_10" : lambertian { albedo [0.043696 0.297956 0.342203] }
+Material "metal_08_11" : metal { albedo [0.767463 0.752809 0.779587] fuzz 0.214209 }
+Material "diffuse_08_12" : lambertian { albedo [0.137188 0.690767 0.09569] }
+Material "diffuse_08_13" : lambertian { albedo [0.123912 0.150153 0.115302] }
+Material "metal_08_14" : metal { albedo [0.97659 0.751041 0.575599] fuzz 0.216896 }
+Material "diffuse_08_15" : lambertian { albedo [0.442109 0.436342 0.796366] }
+Material "metal_08_17" : metal { albedo [0.651059 0.69848 0.774674] fuzz 0.124826 }
+Material "diffuse_08_18" : lambertian { albedo [0.663967 0.228561 0.000137] }
+Material "diffuse_08_20" : lambertian { albedo [0.044689 0.17039 0.122719] }
+Material "diffuse_08_21" : lambertian { albedo [0.19122 0.04039 0.02062] }
+
+Material "diffuse_09_00" : lambertian { albedo [0.53614 0.431858 0.155583] }
+Material "diffuse_09_01" : lambertian { albedo [0.145578 0.279304 0.004972] }
+Material "diffuse_09_02" : lambertian { albedo [0.186699 0.045211 0.209376] }
+Material "metal_09_03" : metal { albedo [0.930028 0.517166 0.693252] fuzz 0.051753 }
+Material "diffuse_09_04" : lambertian { albedo [0.071296 0.153447 0.057535] }
+Material "diffuse_09_05" : lambertian { albedo [0.01296 0.025393 0.347177] }
+Material "diffuse_09_06" : lambertian { albedo [0.094798 0.236745 0.09123] }
+Material "metal_09_07" : metal { albedo [0.610078 0.835655 0.645008] fuzz 0.281355 }
+Material "diffuse_09_08" : lambertian { albedo [0.314869 0.014348 0.059339] }
+Material "diffuse_09_09" : lambertian { albedo [0.003664 0.107741 0.134602] }
+Material "diffuse_09_10" : lambertian { albedo [0.308198 0.363792 0.671171] }
+Material "diffuse_09_11" : lambertian { albedo [0.109105 0.163822 0.149876] }
+Material "diffuse_09_12" : lambertian { albedo [0.127424 0.02662 0.001235] }
+Material "diffuse_09_14" : lambertian { albedo [0.106909 0.001666 0.212082] }
+Material "diffuse_09_15" : lambertian { albedo [0.115029 0.047273 0.040655] }
+Material "metal_09_16" : metal { albedo [0.851111 0.789163 0.637718] fuzz 0.367477 }
+Material "diffuse_09_17" : lambertian { albedo [0.062611 0.541024 0.074132] }
+Material "metal_09_18" : metal { albedo [0.990959 0.603453 0.625459] fuzz 0.056161 }
+Material "diffuse_09_19" : lambertian { albedo [0.251525 0.223634 0.07418] }
+Material "diffuse_09_20" : lambertian { albedo [0.332807 0.01132 0.123354] }
+
+Material "diffuse_10_00" : lambertian { albedo [0.041643 0.130036 0.036233] }
+Material "diffuse_10_01" : lambertian { albedo [0.041278 0.160367 0.019441] }
+Material "diffuse_10_02" : lambertian { albedo [0.476165 0.326023 0.043542] }
+Material "metal_10_03" : metal { albedo [0.884977 0.926516 0.868057] fuzz 0.444686 }
+Material "diffuse_10_04" : lambertian { albedo [0.161442 0.160694 0.106399] }
+Material "diffuse_10_05" : lambertian { albedo [0.00671 0.437537 0.39227] }
+Material "diffuse_10_06" : lambertian { albedo [0.010525 0.163384 0.35073] }
+Material "diffuse_10_07" : lambertian { albedo [0.116585 0.011829 0.016832] }
+Material "diffuse_10_08" : lambertian { albedo [0.539116 0.346786 0.424061] }
+Material "diffuse_10_09" : lambertian { albedo [0.474079 0.023583 0.092476] }
+Material "metal_10_10" : metal { albedo [0.522923 0.534035 0.671795] fuzz 0.267042 }
+Material "diffuse_10_11" : lambertian { albedo [0.111379 0.24155 0.135305] }
+Material "diffuse_10_12" : lambertian { albedo [0.177662 0.009805 0.162341] }
+Material "diffuse_10_14" : lambertian { albedo [0.026632 0.398905 0.13115] }
+Material "diffuse_10_15" : lambertian { albedo [0.258106 0.312981 0.234274] }
+Material "diffuse_10_16" : lambertian { albedo [0.44126 0.064715 0.139305] }
+Material "diffuse_10_17" : lambertian { albedo [0.524222 0.590848 0.207765] }
+Material "metal_10_18" : metal { albedo [0.764837 0.793916 0.837091] fuzz 0.346117 }
+Material "diffuse_10_19" : lambertian { albedo [0.195511 0.270821 0.192328] }
+Material "diffuse_10_20" : lambertian { albedo [0.009796 0.019344 0.074049] }
+Material "diffuse_10_21" : lambertian { albedo [0.032185 0.01649 0.719613] }
+
+Material "diffuse_11_00" : lambertian { albedo [0.002806 0.223141 0.159017] }
+Material "diffuse_11_01" : lambertian { albedo [0.170329 0.099806 0.158111] }
+Material "diffuse_11_02" : lambertian { albedo [0.593143 0.00322 0.209797] }
+Material "diffuse_11_03" : lambertian { albedo [0.007833 0.485299 0.331158] }
+Material "diffuse_11_04" : lambertian { albedo [0.051849 0.253381 0.32409] }
+Material "diffuse_11_05" : lambertian { albedo [0.057929 0.094706 0.287191] }
+Material "diffuse_11_06" : lambertian { albedo [0.484433 0.135853 0.109039] }
+Material "diffuse_11_07" : lambertian { albedo [0.390632 0.059723 0.400839] }
+Material "diffuse_11_08" : lambertian { albedo [0.213854 0.245166 0.896252] }
+Material "diffuse_11_09" : lambertian { albedo [0.021883 0.543782 0.016833] }
+Material "diffuse_11_10" : lambertian { albedo [0.123212 0.065637 0.087982] }
+Material "diffuse_11_12" : lambertian { albedo [0.336681 0.404229 0.023324] }
+Material "metal_11_13" : metal { albedo [0.848096 0.745279 0.741081] fuzz 0.179927 }
+Material "metal_11_14" : metal { albedo [0.692864 0.830502 0.767895] fuzz 0.396506 }
+Material "metal_11_16" : metal { albedo [0.708371 0.768279 0.919941] fuzz 0.159886 }
+Material "diffuse_11_17" : lambertian { albedo [0.204346 0.074079 0.360027] }
+Material "diffuse_11_18" : lambertian { albedo [0.100827 0.049842 0.117813] }
+Material "diffuse_11_19" : lambertian { albedo [0.344761 0.423822 0.688177] }
+Material "metal_11_20" : metal { albedo [0.89922 0.693095 0.911291] fuzz 0.000873 }
+Material "diffuse_11_21" : lambertian { albedo [0.037577 0.362459 0.255886] }
+
+Material "diffuse_12_00" : lambertian { albedo [0.02353 0.280145 0.165248] }
+Material "metal_12_01" : metal { albedo [0.601218 0.68004 0.978664] fuzz 0.272804 }
+Material "diffuse_12_02" : lambertian { albedo [0.047455 0.533693 0.053815] }
+Material "diffuse_12_03" : lambertian { albedo [0.409573 0.358963 0.344647] }
+Material "diffuse_12_04" : lambertian { albedo [0.186369 0.092371 0.026883] }
+Material "metal_12_05" : metal { albedo [0.541151 0.99811 0.810414] fuzz 0.246521 }
+Material "diffuse_12_06" : lambertian { albedo [0.010024 0.020387 0.138739] }
+Material "diffuse_12_07" : lambertian { albedo [0.000028 0.574108 0.16346] }
+Material "diffuse_12_08" : lambertian { albedo [0.322985 0.054977 0.633902] }
+Material "diffuse_12_10" : lambertian { albedo [0.087988 0.027687 0.327369] }
+Material "metal_12_11" : metal { albedo [0.935693 0.78191 0.504075] fuzz 0.190695 }
+Material "diffuse_12_12" : lambertian { albedo [0.427577 0.75519 0.883403] }
+Material "diffuse_12_13" : lambertian { albedo [0.211437 0.383021 0.06484] }
+Material "diffuse_12_14" : lambertian { albedo [0.096509 0.012866 0.853145] }
+Material "diffuse_12_15" : lambertian { albedo [0.124301 0.137172 0.326132] }
+Material "diffuse_12_16" : lambertian { albedo [0.401909 0.061907 0.003562] }
+Material "diffuse_12_17" : lambertian { albedo [0.757095 0.006708 0.421943] }
+Material "diffuse_12_18" : lambertian { albedo [0.016342 0.293125 0.186109] }
+Material "diffuse_12_19" : lambertian { albedo [0.007808 0.082027 0.471709] }
+Material "diffuse_12_20" : lambertian { albedo [0.23496 0.288217 0.046276] }
+Material "diffuse_12_21" : lambertian { albedo [0.400604 0.015394 0.410469] }
+
+Material "diffuse_13_00" : lambertian { albedo [0.00503 0.345306 0.542622] }
+Material "diffuse_13_01" : lambertian { albedo [0.388105 0.451228 0.067384] }
+Material "diffuse_13_02" : lambertian { albedo [0.006706 0.051494 0.266303] }
+Material "diffuse_13_03" : lambertian { albedo [0.379399 0.272443 0.220791] }
+Material "diffuse_13_04" : lambertian { albedo [0.217094 0.065683 0.161898] }
+Material "diffuse_13_06" : lambertian { albedo [0.066101 0.40966 0.254093] }
+Material "diffuse_13_07" : lambertian { albedo [0.342996 0.003449 0.152216] }
+Material "diffuse_13_08" : lambertian { albedo [0.330897 0.03243 0.609888] }
+Material "diffuse_13_09" : lambertian { albedo [0.179094 0.758811 0.092159] }
+Material "diffuse_13_10" : lambertian { albedo [0.054788 0.787642 0.620919] }
+Material "diffuse_13_11" : lambertian { albedo [0.049867 0.415354 0.38612] }
+Material "diffuse_13_12" : lambertian { albedo [0.331935 0.324863 0.116254] }
+Material "diffuse_13_13" : lambertian { albedo [0.14246 0.412674 0.207345] }
+Material "diffuse_13_14" : lambertian { albedo [0.034567 0.503621 0.069812] }
+Material "diffuse_13_15" : lambertian { albedo [0.902064 0.013902 0.23619] }
+Material "diffuse_13_16" : lambertian { albedo [0.168217 0.017345 0.146594] }
+Material "diffuse_13_17" : lambertian { albedo [0.194808 0.315716 0.019477] }
+Material "diffuse_13_18" : lambertian { albedo [0.312386 0.406527 0.087954] }
+Material "diffuse_13_19" : lambertian { albedo [0.228663 0.132869 0.141072] }
+Material "diffuse_13_20" : lambertian { albedo [0.28055 0.347146 0.041598] }
+Material "diffuse_13_21" : lambertian { albedo [0.251678 0.586682 0.000308] }
+
+Material "diffuse_14_00" : lambertian { albedo [0.130059 0.172399 0.57431] }
+Material "diffuse_14_01" : lambertian { albedo [0.241573 0.020452 0.739673] }
+Material "diffuse_14_02" : lambertian { albedo [0.914062 0.007124 0.001141] }
+Material "diffuse_14_03" : lambertian { albedo [0.15212 0.284127 0.528526] }
+Material "diffuse_14_04" : lambertian { albedo [0.31627 0.309518 0.06938] }
+Material "diffuse_14_05" : lambertian { albedo [0.129263 0.597346 0.271666] }
+Material "diffuse_14_06" : lambertian { albedo [0.098641 0.005752 0.037228] }
+Material "diffuse_14_07" : lambertian { albedo [0.011746 0.005803 0.012791] }
+Material "diffuse_14_08" : lambertian { albedo [0.841496 0.083171 0.013346] }
+Material "metal_14_09" : metal { albedo [0.505777 0.904283 0.964621] fuzz 0.178071 }
+Material "diffuse_14_11" : lambertian { albedo [0.053118 0.161906 0.071343] }
+Material "diffuse_14_12" : lambertian { albedo [0.157822 0.010518 0.361917] }
+Material "diffuse_14_13" : lambertian { albedo [0.167146 0.023766 0.022093] }
+Material "diffuse_14_14" : lambertian { albedo [0.218888 0.084444 0.029245] }
+Material "diffuse_14_15" : lambertian { albedo [0.001139 0.036761 0.157884] }
+Material "metal_14_16" : metal { albedo [0.943996 0.639806 0.55261] fuzz 0.277919 }
+Material "diffuse_14_17" : lambertian { albedo [0.163198 0.161307 0.05507] }
+Material "diffuse_14_18" : lambertian { albedo [0.015882 0.17644 0.308015] }
+Material "diffuse_14_19" : lambertian { albedo [0.064305 0.030133 0.131004] }
+Material "metal_14_20" : metal { albedo [0.890507 0.702873 0.840372] fuzz 0.213353 }
+Material "diffuse_14_21" : lambertian { albedo [0.068757 0.302778 0.478781] }
+
+Material "diffuse_15_00" : lambertian { albedo [0.665981 0.416973 0.11666] }
+Material "diffuse_15_01" : lambertian { albedo [0.269771 0.762201 0.013395] }
+Material "diffuse_15_02" : lambertian { albedo [0.184414 0.042555 0.198358] }
+Material "diffuse_15_03" : lambertian { albedo [0.346205 0.470744 0.198512] }
+Material "diffuse_15_05" : lambertian { albedo [0.029051 0.004346 0.014535] }
+Material "diffuse_15_06" : lambertian { albedo [0.366542 0.279824 0.07271] }
+Material "diffuse_15_07" : lambertian { albedo [0.104851 0.063926 0.798286] }
+Material "diffuse_15_08" : lambertian { albedo [0.084781 0.670441 0.38688] }
+Material "diffuse_15_09" : lambertian { albedo [0.059414 0.341837 0.067175] }
+Material "diffuse_15_10" : lambertian { albedo [0.003284 0.322659 0.209383] }
+Material "diffuse_15_11" : lambertian { albedo [0.138915 0.023927 0.284627] }
+Material "metal_15_12" : metal { albedo [0.954324 0.76259 0.591828] fuzz 0.294131 }
+Material "diffuse_15_13" : lambertian { albedo [0.047822 0.326704 0.658306] }
+Material "diffuse_15_14" : lambertian { albedo [0.231738 0.425274 0.305789] }
+Material "metal_15_15" : metal { albedo [0.878865 0.958081 0.693063] fuzz 0.01678 }
+Material "metal_15_16" : metal { albedo [0.671236 0.860048 0.724437] fuzz 0.204979 }
+Material "metal_15_17" : metal { albedo [0.572809 0.582955 0.815302] fuzz 0.098969 }
+Material "metal_15_18" : metal { albedo [0.550436 0.954947 0.634829] fuzz 0.354394 }
+Material "diffuse_15_19" : lambertian { albedo [0.308611 0.29382 0.173229] }
+Material "diffuse_15_20" : lambertian { albedo [0.406461 0.464608 0.490454] }
+Material "diffuse_15_21" : lambertian { albedo [0.643219 0.053027 0.01933] }
+
+Material "diffuse_16_00" : lambertian { albedo [0.684274 0.439659 0.414244] }
+Material "diffuse_16_01" : lambertian { albedo [0.415635 0.169287 0.394373] }
+Material "diffuse_16_02" : lambertian { albedo [0.198849 0.010522 0.183181] }
+Material "metal_16_03" : metal { albedo [0.567834 0.589411 0.822998] fuzz 0.289952 }
+Material "diffuse_16_04" : lambertian { albedo [0.669513 0.054146 0.031064] }
+Material "diffuse_16_05" : lambertian { albedo [0.099479 0.412746 0.098396] }
+Material "diffuse_16_07" : lambertian { albedo [0.152486 0.398685 0.151318] }
+Material "diffuse_16_08" : lambertian { albedo [0.44485 0.365699 0.128252] }
+Material "diffuse_16_09" : lambertian { albedo [0.505075 0.065757 0.11159] }
+Material "diffuse_16_10" : lambertian { albedo [0.22918 0.292678 0.516205] }
+Material "diffuse_16_11" : lambertian { albedo [0.341088 0.45047 0.352715] }
+Material "diffuse_16_12" : lambertian { albedo [0.244057 0.585927 0.213998] }
+Material "metal_16_13" : metal { albedo [0.621921 0.933244 0.621998] fuzz 0.050713 }
+Material "diffuse_16_14" : lambertian { albedo [0.339578 0.316724 0.185827] }
+Material "diffuse_16_15" : lambertian { albedo [0.045228 0.13159 0.471223] }
+Material "diffuse_16_16" : lambertian { albedo [0.415724 0.620536 0.221656] }
+Material "diffuse_16_17" : lambertian { albedo [0.068919 0.191782 0.056904] }
+Material "diffuse_16_18" : lambertian { albedo [0.148673 0.394954 0.48455] }
+Material "diffuse_16_19" : lambertian { albedo [0.173186 0.109882 0.067] }
+Material "diffuse_16_20" : lambertian { albedo [0.959262 0.225126 0.91269] }
+Material "diffuse_16_21" : lambertian { albedo [0.032072 0.008729 0.068511] }
+
+Material "diffuse_17_00" : lambertian { albedo [0.255061 0.316673 0.189302] }
+Material "metal_17_02" : metal { albedo [0.913892 0.979813 0.582707] fuzz 0.054004 }
+Material "diffuse_17_03" : lambertian { albedo [0.194656 0.507751 0.449047] }
+Material "diffuse_17_04" : lambertian { albedo [0.417798 0.113167 0.506263] }
+Material "metal_17_05" : metal { albedo [0.922385 0.504221 0.59604] fuzz 0.093624 }
+Material "diffuse_17_06" : lambertian { albedo [0.039924 0.028242 0.150814] }
+Material "metal_17_07" : metal { albedo [0.581602 0.988739 0.785577] fuzz 0.462632 }
+Material "diffuse_17_08" : lambertian { albedo [0.041371 0.757905 0.120527] }
+Material "diffuse_17_09" : lambertian { albedo [0.809225 0.053491 0.157173] }
+Material "diffuse_17_10" : lambertian { albedo [0.487681 0.391605 0.273919] }
+Material "diffuse_17_11" : lambertian { albedo [0.097816 0.025953 0.101414] }
+Material "diffuse_17_12" : lambertian { albedo [0.603436 0.086797 0.081632] }
+Material "diffuse_17_13" : lambertian { albedo [0.420975 0.625187 0.128018] }
+Material "metal_17_14" : metal { albedo [0.774527 0.777011 0.955014] fuzz 0.132693 }
+Material "diffuse_17_15" : lambertian { albedo [0.182314 0.244691 0.483654] }
+Material "diffuse_17_16" : lambertian { albedo [0.436601 0.714803 0.398485] }
+Material "diffuse_17_17" : lambertian { albedo [0.214468 0.357931 0.2464] }
+Material "diffuse_17_18" : lambertian { albedo [0.058102 0.000983 0.212308] }
+Material "diffuse_17_20" : lambertian { albedo [0.059077 0.524163 0.145776] }
+Material "diffuse_17_21" : lambertian { albedo [0.016252 0.665845 0.548252] }
+
+Material "diffuse_18_00" : lambertian { albedo [0.30634 0.279542 0.371856] }
+Material "diffuse_18_01" : lambertian { albedo [0.054627 0.378012 0.157666] }
+Material "diffuse_18_02" : lambertian { albedo [0.010002 0.220897 0.09398] }
+Material "metal_18_03" : metal { albedo [0.564984 0.810315 0.582915] fuzz 0.30743 }
+Material "metal_18_04" : metal { albedo [0.823665 0.888536 0.689838] fuzz 0.125057 }
+Material "diffuse_18_05" : lambertian { albedo [0.033999 0.010995 0.139933] }
+Material "diffuse_18_06" : lambertian { albedo [0.276733 0.250732 0.124968] }
+Material "diffuse_18_07" : lambertian { albedo [0.128238 0.557603 0.172242] }
+Material "diffuse_18_08" : lambertian { albedo [0.066368 0.186038 0.233105] }
+Material "diffuse_18_09" : lambertian { albedo [0.229206 0.351998 0.615123] }
+Material "metal_18_10" : metal { albedo [0.883773 0.546056 0.518529] fuzz 0.154513 }
+Material "diffuse_18_11" : lambertian { albedo [0.069871 0.404959 0.20166] }
+Material "diffuse_18_12" : lambertian { albedo [0.007745 0.429402 0.424015] }
+Material "diffuse_18_13" : lambertian { albedo [0.297471 0.079089 0.687772] }
+Material "diffuse_18_14" : lambertian { albedo [0.275711 0.255657 0.358865] }
+Material "diffuse_18_15" : lambertian { albedo [0.160254 0.296754 0.426658] }
+Material "diffuse_18_16" : lambertian { albedo [0.070374 0.289862 0.414154] }
+Material "diffuse_18_17" : lambertian { albedo [0.326897 0.448726 0.05993] }
+Material "diffuse_18_18" : lambertian { albedo [0.789072 0.422033 0.002608] }
+Material "diffuse_18_19" : lambertian { albedo [0.194682 0.15089 0.069674] }
+Material "metal_18_20" : metal { albedo [0.976514 0.654966 0.683981] fuzz 0.220169 }
+
+Material "diffuse_19_00" : lambertian { albedo [0.143209 0.118692 0.361249] }
+Material "diffuse_19_01" : lambertian { albedo [0.533374 0.118952 0.009641] }
+Material "diffuse_19_02" : lambertian { albedo [0.828654 0.069918 0.047048] }
+Material "diffuse_19_03" : lambertian { albedo [0.065596 0.268973 0.293482] }
+Material "diffuse_19_04" : lambertian { albedo [0.42282 0.016003 0.046542] }
+Material "diffuse_19_05" : lambertian { albedo [0.124173 0.021965 0.314722] }
+Material "diffuse_19_06" : lambertian { albedo [0.678821 0.086789 0.089687] }
+Material "diffuse_19_07" : lambertian { albedo [0.556885 0.297994 0.291897] }
+Material "diffuse_19_08" : lambertian { albedo [0.091813 0.602211 0.019796] }
+Material "diffuse_19_09" : lambertian { albedo [0.085465 0.050315 0.069465] }
+Material "diffuse_19_10" : lambertian { albedo [0.175926 0.030559 0.184767] }
+Material "diffuse_19_11" : lambertian { albedo [0.078246 0.317738 0.701377] }
+Material "diffuse_19_12" : lambertian { albedo [0.569618 0.149575 0.193649] }
+Material "diffuse_19_13" : lambertian { albedo [0.353271 0.523841 0.010861] }
+Material "diffuse_19_14" : lambertian { albedo [0.041586 0.268636 0.571911] }
+Material "diffuse_19_15" : lambertian { albedo [0.263692 0.161519 0.285223] }
+Material "diffuse_19_16" : lambertian { albedo [0.67146 0.129385 0.48995] }
+Material "metal_19_17" : metal { albedo [0.869697 0.530551 0.549712] fuzz 0.322946 }
+Material "metal_19_18" : metal { albedo [0.521657 0.636405 0.961996] fuzz 0.137154 }
+Material "diffuse_19_19" : lambertian { albedo [0.075891 0.055764 0.070142] }
+Material "diffuse_19_20" : lambertian { albedo [0.104177 0.374774 0.003212] }
+Material "diffuse_19_21" : lambertian { albedo [0.061635 0.044947 0.148146] }
+
+Material "diffuse_20_00" : lambertian { albedo [0.201826 0.03253 0.354816] }
+Material "diffuse_20_01" : lambertian { albedo [0.705495 0.257262 0.774584] }
+Material "diffuse_20_03" : lambertian { albedo [0.302817 0.109686 0.082667] }
+Material "metal_20_04" : metal { albedo [0.870717 0.959549 0.712142] fuzz 0.475036 }
+Material "diffuse_20_05" : lambertian { albedo [0.016273 0.061106 0.247676] }
+Material "metal_20_06" : metal { albedo [0.8903 0.541454 0.896955] fuzz 0.132576 }
+Material "diffuse_20_07" : lambertian { albedo [0.064707 0.021174 0.319578] }
+Material "diffuse_20_08" : lambertian { albedo [0.092981 0.067116 0.047605] }
+Material "diffuse_20_09" : lambertian { albedo [0.021159 0.02491 0.415592] }
+Material "diffuse_20_10" : lambertian { albedo [0.093858 0.20263 0.148908] }
+Material "diffuse_20_11" : lambertian { albedo [0.208133 0.186781 0.498988] }
+Material "diffuse_20_12" : lambertian { albedo [0.113063 0.153675 0.013898] }
+Material "diffuse_20_13" : lambertian { albedo [0.030853 0.031619 0.124977] }
+Material "diffuse_20_14" : lambertian { albedo [0.103087 0.019036 0.072499] }
+Material "diffuse_20_15" : lambertian { albedo [0.085043 0.517256 0.054467] }
+Material "diffuse_20_17" : lambertian { albedo [0.082503 0.42116 0.002844] }
+Material "diffuse_20_18" : lambertian { albedo [0.009843 0.136171 0.581606] }
+Material "diffuse_20_19" : lambertian { albedo [0.160689 0.151825 0.455343] }
+Material "diffuse_20_20" : lambertian { albedo [0.644281 0.099716 0.041498] }
+Material "diffuse_20_21" : lambertian { albedo [0.044122 0.805022 0.097819] }
+
+Material "diffuse_21_00" : lambertian { albedo [0.304911 0.720112 0.66741] }
+Material "diffuse_21_01" : lambertian { albedo [0.365303 0.265968 0.224254] }
+Material "diffuse_21_02" : lambertian { albedo [0.055529 0.181819 0.177708] }
+Material "metal_21_03" : metal { albedo [0.538926 0.735797 0.811106] fuzz 0.222642 }
+Material "diffuse_21_04" : lambertian { albedo [0.360574 0.051377 0.426098] }
+Material "diffuse_21_06" : lambertian { albedo [0.023186 0.014239 0.012571] }
+Material "metal_21_07" : metal { albedo [0.629137 0.562704 0.701953] fuzz 0.198301 }
+Material "diffuse_21_08" : lambertian { albedo [0.451084 0.183266 0.213653] }
+Material "diffuse_21_09" : lambertian { albedo [0.342431 0.103617 0.138772] }
+Material "diffuse_21_11" : lambertian { albedo [0.443642 0.08255 0.458815] }
+Material "metal_21_12" : metal { albedo [0.982656 0.693374 0.885124] fuzz 0.149346 }
+Material "metal_21_13" : metal { albedo [0.576161 0.929677 0.969379] fuzz 0.106825 }
+Material "diffuse_21_14" : lambertian { albedo [0.072116 0.047325 0.52595] }
+Material "diffuse_21_15" : lambertian { albedo [0.046227 0.280889 0.092617] }
+Material "metal_21_16" : metal { albedo [0.503666 0.762243 0.617145] fuzz 0.157836 }
+Material "diffuse_21_17" : lambertian { albedo [0.219341 0.310935 0.017772] }
+Material "diffuse_21_18" : lambertian { albedo [0.078499 0.00861 0.296223] }
+Material "diffuse_21_19" : lambertian { albedo [0.114572 0.139975 0.2445] }
+Material "diffuse_21_20" : lambertian { albedo [0.172421 0.690917 0.163901] }
+Material "diffuse_21_21" : lambertian { albedo [0.084184 0.248452 0.010235] }
+
+World {
+    # x from -11 to -10
+    Shape : moving_sphere { from [-10.692973 0.2 -10.500131] to [-10.692973 0.599602 -10.500131] time [0 1] radius 0.2 material "diffuse_00_00" }
+    Shape : sphere { center [-10.124377 0.2 -9.292674] radius 0.2 material "metal_00_01" }
+    Shape : moving_sphere { from [-10.429144 0.2 -8.42076] to [-10.429144 0.58699 -8.42076] time [0 1] radius 0.2 material "diffuse_00_02" }
+    Shape : moving_sphere { from [-10.130305 0.2 -7.650998] to [-10.130305 0.614134 -7.650998] time [0 1] radius 0.2 material "diffuse_00_03" }
+    Shape : moving_sphere { from [-10.971364 0.2 -6.57112] to [-10.971364 0.508388 -6.57112] time [0 1] radius 0.2 material "diffuse_00_04" }
+    Shape : sphere { center [-10.520486 0.2 -5.275671] radius 0.2 material $glass }
+    Shape : moving_sphere { from [-10.704395 0.2 -4.691193] to [-10.704395 0.363537 -4.691193] time [0 1] radius 0.2 material "diffuse_00_06" }
+    Shape : moving_sphere { from [-10.380283 0.2 -3.6444] to [-10.380283 0.33539 -3.6444] time [0 1] radius 0.2 material "diffuse_00_07" }
+    Shape : moving_sphere { from [-10.803104 0.2 -2.684093] to [-10.803104 0.639957 -2.684093] time [0 1] radius 0.2 material "diffuse_00_08" }
+    Shape : moving_sphere { from [-10.417939 0.2 -1.773222] to [-10.417939 0.363196 -1.773222] time [0 1] radius 0.2 material "diffuse_00_09" }
+    Shape : moving_sphere { from [-10.237621 0.2 -0.640532] to [-10.237621 0.585921 -0.640532] time [0 1] radius 0.2 material "diffuse_00_10" }
+    Shape : moving_sphere { from [-10.280648 0.2 0.806523] to [-10.280648 0.251207 0.806523] time [0 1] radius 0.2 material "diffuse_00_11" }
+    Shape : moving_sphere { from [-10.536554 0.2 1.283086] to [-10.536554 0.528489 1.283086] time [0 1] radius 0.2 material "diffuse_00_12" }
+    Shape : moving_sphere { from [-10.133125 0.2 2.493939] to [-10.133125 0.643682 2.493939] time [0 1] radius 0.2 material "diffuse_00_13" }
+    Shape : moving_sphere { from [-10.557128 0.2 3.463623] to [-10.557128 0.395096 3.463623] time [0 1] radius 0.2 material "diffuse_00_14" }
+    Shape : moving_sphere { from [-10.181641 0.2 4.457907] to [-10.181641 0.548085 4.457907] time [0 1] radius 0.2 material "diffuse_00_15" }
+    Shape : moving_sphere { from [-10.722557 0.2 5.47225] to [-10.722557 0.528403 5.47225] time [0 1] radius 0.2 material "diffuse_00_16" }
+    Shape : moving_sphere { from [-10.57794 0.2 6.007944] to [-10.57794 0.596471 6.007944] time [0 1] radius 0.2 material "diffuse_00_17" }
+    Shape : moving_sphere { from [-10.740565 0.2 7.130503] to [-10.740565 0.513349 7.130503] time [0 1] radius 0.2 material "diffuse_00_18" }
+    Shape : sphere { center [-10.309792 0.2 8.188988] radius 0.2 material "metal_00_19" }
+    Shape : moving_sphere { from [-10.744152 0.2 9.333869] to [-10.744152 0.624188 9.333869] time [0 1] radius 0.2 material "diffuse_00_20" }
+    Shape : moving_sphere { from [-10.909539 0.2 10.41487] to [-10.909539 0.251459 10.41487] time [0 1] radius 0.2 material "diffuse_00_21" }
+
+    # x from -10 to -9
+    Shape : moving_sphere { from [-9.663447 0.2 -10.241268] to [-9.663447 0.286426 -10.241268] time [0 1] radius 0.2 material "diffuse_01_00" }
+    Shape : moving_sphere { from [-9.749233 0.2 -9.325685] to [-9.749233 0.535421 -9.325685] time [0 1] radius 0.2 material "diffuse_01_01" }
+    Shape : sphere { center [-9.879123 0.2 -8.599238] radius 0.2 material "metal_01_02" }
+    Shape : moving_sphere { from [-9.977624 0.2 -7.688749] to [-9.977624 0.351342 -7.688749] time [0 1] radius 0.2 material "diffuse_01_03" }
+    Shape : sphere { center [-9.549319 0.2 -6.287324] radius 0.2 material "metal_01_04" }
+    Shape : moving_sphere { from [-9.213038 0.2 -5.244641] to [-9.213038 0.660583 -5.244641] time [0 1] radius 0.2 material "diffuse_01_05" }
+    Shape : moving_sphere { from [-9.908425 0.2 -4.241277] to [-9.908425 0.55949 -4.241277] time [0 1] radius 0.2 material "diffuse_01_06" }
+    Shape : moving_sphere { from [-9.520863 0.2 -3.390547] to [-9.520863 0.332591 -3.390547] time [0 1] radius 0.2 material "diffuse_01_07" }
+    Shape : moving_sphere { from [-9.381226 0.2 -2.249796] to [-9.381226 0.26512 -2.249796] time [0 1] radius 0.2 material "diffuse_01_08" }
+    Shape : moving_sphere { from [-9.18649 0.2 -1.313266] to [-9.18649 0.261139 -1.313266] time [0 1] radius 0.2 material "diffuse_01_09" }
+    Shape : moving_sphere { from [-9.643476 0.2 -0.494112] to [-9.643476 0.687447 -0.494112] time [0 1] radius 0.2 material "diffuse_01_10" }
+    Shape : moving_sphere { from [-9.181336 0.2 0.799142] to [-9.181336 0.457211 0.799142] time [0 1] radius 0.2 material "diffuse_01_11" }
+    Shape : sphere { center [-9.710546 0.2 1.624453] radius 0.2 material "metal_01_12" }
+    Shape : moving_sphere { from [-9.999547 0.2 2.109532] to [-9.999547 0.665172 2.109532] time [0 1] radius 0.2 material "diffuse_01_13" }
+    Shape : moving_sphere { from [-9.259559 0.2 3.425132] to [-9.259559 0.339423 3.425132] time [0 1] radius 0.2 material "diffuse_01_14" }
+    Shape : moving_sphere { from [-9.666184 0.2 4.672908] to [-9.666184 0.588249 4.672908] time [0 1] radius 0.2 material "diffuse_01_15" }
+    Shape : moving_sphere { from [-9.29253 0.2 5.5107] to [-9.29253 0.434326 5.5107] time [0 1] radius 0.2 material "diffuse_01_16" }
+    Shape : moving_sphere { from [-9.12459 0.2 6.108318] to [-9.12459 0.505177 6.108318] time [0 1] radius 0.2 material "diffuse_01_17" }
+    Shape : moving_sphere { from [-9.262204 0.2 7.150287] to [-9.262204 0.244855 7.150287] time [0 1] radius 0.2 material "diffuse_01_18" }
+    Shape : moving_sphere { from [-9.986823 0.2 8.072268] to [-9.986823 0.400605 8.072268] time [0 1] radius 0.2 material "diffuse_01_19" }
+    Shape : sphere { center [-9.972174 0.2 9.611124] radius 0.2 material "metal_01_20" }
+    Shape : sphere { center [-9.115311 0.2 10.342031] radius 0.2 material "metal_01_21" }
+
+    # x from -9 to -8
+    Shape : moving_sphere { from [-8.355579 0.2 -10.45835] to [-8.355579 0.236293 -10.45835] time [0 1] radius 0.2 material "diffuse_02_00" }
+    Shape : moving_sphere { from [-8.426876 0.2 -9.735815] to [-8.426876 0.272585 -9.735815] time [0 1] radius 0.2 material "diffuse_02_01" }
+    Shape : sphere { center [-8.595884 0.2 -8.210201] radius 0.2 material "metal_02_02" }
+    Shape : moving_sphere { from [-8.960225 0.2 -7.379068] to [-8.960225 0.698101 -7.379068] time [0 1] radius 0.2 material "diffuse_02_03" }
+    Shape : sphere { center [-8.518791 0.2 -6.943318] radius 0.2 material "metal_02_04" }
+    Shape : sphere { center [-8.49799 0.2 -5.192829] radius 0.2 material "metal_02_05" }
+    Shape : moving_sphere { from [-8.657871 0.2 -4.118926] to [-8.657871 0.367173 -4.118926] time [0 1] radius 0.2 material "diffuse_02_06" }
+    Shape : moving_sphere { from [-8.168973 0.2 -3.48815] to [-8.168973 0.355153 -3.48815] time [0 1] radius 0.2 material "diffuse_02_07" }
+    Shape : moving_sphere { from [-8.618038 0.2 -2.560608] to [-8.618038 0.669237 -2.560608] time [0 1] radius 0.2 material "diffuse_02_08" }
+    Shape : moving_sphere { from [-8.397735 0.2 -1.944761] to [-8.397735 0.35237 -1.944761] time [0 1] radius 0.2 material "diffuse_02_09" }
+    Shape : moving_sphere { from [-8.991036 0.2 -0.287484] to [-8.991036 0.580988 -0.287484] time [0 1] radius 0.2 material "diffuse_02_10" }
+    Shape : moving_sphere { from [-8.601745 0.2 0.482848] to [-8.601745 0.251136 0.482848] time [0 1] radius 0.2 material "diffuse_02_11" }
+    Shape : moving_sphere { from [-8.242034 0.2 1.609006] to [-8.242034 0.686252 1.609006] time [0 1] radius 0.2 material "diffuse_02_12" }
+    Shape : moving_sphere { from [-8.999852 0.2 2.499479] to [-8.999852 0.547029 2.499479] time [0 1] radius 0.2 material "diffuse_02_13" }
+    Shape : moving_sphere { from [-8.996134 0.2 3.630036] to [-8.996134 0.428499 3.630036] time [0 1] radius 0.2 material "diffuse_02_14" }
+    Shape : moving_sphere { from [-8.706047 0.2 4.430697] to [-8.706047 0.616343 4.430697] time [0 1] radius 0.2 material "diffuse_02_15" }
+    Shape : sphere { center [-8.528983 0.2 5.350715] radius 0.2 material "metal_02_16" }
+    Shape : moving_sphere { from [-8.785801 0.2 6.449094] to [-8.785801 0.541558 6.449094] time [0 1] radius 0.2 material "diffuse_02_17" }
+    Shape : moving_sphere { from [-8.366711 0.2 7.280383] to [-8.366711 0.239553 7.280383] time [0 1] radius 0.2 material "diffuse_02_18" }
+    Shape : moving_sphere { from [-8.328047 0.2 8.175666] to [-8.328047 0.587191 8.175666] time [0 1] radius 0.2 material "diffuse_02_19" }
+    Shape : moving_sphere { from [-8.260593 0.2 9.07646] to [-8.260593 0.69715 9.07646] time [0 1] radius 0.2 material "diffuse_02_20" }
+    Shape : sphere { center [-8.93816 0.2 10.114188] radius 0.2 material "metal_02_21" }
+
+    # x from -8 to -7
+    Shape : moving_sphere { from [-7.845189 0.2 -10.795575] to [-7.845189 0.579567 -10.795575] time [0 1] radius 0.2 material "diffuse_03_00" }
+    Shape : moving_sphere { from [-7.391172 0.2 -9.993436] to [-7.391172 0.447223 -9.993436] time [0 1] radius 0.2 material "diffuse_03_01" }
+    Shape : moving_sphere { from [-7.316903 0.2 -8.538584] to [-7.316903 0.614196 -8.538584] time [0 1] radius 0.2 material "diffuse_03_02" }
+    Shape : moving_sphere { from [-7.883995 0.2 -7.819858] to [-7.883995 0.461 -7.819858] time [0 1] radius 0.2 material "diffuse_03_03" }
+    Shape : moving_sphere { from [-7.507993 0.2 -6.788652] to [-7.507993 0.314293 -6.788652] time [0 1] radius 0.2 material "diffuse_03_04" }
+    Shape : moving_sphere { from [-7.869767 0.2 -5.372761] to [-7.869767 0.550482 -5.372761] time [0 1] radius 0.2 material "diffuse_03_05" }
+    Shape : moving_sphere { from [-7.439123 0.2 -4.51851] to [-7.439123 0.642117 -4.51851] time [0 1] radius 0.2 material "diffuse_03_06" }
+    Shape : moving_sphere { from [-7.860356 0.2 -3.514089] to [-7.860356 0.401763 -3.514089] time [0 1] radius 0.2 material "diffuse_03_07" }
+    Shape : moving_sphere { from [-7.582623 0.2 -2.727367] to [-7.582623 0.571139 -2.727367] time [0 1] radius 0.2 material "diffuse_03_08" }
+    Shape : sphere { center [-7.647155 0.2 -1.32108] radius 0.2 material "metal_03_09" }
+    Shape : moving_sphere { from [-7.791586 0.2 -0.397704] to [-7.791586 0.252041 -0.397704] time [0 1] radius 0.2 material "diffuse_03_10" }
+    Shape : moving_sphere { from [-7.725085 0.2 0.47168] to [-7.725085 0.322795 0.47168] time [0 1] radius 0.2 material "diffuse_03_11" }
+    Shape : moving_sphere { from [-7.439047 0.2 1.562849] to [-7.439047 0.675368 1.562849] time [0 1] radius 0.2 material "diffuse_03_12" }
+    Shape : sphere { center [-7.490169 0.2 2.567729] radius 0.2 material $glass }
+    Shape : moving_sphere { from [-7.501947 0.2 3.807118] to [-7.501947 0.687529 3.807118] time [0 1] radius 0.2 material "diffuse_03_14" }
+    Shape : moving_sphere { from [-7.326273 0.2 4.525033] to [-7.326273 0.621313 4.525033] time [0 1] radius 0.2 material "diffuse_03_15" }
+    Shape : moving_sphere { from [-7.535269 0.2 5.741952] to [-7.535269 0.358893 5.741952] time [0 1] radius 0.2 material "diffuse_03_16" }
+    Shape : moving_sphere { from [-7.268263 0.2 6.128983] to [-7.268263 0.551312 6.128983] time [0 1] radius 0.2 material "diffuse_03_17" }
+    Shape : moving_sphere { from [-7.3639 0.2 7.28938] to [-7.3639 0.359578 7.28938] time [0 1] radius 0.2 material "diffuse_03_18" }
+    Shape : moving_sphere { from [-7.616731 0.2 8.865668] to [-7.616731 0.562916 8.865668] time [0 1] radius 0.2 material "diffuse_03_19" }
+    Shape : sphere { center [-7.113983 0.2 9.553813] radius 0.2 material "metal_03_20" }
+    Shape : moving_sphere { from [-7.839646 0.2 10.895081] to [-7.839646 0.207641 10.895081] time [0 1] radius 0.2 material "diffuse_03_21" }
+
+    # x from -7 to -6
+    Shape : sphere { center [-6.631267 0.2 -10.258322] radius 0.2 material "metal_04_00" }
+    Shape : moving_sphere { from [-6.912236 0.2 -9.838202] to [-6.912236 0.348704 -9.838202] time [0 1] radius 0.2 material "diffuse_04_01" }
+    Shape : sphere { center [-6.884756 0.2 -8.249627] radius 0.2 material $glass }
+    Shape : moving_sphere { from [-6.360405 0.2 -7.47139] to [-6.360405 0.666732 -7.47139] time [0 1] radius 0.2 material "diffuse_04_03" }
+    Shape : moving_sphere { from [-6.351092 0.2 -6.950497] to [-6.351092 0.308803 -6.950497] time [0 1] radius 0.2 material "diffuse_04_04" }
+    Shape : moving_sphere { from [-6.503482 0.2 -5.719143] to [-6.503482 0.349721 -5.719143] time [0 1] radius 0.2 material "diffuse_04_05" }
+    Shape : moving_sphere { from [-6.429072 0.2 -4.60795] to [-6.429072 0.623953 -4.60795] time [0 1] radius 0.2 material "diffuse_04_06" }
+    Shape : moving_sphere { from [-6.543145 0.2 -3.17445] to [-6.543145 0.362711 -3.17445] time [0 1] radius 0.2 material "diffuse_04_07" }
+    Shape : moving_sphere { from [-6.878463 0.2 -2.461284] to [-6.878463 0.505391 -2.461284] time [0 1] radius 0.2 material "diffuse_04_08" }
+    Shape : sphere { center [-6.188219 0.2 -1.874901] radius 0.2 material "metal_04_09" }
+    Shape : moving_sphere { from [-6.302549 0.2 -0.985654] to [-6.302549 0.5313 -0.985654] time [0 1] radius 0.2 material "diffuse_04_10" }
+    Shape : moving_sphere { from [-6.144539 0.2 0.692226] to [-6.144539 0.308482 0.692226] time [0 1] radius 0.2 material "diffuse_04_11" }
+    Shape : sphere { center [-6.926817 0.2 1.490991] radius 0.2 material "metal_04_12" }
+    Shape : moving_sphere { from [-6.451091 0.2 2.473204] to [-6.451091 0.27935 2.473204] time [0 1] radius 0.2 material "diffuse_04_13" }
+    Shape : moving_sphere { from [-6.538985 0.2 3.848616] to [-6.538985 0.439469 3.848616] time [0 1] radius 0.2 material "diffuse_04_14" }
+    Shape : moving_sphere { from [-6.761962 0.2 4.169638] to [-6.761962 0.36438 4.169638] time [0 1] radius 0.2 material "diffuse_04_15" }
+    Shape : moving_sphere { from [-6.918504 0.2 5.048509] to [-6.918504 0.29646 5.048509] time [0 1] radius 0.2 material "diffuse_04_16" }
+    Shape : moving_sphere { from [-6.73099 0.2 6.241213] to [-6.73099 0.693585 6.241213] time [0 1] radius 0.2 material "diffuse_04_17" }
+    Shape : moving_sphere { from [-6.258521 0.2 7.251384] to [-6.258521 0.223205 7.251384] time [0 1] radius 0.2 material "diffuse_04_18" }
+    Shape : moving_sphere { from [-6.970449 0.2 8.241148] to [-6.970449 0.643507 8.241148] time [0 1] radius 0.2 material "diffuse_04_19" }
+    Shape : moving_sphere { from [-6.117897 0.2 9.382856] to [-6.117897 0.554648 9.382856] time [0 1] radius 0.2 material "diffuse_04_20" }
+    Shape : sphere { center [-6.795947 0.2 10.21583] radius 0.2 material "metal_04_21" }
+
+    # x from -6 to -5
+    Shape : moving_sphere { from [-5.758511 0.2 -10.481822] to [-5.758511 0.365378 -10.481822] time [0 1] radius 0.2 material "diffuse_05_00" }
+    Shape : moving_sphere { from [-5.195569 0.2 -9.670744] to [-5.195569 0.682641 -9.670744] time [0 1] radius 0.2 material "diffuse_05_01" }
+    Shape : sphere { center [-5.653881 0.2 -8.972297] radius 0.2 material "metal_05_02" }
+    Shape : moving_sphere { from [-5.804101 0.2 -7.566921] to [-5.804101 0.424521 -7.566921] time [0 1] radius 0.2 material "diffuse_05_03" }
+    Shape : moving_sphere { from [-5.797034 0.2 -6.889235] to [-5.797034 0.374058 -6.889235] time [0 1] radius 0.2 material "diffuse_05_04" }
+    Shape : moving_sphere { from [-5.482864 0.2 -5.891302] to [-5.482864 0.293762 -5.891302] time [0 1] radius 0.2 material "diffuse_05_05" }
+    Shape : moving_sphere { from [-5.971218 0.2 -4.243577] to [-5.971218 0.364911 -4.243577] time [0 1] radius 0.2 material "diffuse_05_06" }
+    Shape : moving_sphere { from [-5.375926 0.2 -3.605905] to [-5.375926 0.324508 -3.605905] time [0 1] radius 0.2 material "diffuse_05_07" }
+    Shape : moving_sphere { from [-5.901314 0.2 -2.335715] to [-5.901314 0.612461 -2.335715] time [0 1] radius 0.2 material "diffuse_05_08" }
+    Shape : moving_sphere { from [-5.871165 0.2 -1.261141] to [-5.871165 0.569753 -1.261141] time [0 1] radius 0.2 material "diffuse_05_09" }
+    Shape : sphere { center [-5.96607 0.2 -0.304536] radius 0.2 material "metal_05_10" }
+    Shape : moving_sphere { from [-5.435002 0.2 0.809166] to [-5.435002 0.212945 0.809166] time [0 1] radius 0.2 material "diffuse_05_11" }
+    Shape : moving_sphere { from [-5.461296 0.2 1.564867] to [-5.461296 0.431148 1.564867] time [0 1] radius 0.2 material "diffuse_05_12" }
+    Shape : moving_sphere { from [-5.278657 0.2 2.635131] to [-5.278657 0.491167 2.635131] time [0 1] radius 0.2 material "diffuse_05_13" }
+    Shape : moving_sphere { from [-5.500423 0.2 3.655535] to [-5.500423 0.325182 3.655535] time [0 1] radius 0.2 material "diffuse_05_14" }
+    Shape : moving_sphere { from [-5.306515 0.2 4.709703] to [-5.306515 0.246333 4.709703] time [0 1] radius 0.2 material "diffuse_05_15" }
+    Shape : moving_sphere { from [-5.82162 0.2 5.647092] to [-5.82162 0.327713 5.647092] time [0 1] radius 0.2 material "diffuse_05_16" }
+    Shape : moving_sphere { from [-5.364975 0.2 6.100631] to [-5.364975 0.302277 6.100631] time [0 1] radius 0.2 material "diffuse_05_17" }
+    Shape : moving_sphere { from [-5.396471 0.2 7.576278] to [-5.396471 0.36336 7.576278] time [0 1] radius 0.2 material "diffuse_05_18" }
+    Shape : sphere { center [-5.816941 0.2 8.806217] radius 0.2 material "metal_05_19" }
+    Shape : moving_sphere { from [-5.511879 0.2 9.78943] to [-5.511879 0.561739 9.78943] time [0 1] radius 0.2 material "diffuse_05_20" }
+    Shape : moving_sphere { from [-5.767321 0.2 10.074148] to [-5.767321 0.669545 10.074148] time [0 1] radius 0.2 material "diffuse_05_21" }
+
+    # x from -5 to -4
+    Shape : moving_sphere { from [-4.113237 0.2 -10.767728] to [-4.113237 0.543923 -10.767728] time [0 1] radius 0.2 material "diffuse_06_00" }
+    Shape : sphere { center [-4.714192 0.2 -9.59054] radius 0.2 material $glass }
+    Shape : moving_sphere { from [-4.187841 0.2 -8.516421] to [-4.187841 0.556916 -8.516421] time [0 1] radius 0.2 material "diffuse_06_02" }
+    Shape : moving_sphere { from [-4.909946 0.2 -7.523623] to [-4.909946 0.352093 -7.523623] time [0 1] radius 0.2 material "diffuse_06_03" }
+    Shape : moving_sphere { from [-4.388733 0.2 -6.793059] to [-4.388733 0.526991 -6.793059] time [0 1] radius 0.2 material "diffuse_06_04" }
+    Shape : sphere { center [-4.204421 0.2 -5.424123] radius 0.2 material $glass }
+    Shape : sphere { center [-4.634583 0.2 -4.753219] radius 0.2 material "metal_06_06" }
+    Shape : moving_sphere { from [-4.128875 0.2 -3.896823] to [-4.128875 0.220037 -3.896823] time [0 1] radius 0.2 material "diffuse_06_07" }
+    Shape : moving_sphere { from [-4.495533 0.2 -2.593349] to [-4.495533 0.215825 -2.593349] time [0 1] radius 0.2 material "diffuse_06_08" }
+    Shape : moving_sphere { from [-4.844669 0.2 -1.643678] to [-4.844669 0.559828 -1.643678] time [0 1] radius 0.2 material "diffuse_06_09" }
+    Shape : sphere { center [-4.383205 0.2 -0.111021] radius 0.2 material "metal_06_10" }
+    Shape : sphere { center [-4.5416 0.2 0.708411] radius 0.2 material "metal_06_11" }
+    Shape : moving_sphere { from [-4.419727 0.2 1.012535] to [-4.419727 0.465119 1.012535] time [0 1] radius 0.2 material "diffuse_06_12" }
+    Shape : moving_sphere { from [-4.500611 0.2 2.694261] to [-4.500611 0.602189 2.694261] time [0 1] radius 0.2 material "diffuse_06_13" }
+    Shape : sphere { center [-4.392789 0.2 3.344028] radius 0.2 material "metal_06_14" }
+    Shape : moving_sphere { from [-4.871712 0.2 4.689891] to [-4.871712 0.64755 4.689891] time [0 1] radius 0.2 material "diffuse_06_15" }
+    Shape : moving_sphere { from [-4.96252 0.2 5.553183] to [-4.96252 0.602744 5.553183] time [0 1] radius 0.2 material "diffuse_06_16" }
+    Shape : moving_sphere { from [-4.522363 0.2 6.030438] to [-4.522363 0.454534 6.030438] time [0 1] radius 0.2 material "diffuse_06_17" }
+    Shape : moving_sphere { from [-4.907775 0.2 7.526718] to [-4.907775 0.310663 7.526718] time [0 1] radius 0.2 material "diffuse_06_18" }
+    Shape : sphere { center [-4.128656 0.2 8.827766] radius 0.2 material $glass }
+    Shape : moving_sphere { from [-4.345084 0.2 9.239771] to [-4.345084 0.502434 9.239771] time [0 1] radius 0.2 material "diffuse_06_20" }
+    Shape : moving_sphere { from [-4.808138 0.2 10.181027] to [-4.808138 0.449837 10.181027] time [0 1] radius 0.2 material "diffuse_06_21" }
+
+    # x from -4 to -3
+    Shape : sphere { center [-3.315319 0.2 -10.222278] radius 0.2 material "metal_07_00" }
+    Shape : moving_sphere { from [-3.305905 0.2 -9.90242] to [-3.305905 0.317406 -9.90242] time [0 1] radius 0.2 material "diffuse_07_01" }
+    Shape : sphere { center [-3.579018 0.2 -8.544883] radius 0.2 material $glass }
+    Shape : moving_sphere { from [-3.967779 0.2 -7.847773] to [-3.967779 0.231449 -7.847773] time [0 1] radius 0.2 material "diffuse_07_03" }
+    Shape : moving_sphere { from [-3.616413 0.2 -6.11692] to [-3.616413 0.516621 -6.11692] time [0 1] radius 0.2 material "diffuse_07_04" }
+    Shape : moving_sphere { from [-3.535978 0.2 -5.813287] to [-3.535978 0.64002 -5.813287] time [0 1] radius 0.2 material "diffuse_07_05" }
+    Shape : moving_sphere { from [-3.61353 0.2 -4.812728] to [-3.61353 0.388112 -4.812728] time [0 1] radius 0.2 material "diffuse_07_06" }
+    Shape : moving_sphere { from [-3.56571 0.2 -3.842712] to [-3.56571 0.585691 -3.842712] time [0 1] radius 0.2 material "diffuse_07_07" }
+    Shape : sphere { center [-3.358359 0.2 -2.741315] radius 0.2 material "metal_07_08" }
+    Shape : moving_sphere { from [-3.639971 0.2 -1.972188] to [-3.639971 0.35887 -1.972188] time [0 1] radius 0.2 material "diffuse_07_09" }
+    Shape : sphere { center [-3.809324 0.2 -0.719825] radius 0.2 material "metal_07_10" }
+    Shape : moving_sphere { from [-3.349106 0.2 0.553716] to [-3.349106 0.59547 0.553716] time [0 1] radius 0.2 material "diffuse_07_11" }
+    Shape : moving_sphere { from [-3.526524 0.2 1.098615] to [-3.526524 0.261097 1.098615] time [0 1] radius 0.2 material "diffuse_07_12" }
+    Shape : moving_sphere { from [-3.520428 0.2 2.17404] to [-3.520428 0.218511 2.17404] time [0 1] radius 0.2 material "diffuse_07_13" }
+    Shape : moving_sphere { from [-3.603279 0.2 3.332733] to [-3.603279 0.352493 3.332733] time [0 1] radius 0.2 material "diffuse_07_14" }
+    Shape : moving_sphere { from [-3.865797 0.2 4.290911] to [-3.865797 0.606264 4.290911] time [0 1] radius 0.2 material "diffuse_07_15" }
+    Shape : moving_sphere { from [-3.445263 0.2 5.305605] to [-3.445263 0.441864 5.305605] time [0 1] radius 0.2 material "diffuse_07_16" }
+    Shape : moving_sphere { from [-3.336606 0.2 6.193664] to [-3.336606 0.61598 6.193664] time [0 1] radius 0.2 material "diffuse_07_17" }
+    Shape : moving_sphere { from [-3.420995 0.2 7.335016] to [-3.420995 0.468341 7.335016] time [0 1] radius 0.2 material "diffuse_07_18" }
+    Shape : moving_sphere { from [-3.621917 0.2 8.873966] to [-3.621917 0.539366 8.873966] time [0 1] radius 0.2 material "diffuse_07_19" }
+    Shape : sphere { center [-3.407642 0.2 9.866775] radius 0.2 material "metal_07_20" }
+    Shape : moving_sphere { from [-3.577876 0.2 10.547556] to [-3.577876 0.577307 10.547556] time [0 1] radius 0.2 material "diffuse_07_21" }
+
+    # x from -3 to -2
+    Shape : moving_sphere { from [-2.287961 0.2 -10.842175] to [-2.287961 0.32822 -10.842175] time [0 1] radius 0.2 material "diffuse_08_00" }
+    Shape : moving_sphere { from [-2.839073 0.2 -9.971966] to [-2.839073 0.325469 -9.971966] time [0 1] radius 0.2 material "diffuse_08_01" }
+    Shape : moving_sphere { from [-2.305439 0.2 -8.788434] to [-2.305439 0.688364 -8.788434] time [0 1] radius 0.2 material "diffuse_08_02" }
+    Shape : moving_sphere { from [-2.950954 0.2 -7.759783] to [-2.950954 0.670965 -7.759783] time [0 1] radius 0.2 material "diffuse_08_03" }
+    Shape : moving_sphere { from [-2.721295 0.2 -6.92304] to [-2.721295 0.202439 -6.92304] time [0 1] radius 0.2 material "diffuse_08_04" }
+    Shape : moving_sphere { from [-2.967229 0.2 -5.203124] to [-2.967229 0.355641 -5.203124] time [0 1] radius 0.2 material "diffuse_08_05" }
+    Shape : moving_sphere { from [-2.576827 0.2 -4.995398] to [-2.576827 0.485687 -4.995398] time [0 1] radius 0.2 material "diffuse_08_06" }
+    Shape : moving_sphere { from [-2.285615 0.2 -3.240359] to [-2.285615 0.272956 -3.240359] time [0 1] radius 0.2 material "diffuse_08_07" }
+    Shape : moving_sphere { from [-2.86173 0.2 -2.133452] to [-2.86173 0.557785 -2.133452] time [0 1] radius 0.2 material "diffuse_08_08" }
+    Shape : moving_sphere { from [-2.771625 0.2 -1.47349] to [-2.771625 0.698362 -1.47349] time [0 1] radius 0.2 material "diffuse_08_09" }
+    Shape : moving_sphere { from [-2.414598 0.2 -0.278399] to [-2.414598 0.500227 -0.278399] time [0 1] radius 0.2 material "diffuse_08_10" }
+    Shape : sphere { center [-2.115089 0.2 0.644058] radius 0.2 material "metal_08_11" }
+    Shape : moving_sphere { from [-2.957903 0.2 1.695828] to [-2.957903 0.354848 1.695828] time [0 1] radius 0.2 material "diffuse_08_12" }
+    Shape : moving_sphere { from [-2.830892 0.2 2.872101] to [-2.830892 0.420021 2.872101] time [0 1] radius 0.2 material "diffuse_08_13" }
+    Shape : sphere { center [-2.264804 0.2 3.044615] radius 0.2 material "metal_08_14" }
+    Shape : moving_sphere { from [-2.10224 0.2 4.781548] to [-2.10224 0.521322 4.781548] time [0 1] radius 0.2 material "diffuse_08_15" }
+    Shape : sphere { center [-2.686984 0.2 5.291589] radius 0.2 material $glass }
+    Shape : sphere { center [-2.924704 0.2 6.82071] radius 0.2 material "metal_08_17" }
+    Shape : moving_sphere { from [-2.282406 0.2 7.09295] to [-2.282406 0.564869 7.09295] time [0 1] radius 0.2 material "diffuse_08_18" }
+    Shape : sphere { center [-2.917687 0.2 8.851772] radius 0.2 material $glass }
+    Shape : moving_sphere { from [-2.234483 0.2 9.379935] to [-2.234483 0.397186 9.379935] time [0 1] radius 0.2 material "diffuse_08_20" }
+    Shape : moving_sphere { from [-2.989936 0.2 10.195431] to [-2.989936 0.421315 10.195431] time [0 1] radius 0.2 material "diffuse_08_21" }
+
+    # x from -2 to -1
+    Shape : moving_sphere { from [-1.357837 0.2 -10.973508] to [-1.357837 0.660867 -10.973508] time [0 1] radius 0.2 material "diffuse_09_00" }
+    Shape : moving_sphere { from [-1.702305 0.2 -9.536768] to [-1.702305 0.575427 -9.536768] time [0 1] radius 0.2 material "diffuse_09_01" }
+    Shape : moving_sphere { from [-1.997784 0.2 -8.545211] to [-1.997784 0.370183 -8.545211] time [0 1] radius 0.2 material "diffuse_09_02" }
+    Shape : sphere { center [-1.168342 0.2 -7.829797] radius 0.2 material "metal_09_03" }
+    Shape : moving_sphere { from [-1.183013 0.2 -6.301738] to [-1.183013 0.364721 -6.301738] time [0 1] radius 0.2 material "diffuse_09_04" }
+    Shape : moving_sphere { from [-1.163113 0.2 -5.719638] to [-1.163113 0.541571 -5.719638] time [0 1] radius 0.2 material "diffuse_09_05" }
+    Shape : moving_sphere { from [-1.365148 0.2 -4.146755] to [-1.365148 0.371433 -4.146755] time [0 1] radius 0.2 material "diffuse_09_06" }
+    Shape : sphere { center [-1.3605 0.2 -3.297057] radius 0.2 material "metal_09_07" }
+    Shape : moving_sphere { from [-1.362936 0.2 -2.723029] to [-1.362936 0.338699 -2.723029] time [0 1] radius 0.2 material "diffuse_09_08" }
+    Shape : moving_sphere { from [-1.472134 0.2 -1.921988] to [-1.472134 0.47438 -1.921988] time [0 1] radius 0.2 material "diffuse_09_09" }
+    Shape : moving_sphere { from [-1.204501 0.2 -0.544173] to [-1.204501 0.474329 -0.544173] time [0 1] radius 0.2 material "diffuse_09_10" }
+    Shape : moving_sphere { from [-1.509389 0.2 0.420773] to [-1.509389 0.227696 0.420773] time [0 1] radius 0.2 material "diffuse_09_11" }
+    Shape : moving_sphere { from [-1.877186 0.2 1.59034] to [-1.877186 0.410349 1.59034] time [0 1] radius 0.2 material "diffuse_09_12" }
+    Shape : sphere { center [-1.851058 0.2 2.705997] radius 0.2 material $glass }
+    Shape : moving_sphere { from [-1.693833 0.2 3.886101] to [-1.693833 0.421686 3.886101] time [0 1] radius 0.2 material "diffuse_09_14" }
+    Shape : moving_sphere { from [-1.220879 0.2 4.698798] to [-1.220879 0.279673 4.698798] time [0 1] radius 0.2 material "diffuse_09_15" }
+    Shape : sphere { center [-1.977481 0.2 5.891594] radius 0.2 material "metal_09_16" }
+    Shape : moving_sphere { from [-1.630703 0.2 6.311827] to [-1.630703 0.48543 6.311827] time [0 1] radius 0.2 material "diffuse_09_17" }
+    Shape : sphere { center [-1.940501 0.2 7.49899] radius 0.2 material "metal_09_18" }
+    Shape : moving_sphere { from [-1.245398 0.2 8.327449] to [-1.245398 0.269563 8.327449] time [0 1] radius 0.2 material "diffuse_09_19" }
+    Shape : moving_sphere { from [-1.858785 0.2 9.278257] to [-1.858785 0.545993 9.278257] time [0 1] radius 0.2 material "diffuse_09_20" }
+    Shape : sphere { center [-1.44288 0.2 10.462762] radius 0.2 material $glass }
+
+    # x from -1 to 0
+    Shape : moving_sphere { from [-0.417561 0.2 -10.790643] to [-0.417561 0.568374 -10.790643] time [0 1] radius 0.2 material "diffuse_10_00" }
+    Shape : moving_sphere { from [-0.434135 0.2 -9.511233] to [-0.434135 0.552074 -9.511233] time [0 1] radius 0.2 material "diffuse_10_01" }
+    Shape : moving_sphere { from [-0.888273 0.2 -8.562302] to [-0.888273 0.324925 -8.562302] time [0 1] radius 0.2 material "diffuse_10_02" }
+    Shape : sphere { center [-0.461437 0.2 -7.146583] radius 0.2 material "metal_10_03" }
+    Shape : moving_sphere { from [-0.608096 0.2 -6.553951] to [-0.608096 0.294132 -6.553951] time [0 1] radius 0.2 material "diffuse_10_04" }
+    Shape : moving_sphere { from [-0.288343 0.2 -5.642903] to [-0.288343 0.666169 -5.642903] time [0 1] radius 0.2 material "diffuse_10_05" }
+    Shape : moving_sphere { from [-0.571584 0.2 -4.573659] to [-0.571584 0.436582 -4.573659] time [0 1] radius 0.2 material "diffuse_10_06" }
+    Shape : moving_sphere { from [-0.521337 0.2 -3.744701] to [-0.521337 0.454822 -3.744701] time [0 1] radius 0.2 material "diffuse_10_07" }
+    Shape : moving_sphere { from [-0.970946 0.2 -2.587915] to [-0.970946 0.506454 -2.587915] time [0 1] radius 0.2 material "diffuse_10_08" }
+    Shape : moving_sphere { from [-0.120961 0.2 -1.324238] to [-0.120961 0.590135 -1.324238] time [0 1] radius 0.2 material "diffuse_10_09" }
+    Shape : sphere { center [-0.366861 0.2 -0.248635] radius 0.2 material "metal_10_10" }
+    Shape : moving_sphere { from [-0.433997 0.2 0.189675] to [-0.433997 0.353045 0.189675] time [0 1] radius 0.2 material "diffuse_10_11" }
+    Shape : moving_sphere { from [-0.493007 0.2 1.699228] to [-0.493007 0.524088 1.699228] time [0 1] radius 0.2 material "diffuse_10_12" }
+    Shape : sphere { center [-0.840924 0.2 2.580774] radius 0.2 material $glass }
+    Shape : moving_sphere { from [-0.262759 0.2 3.256339] to [-0.262759 0.316494 3.256339] time [0 1] radius 0.2 material "diffuse_10_14" }
+    Shape : moving_sphere { from [-0.9647 0.2 4.341012] to [-0.9647 0.571853 4.341012] time [0 1] radius 0.2 material "diffuse_10_15" }
+    Shape : moving_sphere { from [-0.453283 0.2 5.125775] to [-0.453283 0.68259 5.125775] time [0 1] radius 0.2 material "diffuse_10_16" }
+    Shape : moving_sphere { from [-0.644583 0.2 6.382773] to [-0.644583 0.396623 6.382773] time [0 1] radius 0.2 material "diffuse_10_17" }
+    Shape : sphere { center [-0.653071 0.2 7.582712] radius 0.2 material "metal_10_18" }
+    Shape : moving_sphere { from [-0.44434 0.2 8.125948] to [-0.44434 0.330217 8.125948] time [0 1] radius 0.2 material "diffuse_10_19" }
+    Shape : moving_sphere { from [-0.497793 0.2 9.040144] to [-0.497793 0.47362 9.040144] time [0 1] radius 0.2 material "diffuse_10_20" }
+    Shape : moving_sphere { from [-0.627658 0.2 10.001607] to [-0.627658 0.659129 10.001607] time [0 1] radius 0.2 material "diffuse_10_21" }
+
+    # x from 0 to 1
+    Shape : moving_sphere { from [0.489123 0.2 -10.721171] to [0.489123 0.314342 -10.721171] time [0 1] radius 0.2 material "diffuse_11_00" }
+    Shape : moving_sphere { from [0.199193 0.2 -9.197504] to [0.199193 0.692527 -9.197504] time [0 1] radius 0.2 material "diffuse_11_01" }
+    Shape : moving_sphere { from [0.515021 0.2 -8.90275] to [0.515021 0.626085 -8.90275] time [0 1] radius 0.2 material "diffuse_11_02" }
+    Shape : moving_sphere { from [0.237031 0.2 -7.429852] to [0.237031 0.244891 -7.429852] time [0 1] radius 0.2 material "diffuse_11_03" }
+    Shape : moving_sphere { from [0.110006 0.2 -6.943763] to [0.110006 0.489414 -6.943763] time [0 1] radius 0.2 material "diffuse_11_04" }
+    Shape : moving_sphere { from [0.505307 0.2 -5.444684] to [0.505307 0.430638 -5.444684] time [0 1] radius 0.2 material "diffuse_11_05" }
+    Shape : moving_sphere { from [0.2241 0.2 -4.90902] to [0.2241 0.641718 -4.90902] time [0 1] radius 0.2 material "diffuse_11_06" }
+    Shape : moving_sphere { from [0.168038 0.2 -3.860511] to [0.168038 0.306243 -3.860511] time [0 1] radius 0.2 material "diffuse_11_07" }
+    Shape : moving_sphere { from [0.054007 0.2 -2.581664] to [0.054007 0.301215 -2.581664] time [0 1] radius 0.2 material "diffuse_11_08" }
+    Shape : moving_sphere { from [0.639919 0.2 -1.151312] to [0.639919 0.31558 -1.151312] time [0 1] radius 0.2 material "diffuse_11_09" }
+    Shape : moving_sphere { from [0.610209 0.2 -0.481552] to [0.610209 0.563712 -0.481552] time [0 1] radius 0.2 material "diffuse_11_10" }
+    Shape : sphere { center [0.224168 0.2 0.629869] radius 0.2 material $glass }
+    Shape : moving_sphere { from [0.397089 0.2 1.493766] to [0.397089 0.435277 1.493766] time [0 1] radius 0.2 material "diffuse_11_12" }
+    Shape : sphere { center [0.787094 0.2 2.378717] radius 0.2 material "metal_11_13" }
+    Shape : sphere { center [0.658677 0.2 3.285228] radius 0.2 material "metal_11_14" }
+    Shape : sphere { center [0.012907 0.2 4.414099] radius 0.2 material $glass }
+    Shape : sphere { center [0.434711 0.2 5.671402] radius 0.2 material "metal_11_16" }
+    Shape : moving_sphere { from [0.244247 0.2 6.083161] to [0.244247 0.512396 6.083161] time [0 1] radius 0.2 material "diffuse_11_17" }
+    Shape : moving_sphere { from [0.448205 0.2 7.349908] to [0.448205 0.639578 7.349908] time [0 1] radius 0.2 material "diffuse_11_18" }
+    Shape : moving_sphere { from [0.287757 0.2 8.299488] to [0.287757 0.430835 8.299488] time [0 1] radius 0.2 material "diffuse_11_19" }
+    Shape : sphere { center [0.792808 0.2 9.718393] radius 0.2 material "metal_11_20" }
+    Shape : moving_sphere { from [0.03244 0.2 10.573711] to [0.03244 0.33458 10.573711] time [0 1] radius 0.2 material "diffuse_11_21" }
+
+    # x from 1 to 2
+    Shape : moving_sphere { from [1.388444 0.2 -10.23802] to [1.388444 0.403996 -10.23802] time [0 1] radius 0.2 material "diffuse_12_00" }
+    Shape : sphere { center [1.403811 0.2 -9.319034] radius 0.2 material "metal_12_01" }
+    Shape : moving_sphere { from [1.873943 0.2 -8.680588] to [1.873943 0.654968 -8.680588] time [0 1] radius 0.2 material "diffuse_12_02" }
+    Shape : moving_sphere { from [1.374789 0.2 -7.545782] to [1.374789 0.645668 -7.545782] time [0 1] radius 0.2 material "diffuse_12_03" }
+    Shape : moving_sphere { from [1.230381 0.2 -6.771597] to [1.230381 0.266151 -6.771597] time [0 1] radius 0.2 material "diffuse_12_04" }
+    Shape : sphere { center [1.337995 0.2 -5.744541] radius 0.2 material "metal_12_05" }
+    Shape : moving_sphere { from [1.422929 0.2 -4.218587] to [1.422929 0.433483 -4.218587] time [0 1] radius 0.2 material "diffuse_12_06" }
+    Shape : moving_sphere { from [1.612996 0.2 -3.840178] to [1.612996 0.574021 -3.840178] time [0 1] radius 0.2 material "diffuse_12_07" }
+    Shape : moving_sphere { from [1.070007 0.2 -2.634909] to [1.070007 0.580474 -2.634909] time [0 1] radius 0.2 material "diffuse_12_08" }
+    Shape : sphere { center [1.746126 0.2 -1.625009] radius 0.2 material $glass }
+    Shape : moving_sphere { from [1.388103 0.2 -0.813007] to [1.388103 0.321611 -0.813007] time [0 1] radius 0.2 material "diffuse_12_10" }
+    Shape : sphere { center [1.22435 0.2 0.451119] radius 0.2 material "metal_12_11" }
+    Shape : moving_sphere { from [1.068781 0.2 1.788343] to [1.068781 0.314573 1.788343] time [0 1] radius 0.2 material "diffuse_12_12" }
+    Shape : moving_sphere { from [1.497715 0.2 2.835383] to [1.497715 0.222136 2.835383] time [0 1] radius 0.2 material "diffuse_12_13" }
+    Shape : moving_sphere { from [1.070284 0.2 3.709151] to [1.070284 0.579709 3.709151] time [0 1] radius 0.2 material "diffuse_12_14" }
+    Shape : moving_sphere { from [1.330708 0.2 4.169994] to [1.330708 0.609112 4.169994] time [0 1] radius 0.2 material "diffuse_12_15" }
+    Shape : moving_sphere { from [1.622897 0.2 5.866896] to [1.622897 0.669716 5.866896] time [0 1] radius 0.2 material "diffuse_12_16" }
+    Shape : moving_sphere { from [1.269775 0.2 6.573295] to [1.269775 0.525235 6.573295] time [0 1] radius 0.2 material "diffuse_12_17" }
+    Shape : moving_sphere { from [1.721036 0.2 7.505434] to [1.721036 0.531708 7.505434] time [0 1] radius 0.2 material "diffuse_12_18" }
+    Shape : moving_sphere { from [1.19126 0.2 8.00217] to [1.19126 0.648818 8.00217] time [0 1] radius 0.2 material "diffuse_12_19" }
+    Shape : moving_sphere { from [1.863163 0.2 9.081956] to [1.863163 0.311967 9.081956] time [0 1] radius 0.2 material "diffuse_12_20" }
+    Shape : moving_sphere { from [1.774985 0.2 10.317857] to [1.774985 0.513552 10.317857] time [0 1] radius 0.2 material "diffuse_12_21" }
+
+    # x from 2 to 3
+    Shape : moving_sphere { from [2.227916 0.2 -10.358962] to [2.227916 0.584975 -10.358962] time [0 1] radius 0.2 material "diffuse_13_00" }
+    Shape : moving_sphere { from [2.670266 0.2 -9.996395] to [2.670266 0.552225 -9.996395] time [0 1] radius 0.2 material "diffuse_13_01" }
+    Shape : moving_sphere { from [2.021034 0.2 -8.840889] to [2.021034 0.213799 -8.840889] time [0 1] radius 0.2 material "diffuse_13_02" }
+    Shape : moving_sphere { from [2.317895 0.2 -7.940231] to [2.317895 0.666344 -7.940231] time [0 1] radius 0.2 material "diffuse_13_03" }
+    Shape : moving_sphere { from [2.294656 0.2 -6.120358] to [2.294656 0.537133 -6.120358] time [0 1] radius 0.2 material "diffuse_13_04" }
+    Shape : sphere { center [2.742139 0.2 -5.240834] radius 0.2 material $glass }
+    Shape : moving_sphere { from [2.832436 0.2 -4.77166] to [2.832436 0.469089 -4.77166] time [0 1] radius 0.2 material "diffuse_13_06" }
+    Shape : moving_sphere { from [2.075184 0.2 -3.262205] to [2.075184 0.461386 -3.262205] time [0 1] radius 0.2 material "diffuse_13_07" }
+    Shape : moving_sphere { from [2.624409 0.2 -2.775369] to [2.624409 0.461567 -2.775369] time [0 1] radius 0.2 material "diffuse_13_08" }
+    Shape : moving_sphere { from [2.528841 0.2 -1.215007] to [2.528841 0.634795 -1.215007] time [0 1] radius 0.2 material "diffuse_13_09" }
+    Shape : moving_sphere { from [2.61378 0.2 -0.22828] to [2.61378 0.495356 -0.22828] time [0 1] radius 0.2 material "diffuse_13_10" }
+    Shape : moving_sphere { from [2.78119 0.2 0.283376] to [2.78119 0.637566 0.283376] time [0 1] radius 0.2 material "diffuse_13_11" }
+    Shape : moving_sphere { from [2.527246 0.2 1.413653] to [2.527246 0.286502 1.413653] time [0 1] radius 0.2 material "diffuse_13_12" }
+    Shape : moving_sphere { from [2.776152 0.2 2.564843] to [2.776152 0.480648 2.564843] time [0 1] radius 0.2 material "diffuse_13_13" }
+    Shape : moving_sphere { from [2.150288 0.2 3.85452] to [2.150288 0.253686 3.85452] time [0 1] radius 0.2 material "diffuse_13_14" }
+    Shape : moving_sphere { from [2.081176 0.2 4.392761] to [2.081176 0.398027 4.392761] time [0 1] radius 0.2 material "diffuse_13_15" }
+    Shape : moving_sphere { from [2.569774 0.2 5.809241] to [2.569774 0.299388 5.809241] time [0 1] radius 0.2 material "diffuse_13_16" }
+    Shape : moving_sphere { from [2.334393 0.2 6.746787] to [2.334393 0.211141 6.746787] time [0 1] radius 0.2 material "diffuse_13_17" }
+    Shape : moving_sphere { from [2.896354 0.2 7.841557] to [2.896354 0.220439 7.841557] time [0 1] radius 0.2 material "diffuse_13_18" }
+    Shape : moving_sphere { from [2.253577 0.2 8.661299] to [2.253577 0.32659 8.661299] time [0 1] radius 0.2 material "diffuse_13_19" }
+    Shape : moving_sphere { from [2.436954 0.2 9.303301] to [2.436954 0.537027 9.303301] time [0 1] radius 0.2 material "diffuse_13_20" }
+    Shape : moving_sphere { from [2.039743 0.2 10.444009] to [2.039743 0.468706 10.444009] time [0 1] radius 0.2 material "diffuse_13_21" }
+
+    # x from 3 to 4
+    Shape : moving_sphere { from [3.312675 0.2 -10.886014] to [3.312675 0.654232 -10.886014] time [0 1] radius 0.2 material "diffuse_14_00" }
+    Shape : moving_sphere { from [3.733182 0.2 -9.97369] to [3.733182 0.373561 -9.97369] time [0 1] radius 0.2 material "diffuse_14_01" }
+    Shape : moving_sphere { from [3.542417 0.2 -8.855198] to [3.542417 0.395136 -8.855198] time [0 1] radius 0.2 material "diffuse_14_02" }
+    Shape : moving_sphere { from [3.504753 0.2 -7.778077] to [3.504753 0.295949 -7.778077] time [0 1] radius 0.2 material "diffuse_14_03" }
+    Shape : moving_sphere { from [3.537541 0.2 -6.103941] to [3.537541 0.569576 -6.103941] time [0 1] radius 0.2 material "diffuse_14_04" }
+    Shape : moving_sphere { from [3.890236 0.2 -5.504589] to [3.890236 0.305929 -5.504589] time [0 1] radius 0.2 material "diffuse_14_05" }
+    Shape : moving_sphere { from [3.377875 0.2 -4.517843] to [3.377875 0.36761 -4.517843] time [0 1] radius 0.2 material "diffuse_14_06" }
+    Shape : moving_sphere { from [3.200574 0.2 -3.432885] to [3.200574 0.476475 -3.432885] time [0 1] radius 0.2 material "diffuse_14_07" }
+    Shape : moving_sphere { from [3.464379 0.2 -2.336866] to [3.464379 0.49175 -2.336866] time [0 1] radius 0.2 material "diffuse_14_08" }
+    Shape : sphere { center [3.165791 0.2 -1.193918] radius 0.2 material "metal_14_09" }
+    Shape : moving_sphere { from [3.068787 0.2 0.786858] to [3.068787 0.567024 0.786858] time [0 1] radius 0.2 material "diffuse_14_11" }
+    Shape : moving_sphere { from [3.795433 0.2 1.18754] to [3.795433 0.406957 1.18754] time [0 1] radius 0.2 material "diffuse_14_12" }
+    Shape : moving_sphere { from [3.025533 0.2 2.13093] to [3.025533 0.49294 2.13093] time [0 1] radius 0.2 material "diffuse_14_13" }
+    Shape : moving_sphere { from [3.063308 0.2 3.716489] to [3.063308 0.398132 3.716489] time [0 1] radius 0.2 material "diffuse_14_14" }
+    Shape : moving_sphere { from [3.636272 0.2 4.558355] to [3.636272 0.526397 4.558355] time [0 1] radius 0.2 material "diffuse_14_15" }
+    Shape : sphere { center [3.849362 0.2 5.443966] radius 0.2 material "metal_14_16" }
+    Shape : moving_sphere { from [3.300525 0.2 6.540816] to [3.300525 0.323509 6.540816] time [0 1] radius 0.2 material "diffuse_14_17" }
+    Shape : moving_sphere { from [3.155257 0.2 7.557321] to [3.155257 0.213207 7.557321] time [0 1] radius 0.2 material "diffuse_14_18" }
+    Shape : moving_sphere { from [3.855273 0.2 8.836289] to [3.855273 0.424587 8.836289] time [0 1] radius 0.2 material "diffuse_14_19" }
+    Shape : sphere { center [3.301409 0.2 9.147948] radius 0.2 material "metal_14_20" }
+    Shape : moving_sphere { from [3.098773 0.2 10.71114] to [3.098773 0.291014 10.71114] time [0 1] radius 0.2 material "diffuse_14_21" }
+
+    # x from 4 to 5
+    Shape : moving_sphere { from [4.498624 0.2 -10.137051] to [4.498624 0.405687 -10.137051] time [0 1] radius 0.2 material "diffuse_15_00" }
+    Shape : moving_sphere { from [4.369488 0.2 -9.764039] to [4.369488 0.296996 -9.764039] time [0 1] radius 0.2 material "diffuse_15_01" }
+    Shape : moving_sphere { from [4.193901 0.2 -8.657631] to [4.193901 0.28897 -8.657631] time [0 1] radius 0.2 material "diffuse_15_02" }
+    Shape : moving_sphere { from [4.18576 0.2 -7.279727] to [4.18576 0.538424 -7.279727] time [0 1] radius 0.2 material "diffuse_15_03" }
+    Shape : sphere { center [4.464819 0.2 -6.948408] radius 0.2 material $glass }
+    Shape : moving_sphere { from [4.61673 0.2 -5.406268] to [4.61673 0.591621 -5.406268] time [0 1] radius 0.2 material "diffuse_15_05" }
+    Shape : moving_sphere { from [4.82715 0.2 -4.373488] to [4.82715 0.476508 -4.373488] time [0 1] radius 0.2 material "diffuse_15_06" }
+    Shape : moving_sphere { from [4.593125 0.2 -3.796674] to [4.593125 0.29293 -3.796674] time [0 1] radius 0.2 material "diffuse_15_07" }
+    Shape : moving_sphere { from [4.730491 0.2 -2.49567] to [4.730491 0.346547 -2.49567] time [0 1] radius 0.2 material "diffuse_15_08" }
+    Shape : moving_sphere { from [4.101077 0.2 -1.420881] to [4.101077 0.596061 -1.420881] time [0 1] radius 0.2 material "diffuse_15_09" }
+    Shape : moving_sphere { from [4.360959 0.2 -0.940072] to [4.360959 0.517123 -0.940072] time [0 1] radius 0.2 material "diffuse_15_10" }
+    Shape : moving_sphere { from [4.860642 0.2 0.29281] to [4.860642 0.418181 0.29281] time [0 1] radius 0.2 material "diffuse_15_11" }
+    Shape : sphere { center [4.793328 0.2 1.630563] radius 0.2 material "metal_15_12" }
+    Shape : moving_sphere { from [4.83961 0.2 2.787983] to [4.83961 0.444622 2.787983] time [0 1] radius 0.2 material "diffuse_15_13" }
+    Shape : moving_sphere { from [4.10297 0.2 3.82216] to [4.10297 0.565061 3.82216] time [0 1] radius 0.2 material "diffuse_15_14" }
+    Shape : sphere { center [4.770452 0.2 4.879925] radius 0.2 material "metal_15_15" }
+    Shape : sphere { center [4.71457 0.2 5.710722] radius 0.2 material "metal_15_16" }
+    Shape : sphere { center [4.356921 0.2 6.128977] radius 0.2 material "metal_15_17" }
+    Shape : sphere { center [4.005451 0.2 7.176688] radius 0.2 material "metal_15_18" }
+    Shape : moving_sphere { from [4.129814 0.2 8.04759] to [4.129814 0.241633 8.04759] time [0 1] radius 0.2 material "diffuse_15_19" }
+    Shape : moving_sphere { from [4.848121 0.2 9.646284] to [4.848121 0.367151 9.646284] time [0 1] radius 0.2 material "diffuse_15_20" }
+    Shape : moving_sphere { from [4.073503 0.2 10.246043] to [4.073503 0.250441 10.246043] time [0 1] radius 0.2 material "diffuse_15_21" }
+
+    # x from 5 to 6
+    Shape : moving_sphere { from [5.045434 0.2 -10.607617] to [5.045434 0.340097 -10.607617] time [0 1] radius 0.2 material "diffuse_16_00" }
+    Shape : moving_sphere { from [5.875374 0.2 -9.187866] to [5.875374 0.641499 -9.187866] time [0 1] radius 0.2 material "diffuse_16_01" }
+    Shape : moving_sphere { from [5.049742 0.2 -8.374268] to [5.049742 0.667039 -8.374268] time [0 1] radius 0.2 material "diffuse_16_02" }
+    Shape : sphere { center [5.797321 0.2 -7.481639] radius 0.2 material "metal_16_03" }
+    Shape : moving_sphere { from [5.701654 0.2 -6.637994] to [5.701654 0.261356 -6.637994] time [0 1] radius 0.2 material "diffuse_16_04" }
+    Shape : moving_sphere { from [5.033998 0.2 -5.482529] to [5.033998 0.481769 -5.482529] time [0 1] radius 0.2 material "diffuse_16_05" }
+    Shape : sphere { center [5.815993 0.2 -4.904056] radius 0.2 material $glass }
+    Shape : moving_sphere { from [5.346584 0.2 -3.928213] to [5.346584 0.563543 -3.928213] time [0 1] radius 0.2 material "diffuse_16_07" }
+    Shape : moving_sphere { from [5.501021 0.2 -2.772114] to [5.501021 0.38283 -2.772114] time [0 1] radius 0.2 material "diffuse_16_08" }
+    Shape : moving_sphere { from [5.816603 0.2 -1.870904] to [5.816603 0.590144 -1.870904] time [0 1] radius 0.2 material "diffuse_16_09" }
+    Shape : moving_sphere { from [5.863339 0.2 -0.184393] to [5.863339 0.576735 -0.184393] time [0 1] radius 0.2 material "diffuse_16_10" }
+    Shape : moving_sphere { from [5.286152 0.2 0.744901] to [5.286152 0.240108 0.744901] time [0 1] radius 0.2 material "diffuse_16_11" }
+    Shape : moving_sphere { from [5.122254 0.2 1.756166] to [5.122254 0.698347 1.756166] time [0 1] radius 0.2 material "diffuse_16_12" }
+    Shape : sphere { center [5.145765 0.2 2.778769] radius 0.2 material "metal_16_13" }
+    Shape : moving_sphere { from [5.172964 0.2 3.847167] to [5.172964 0.667293 3.847167] time [0 1] radius 0.2 material "diffuse_16_14" }
+    Shape : moving_sphere { from [5.417852 0.2 4.599232] to [5.417852 0.260866 4.599232] time [0 1] radius 0.2 material "diffuse_16_15" }
+    Shape : moving_sphere { from [5.457977 0.2 5.257145] to [5.457977 0.692862 5.257145] time [0 1] radius 0.2 material "diffuse_16_16" }
+    Shape : moving_sphere { from [5.496936 0.2 6.843867] to [5.496936 0.333579 6.843867] time [0 1] radius 0.2 material "diffuse_16_17" }
+    Shape : moving_sphere { from [5.306507 0.2 7.775352] to [5.306507 0.425709 7.775352] time [0 1] radius 0.2 material "diffuse_16_18" }
+    Shape : moving_sphere { from [5.109218 0.2 8.006483] to [5.109218 0.57725 8.006483] time [0 1] radius 0.2 material "diffuse_16_19" }
+    Shape : moving_sphere { from [5.226668 0.2 9.218544] to [5.226668 0.62658 9.218544] time [0 1] radius 0.2 material "diffuse_16_20" }
+    Shape : moving_sphere { from [5.2465 0.2 10.879578] to [5.2465 0.682747 10.879578] time [0 1] radius 0.2 material "diffuse_16_21" }
+
+    # x from 6 to 7
+    Shape : moving_sphere { from [6.230148 0.2 -10.940903] to [6.230148 0.580045 -10.940903] time [0 1] radius 0.2 material "diffuse_17_00" }
+    Shape : sphere { center [6.52539 0.2 -9.726784] radius 0.2 material $glass }
+    Shape : sphere { center [6.018984 0.2 -8.103058] radius 0.2 material "metal_17_02" }
+    Shape : moving_sphere { from [6.893539 0.2 -7.81827] to [6.893539 0.552302 -7.81827] time [0 1] radius 0.2 material "diffuse_17_03" }
+    Shape : moving_sphere { from [6.692039 0.2 -6.888952] to [6.692039 0.39496 -6.888952] time [0 1] radius 0.2 material "diffuse_17_04" }
+    Shape : sphere { center [6.500633 0.2 -5.257336] radius 0.2 material "metal_17_05" }
+    Shape : moving_sphere { from [6.204877 0.2 -4.640287] to [6.204877 0.680028 -4.640287] time [0 1] radius 0.2 material "diffuse_17_06" }
+    Shape : sphere { center [6.866296 0.2 -3.913287] radius 0.2 material "metal_17_07" }
+    Shape : moving_sphere { from [6.420551 0.2 -2.887765] to [6.420551 0.565406 -2.887765] time [0 1] radius 0.2 material "diffuse_17_08" }
+    Shape : moving_sphere { from [6.239973 0.2 -1.9373] to [6.239973 0.566765 -1.9373] time [0 1] radius 0.2 material "diffuse_17_09" }
+    Shape : moving_sphere { from [6.358177 0.2 -0.392035] to [6.358177 0.489779 -0.392035] time [0 1] radius 0.2 material "diffuse_17_10" }
+    Shape : moving_sphere { from [6.599013 0.2 0.427926] to [6.599013 0.55521 0.427926] time [0 1] radius 0.2 material "diffuse_17_11" }
+    Shape : moving_sphere { from [6.348208 0.2 1.118995] to [6.348208 0.240647 1.118995] time [0 1] radius 0.2 material "diffuse_17_12" }
+    Shape : moving_sphere { from [6.780333 0.2 2.810948] to [6.780333 0.420701 2.810948] time [0 1] radius 0.2 material "diffuse_17_13" }
+    Shape : sphere { center [6.14654 0.2 3.710563] radius 0.2 material "metal_17_14" }
+    Shape : moving_sphere { from [6.205851 0.2 4.15849] to [6.205851 0.201927 4.15849] time [0 1] radius 0.2 material "diffuse_17_15" }
+    Shape : moving_sphere { from [6.214976 0.2 5.039002] to [6.214976 0.551367 5.039002] time [0 1] radius 0.2 material "diffuse_17_16" }
+    Shape : moving_sphere { from [6.743664 0.2 6.289519] to [6.743664 0.421369 6.289519] time [0 1] radius 0.2 material "diffuse_17_17" }
+    Shape : moving_sphere { from [6.569484 0.2 7.212236] to [6.569484 0.229793 7.212236] time [0 1] radius 0.2 material "diffuse_17_18" }
+    Shape : sphere { center [6.708497 0.2 8.76535] radius 0.2 material $glass }
+    Shape : moving_sphere { from [6.521769 0.2 9.595155] to [6.521769 0.318868 9.595155] time [0 1] radius 0.2 material "diffuse_17_20" }
+    Shape : moving_sphere { from [6.784931 0.2 10.827803] to [6.784931 0.420206 10.827803] time [0 1] radius 0.2 material "diffuse_17_21" }
+
+    # x from 7 to 8
+    Shape : moving_sphere { from [7.816887 0.2 -10.130209] to [7.816887 0.639813 -10.130209] time [0 1] radius 0.2 material "diffuse_18_00" }
+    Shape : moving_sphere { from [7.782005 0.2 -9.696101] to [7.782005 0.308488 -9.696101] time [0 1] radius 0.2 material "diffuse_18_01" }
+    Shape : moving_sphere { from [7.708434 0.2 -8.878164] to [7.708434 0.486245 -8.878164] time [0 1] radius 0.2 material "diffuse_18_02" }
+    Shape : sphere { center [7.327176 0.2 -7.74136] radius 0.2 material "metal_18_03" }
+    Shape : sphere { center [7.238396 0.2 -6.775946] radius 0.2 material "metal_18_04" }
+    Shape : moving_sphere { from [7.036363 0.2 -5.615509] to [7.036363 0.441747 -5.615509] time [0 1] radius 0.2 material "diffuse_18_05" }
+    Shape : moving_sphere { from [7.256971 0.2 -4.939209] to [7.256971 0.282439 -4.939209] time [0 1] radius 0.2 material "diffuse_18_06" }
+    Shape : moving_sphere { from [7.354248 0.2 -3.353961] to [7.354248 0.62538 -3.353961] time [0 1] radius 0.2 material "diffuse_18_07" }
+    Shape : moving_sphere { from [7.729079 0.2 -2.171429] to [7.729079 0.387482 -2.171429] time [0 1] radius 0.2 material "diffuse_18_08" }
+    Shape : moving_sphere { from [7.681362 0.2 -1.264412] to [7.681362 0.527519 -1.264412] time [0 1] radius 0.2 material "diffuse_18_09" }
+    Shape : sphere { center [7.891518 0.2 -0.705829] radius 0.2 material "metal_18_10" }
+    Shape : moving_sphere { from [7.380712 0.2 0.275175] to [7.380712 0.542758 0.275175] time [0 1] radius 0.2 material "diffuse_18_11" }
+    Shape : moving_sphere { from [7.510482 0.2 1.249364] to [7.510482 0.557397 1.249364] time [0 1] radius 0.2 material "diffuse_18_12" }
+    Shape : moving_sphere { from [7.09169 0.2 2.334565] to [7.09169 0.246618 2.334565] time [0 1] radius 0.2 material "diffuse_18_13" }
+    Shape : moving_sphere { from [7.485466 0.2 3.83186] to [7.485466 0.659217 3.83186] time [0 1] radius 0.2 material "diffuse_18_14" }
+    Shape : moving_sphere { from [7.639496 0.2 4.856542] to [7.639496 0.292806 4.856542] time [0 1] radius 0.2 material "diffuse_18_15" }
+    Shape : moving_sphere { from [7.799766 0.2 5.025486] to [7.799766 0.204993 5.025486] time [0 1] radius 0.2 material "diffuse_18_16" }
+    Shape : moving_sphere { from [7.527892 0.2 6.725655] to [7.527892 0.226869 6.725655] time [0 1] radius 0.2 material "diffuse_18_17" }
+    Shape : moving_sphere { from [7.712314 0.2 7.730308] to [7.712314 0.397511 7.730308] time [0 1] radius 0.2 material "diffuse_18_18" }
+    Shape : moving_sphere { from [7.573487 0.2 8.633087] to [7.573487 0.621516 8.633087] time [0 1] radius 0.2 material "diffuse_18_19" }
+    Shape : sphere { center [7.063248 0.2 9.821429] radius 0.2 material "metal_18_20" }
+    Shape : sphere { center [7.699514 0.2 10.036056] radius 0.2 material $glass }
+
+    # x from 8 to 9
+    Shape : moving_sphere { from [8.003224 0.2 -10.759075] to [8.003224 0.530628 -10.759075] time [0 1] radius 0.2 material "diffuse_19_00" }
+    Shape : moving_sphere { from [8.302507 0.2 -9.807405] to [8.302507 0.293859 -9.807405] time [0 1] radius 0.2 material "diffuse_19_01" }
+    Shape : moving_sphere { from [8.097288 0.2 -8.713251] to [8.097288 0.275788 -8.713251] time [0 1] radius 0.2 material "diffuse_19_02" }
+    Shape : moving_sphere { from [8.470872 0.2 -7.768454] to [8.470872 0.69735 -7.768454] time [0 1] radius 0.2 material "diffuse_19_03" }
+    Shape : moving_sphere { from [8.597723 0.2 -6.807374] to [8.597723 0.604393 -6.807374] time [0 1] radius 0.2 material "diffuse_19_04" }
+    Shape : moving_sphere { from [8.016251 0.2 -5.196336] to [8.016251 0.597897 -5.196336] time [0 1] radius 0.2 material "diffuse_19_05" }
+    Shape : moving_sphere { from [8.428097 0.2 -4.132441] to [8.428097 0.383411 -4.132441] time [0 1] radius 0.2 material "diffuse_19_06" }
+    Shape : moving_sphere { from [8.75304 0.2 -3.954516] to [8.75304 0.673469 -3.954516] time [0 1] radius 0.2 material "diffuse_19_07" }
+    Shape : moving_sphere { from [8.094507 0.2 -2.882548] to [8.094507 0.617841 -2.882548] time [0 1] radius 0.2 material "diffuse_19_08" }
+    Shape : moving_sphere { from [8.497354 0.2 -1.305367] to [8.497354 0.425262 -1.305367] time [0 1] radius 0.2 material "diffuse_19_09" }
+    Shape : moving_sphere { from [8.663245 0.2 -0.298343] to [8.663245 0.207948 -0.298343] time [0 1] radius 0.2 material "diffuse_19_10" }
+    Shape : moving_sphere { from [8.835959 0.2 0.807755] to [8.835959 0.608032 0.807755] time [0 1] radius 0.2 material "diffuse_19_11" }
+    Shape : moving_sphere { from [8.735441 0.2 1.000174] to [8.735441 0.484327 1.000174] time [0 1] radius 0.2 material "diffuse_19_12" }
+    Shape : moving_sphere { from [8.4117 0.2 2.042989] to [8.4117 0.629658 2.042989] time [0 1] radius 0.2 material "diffuse_19_13" }
+    Shape : moving_sphere { from [8.263985 0.2 3.680545] to [8.263985 0.684865 3.680545] time [0 1] radius 0.2 material "diffuse_19_14" }
+    Shape : moving_sphere { from [8.233247 0.2 4.708556] to [8.233247 0.396508 4.708556] time [0 1] radius 0.2 material "diffuse_19_15" }
+    Shape : moving_sphere { from [8.483051 0.2 5.078526] to [8.483051 0.662652 5.078526] time [0 1] radius 0.2 material "diffuse_19_16" }
+    Shape : sphere { center [8.041976 0.2 6.104029] radius 0.2 material "metal_19_17" }
+    Shape : sphere { center [8.807887 0.2 7.011115] radius 0.2 material "metal_19_18" }
+    Shape : moving_sphere { from [8.712976 0.2 8.385566] to [8.712976 0.522174 8.385566] time [0 1] radius 0.2 material "diffuse_19_19" }
+    Shape : moving_sphere { from [8.37908 0.2 9.873538] to [8.37908 0.547745 9.873538] time [0 1] radius 0.2 material "diffuse_19_20" }
+    Shape : moving_sphere { from [8.487575 0.2 10.632026] to [8.487575 0.647789 10.632026] time [0 1] radius 0.2 material "diffuse_19_21" }
+
+    # x from 9 to 10
+    Shape : moving_sphere { from [9.094305 0.2 -10.904721] to [9.094305 0.591911 -10.904721] time [0 1] radius 0.2 material "diffuse_20_00" }
+    Shape : moving_sphere { from [9.515966 0.2 -9.565189] to [9.515966 0.668926 -9.565189] time [0 1] radius 0.2 material "diffuse_20_01" }
+    Shape : sphere { center [9.784275 0.2 -8.206338] radius 0.2 material $glass }
+    Shape : moving_sphere { from [9.23339 0.2 -7.296034] to [9.23339 0.224145 -7.296034] time [0 1] radius 0.2 material "diffuse_20_03" }
+    Shape : sphere { center [9.529921 0.2 -6.826283] radius 0.2 material "metal_20_04" }
+    Shape : moving_sphere { from [9.765854 0.2 -5.865424] to [9.765854 0.30629 -5.865424] time [0 1] radius 0.2 material "diffuse_20_05" }
+    Shape : sphere { center [9.411333 0.2 -4.894569] radius 0.2 material "metal_20_06" }
+    Shape : moving_sphere { from [9.211595 0.2 -3.439807] to [9.211595 0.25171 -3.439807] time [0 1] radius 0.2 material "diffuse_20_07" }
+    Shape : moving_sphere { from [9.636618 0.2 -2.617011] to [9.636618 0.371029 -2.617011] time [0 1] radius 0.2 material "diffuse_20_08" }
+    Shape : moving_sphere { from [9.118818 0.2 -1.208101] to [9.118818 0.607223 -1.208101] time [0 1] radius 0.2 material "diffuse_20_09" }
+    Shape : moving_sphere { from [9.185131 0.2 -0.703302] to [9.185131 0.255893 -0.703302] time [0 1] radius 0.2 material "diffuse_20_10" }
+    Shape : moving_sphere { from [9.210884 0.2 0.116982] to [9.210884 0.268028 0.116982] time [0 1] radius 0.2 material "diffuse_20_11" }
+    Shape : moving_sphere { from [9.75491 0.2 1.210443] to [9.75491 0.206271 1.210443] time [0 1] radius 0.2 material "diffuse_20_12" }
+    Shape : moving_sphere { from [9.090457 0.2 2.776947] to [9.090457 0.457448 2.776947] time [0 1] radius 0.2 material "diffuse_20_13" }
+    Shape : moving_sphere { from [9.333714 0.2 3.555839] to [9.333714 0.401374 3.555839] time [0 1] radius 0.2 material "diffuse_20_14" }
+    Shape : moving_sphere { from [9.651167 0.2 4.615974] to [9.651167 0.69151 4.615974] time [0 1] radius 0.2 material "diffuse_20_15" }
+    Shape : sphere { center [9.010293 0.2 5.070933] radius 0.2 material $glass }
+    Shape : moving_sphere { from [9.052406 0.2 6.540389] to [9.052406 0.250989 6.540389] time [0 1] radius 0.2 material "diffuse_20_17" }
+    Shape : moving_sphere { from [9.311308 0.2 7.516546] to [9.311308 0.223868 7.516546] time [0 1] radius 0.2 material "diffuse_20_18" }
+    Shape : moving_sphere { from [9.443952 0.2 8.253219] to [9.443952 0.527622 8.253219] time [0 1] radius 0.2 material "diffuse_20_19" }
+    Shape : moving_sphere { from [9.715754 0.2 9.515719] to [9.715754 0.435479 9.515719] time [0 1] radius 0.2 material "diffuse_20_20" }
+    Shape : moving_sphere { from [9.48597 0.2 10.052466] to [9.48597 0.303003 10.052466] time [0 1] radius 0.2 material "diffuse_20_21" }
+
+    # x from 10 to 11
+    Shape : moving_sphere { from [10.009249 0.2 -10.706398] to [10.009249 0.659076 -10.706398] time [0 1] radius 0.2 material "diffuse_21_00" }
+    Shape : moving_sphere { from [10.744812 0.2 -9.992598] to [10.744812 0.436775 -9.992598] time [0 1] radius 0.2 material "diffuse_21_01" }
+    Shape : moving_sphere { from [10.396723 0.2 -8.261926] to [10.396723 0.607402 -8.261926] time [0 1] radius 0.2 material "diffuse_21_02" }
+    Shape : sphere { center [10.551747 0.2 -7.241586] radius 0.2 material "metal_21_03" }
+    Shape : moving_sphere { from [10.875289 0.2 -6.873188] to [10.875289 0.327666 -6.873188] time [0 1] radius 0.2 material "diffuse_21_04" }
+    Shape : sphere { center [10.590998 0.2 -5.321371] radius 0.2 material $glass }
+    Shape : moving_sphere { from [10.600848 0.2 -4.413657] to [10.600848 0.25526 -4.413657] time [0 1] radius 0.2 material "diffuse_21_06" }
+    Shape : sphere { center [10.078289 0.2 -3.251031] radius 0.2 material "metal_21_07" }
+    Shape : moving_sphere { from [10.544894 0.2 -2.918415] to [10.544894 0.40114 -2.918415] time [0 1] radius 0.2 material "diffuse_21_08" }
+    Shape : moving_sphere { from [10.593198 0.2 -1.33625] to [10.593198 0.315239 -1.33625] time [0 1] radius 0.2 material "diffuse_21_09" }
+    Shape : sphere { center [10.22672 0.2 -0.75649] radius 0.2 material $glass }
+    Shape : moving_sphere { from [10.010077 0.2 0.254793] to [10.010077 0.259228 0.254793] time [0 1] radius 0.2 material "diffuse_21_11" }
+    Shape : sphere { center [10.787955 0.2 1.376963] radius 0.2 material "metal_21_12" }
+    Shape : sphere { center [10.706028 0.2 2.538808] radius 0.2 material "metal_21_13" }
+    Shape : moving_sphere { from [10.452176 0.2 3.582818] to [10.452176 0.276176 3.582818] time [0 1] radius 0.2 material "diffuse_21_14" }
+    Shape : moving_sphere { from [10.061964 0.2 4.555836] to [10.061964 0.634036 4.555836] time [0 1] radius 0.2 material "diffuse_21_15" }
+    Shape : sphere { center [10.62009 0.2 5.294709] radius 0.2 material "metal_21_16" }
+    Shape : moving_sphere { from [10.500306 0.2 6.839321] to [10.500306 0.212311 6.839321] time [0 1] radius 0.2 material "diffuse_21_17" }
+    Shape : moving_sphere { from [10.572986 0.2 7.132616] to [10.572986 0.409839 7.132616] time [0 1] radius 0.2 material "diffuse_21_18" }
+    Shape : moving_sphere { from [10.759447 0.2 8.561255] to [10.759447 0.351205 8.561255] time [0 1] radius 0.2 material "diffuse_21_19" }
+    Shape : moving_sphere { from [10.354543 0.2 9.096457] to [10.354543 0.58234 9.096457] time [0 1] radius 0.2 material "diffuse_21_20" }
+    Shape : moving_sphere { from [10.10963 0.2 10.538992] to [10.10963 0.328299 10.538992] time [0 1] radius 0.2 material "diffuse_21_21" }
+}
