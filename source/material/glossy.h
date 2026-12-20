@@ -19,7 +19,7 @@ public:
 	glossy(const std::shared_ptr<texture>& a, double r, double m, double ri) : glossy(a, std::make_shared<solid_color>(vec3(r, m, ri))) {}
 	glossy(const vec3& a, double r, double m, double ri) : glossy(std::make_shared<solid_color>(a), std::make_shared<solid_color>(vec3(r, m, ri))) {}
 
-	virtual bool scatter(const ray& r, const hit_result& hit, scatter_record& scatt) const override;
+	virtual bool scatter(const scatter_context& ctx, scatter_record& scatt) const override;
 	virtual vec3 brdf_cos(const ray& r, const hit_result& hit, const ray& scatt) const override;
 	
 	static __forceinline double rough_to_alpha(double r)
@@ -29,7 +29,6 @@ public:
 	}
 
 	static __forceinline vec3 fresnel(const vec3& v, const vec3& h, double ri, const vec3& a, double m); // Fresnel function
-	static __forceinline double distribution(const vec3& h, const vec3& n, double aa); // normal Distribution function
 	static __forceinline double geometry(double vn, double in, double aa);
 
 private:
@@ -52,11 +51,6 @@ __forceinline vec3 glossy::fresnel(const vec3& v, const vec3& h, double ri, cons
 		return r0 + vec3(1.0 - r0.r, 1.0 - r0.g, 1.0 - r0.b) * pow(1.0 - vh, 5);
 	}
 	return vec3(0.0, 0.0, 0.0);
-}
-
-__forceinline double glossy::distribution(const vec3& h, const vec3& n, double aa)
-{
-	return ggx_pdf::normal_distribution(vec3::dot(h, n), aa);
 }
 
 __forceinline double glossy::geometry(double vn, double in, double aa)

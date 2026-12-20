@@ -1,26 +1,9 @@
 #include "material.h"
-#include "../3d/onb.h"
 
-__forceinline vec3 random_cos_direction()
+bool lambertian::scatter(const scatter_context& ctx, scatter_record& scatt) const
 {
-	const auto r1 = drand();
-	const auto r2 = drand();
-	const auto phi = 2.0 * M_PI * r1;
-	const auto sin_theta = sqrt(r2);
-	const auto cos_theta = sqrt(1 - r2);
-	
-	return vec3
-	{
-		cos(phi) * sin_theta,
-		sin(phi) * sin_theta,
-		cos_theta
-	};
-}
-
-bool lambertian::scatter(const ray& r, const hit_result& hit, scatter_record& scatt) const
-{
-	scatt.set_non_specular(cos_pdf(hit.norm));
-	return !vec3::is_back(r.dir(), hit.norm);
+	if (vec3::is_back(ctx.incoming.dir(), ctx.hit.norm)) return false;
+	return scatter_with_pdf(ctx, scatt, pdf::cosine{ctx.hit.norm});
 }
 
 vec3 lambertian::brdf_cos(const ray& r, const hit_result& hit, const ray& scatt) const
@@ -38,8 +21,10 @@ vec3 lambertian::brdf_cos(const ray& r, const hit_result& hit, const ray& scatt)
 	}
 }
 
-bool metal::scatter(const ray& r, const hit_result& hit, scatter_record& scatt) const
+bool metal::scatter(const scatter_context& ctx, scatter_record& scatt) const
 {
+	const auto& r = ctx.incoming;
+	const auto& hit = ctx.hit;
 	bool back = vec3::is_back(r.dir(), hit.norm);
 	vec3 norm = back ? -hit.norm : hit.norm;
 
@@ -50,12 +35,14 @@ bool metal::scatter(const ray& r, const hit_result& hit, scatter_record& scatt) 
 	auto cos = fmin(-vec3::dot(udir, norm), 1.0);
 	auto atten = metal::reflectance(cos, this->albedo->sample(hit.u, hit.v, hit.pos)); // use albedo as r0
 
-	scatt.set_specular(spec, atten);
+	scatt = {spec, atten};
 	return vec3::dot(spec.dir(), norm) > 0;
 }
 
-bool dielectric::scatter(const ray& r, const hit_result& hit, scatter_record& scatt) const
+bool dielectric::scatter(const scatter_context& ctx, scatter_record& scatt) const
 {
+	const auto& r = ctx.incoming;
+	const auto& hit = ctx.hit;
 	bool back = vec3::is_back(r.dir(), hit.norm);
 	vec3 norm = back ? -hit.norm : hit.norm;
 
@@ -86,14 +73,13 @@ bool dielectric::scatter(const ray& r, const hit_result& hit, scatter_record& sc
 		atten = dielectric::absorption(absorb, dist);
 	}
 
-	scatt.set_specular(spec, atten);
+	scatt = {spec, atten};
 	return true;
 }
 
-bool isotropic::scatter(const ray& r, const hit_result& hit, scatter_record& scatt) const
+bool isotropic::scatter(const scatter_context& ctx, scatter_record& scatt) const
 {
-	scatt.set_non_specular(uniform_pdf{});
-	return true;
+	return scatter_with_pdf(ctx, scatt, pdf::uniform{});
 }
 
 vec3 isotropic::brdf_cos(const ray& r, const hit_result& hit, const ray& scatt) const

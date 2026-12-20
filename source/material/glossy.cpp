@@ -1,11 +1,14 @@
 #include "glossy.h"
 
-bool glossy::scatter(const ray& r, const hit_result& hit, scatter_record& scatt) const
+bool glossy::scatter(const scatter_context& ctx, scatter_record& scatt) const
 {
-	double rough = this->roughness_metallic_refractive->sample(hit.u, hit.v, hit.pos).r;
-	double alpha = glossy::rough_to_alpha(rough);
-	scatt.set_non_specular(ggx_pdf(hit.norm, -r.dir(), alpha), 1.0 - 0.5 * alpha);
-	return !vec3::is_back(r.dir(), hit.norm);
+	const auto& hit = ctx.hit;
+	if (vec3::is_back(ctx.incoming.dir(), hit.norm)) return false;
+
+	const double rough = roughness_metallic_refractive->sample(hit.u, hit.v, hit.pos).r;
+	const double alpha = rough_to_alpha(rough);
+	const pdf::ggx surface{hit.norm, vec3::unit(-ctx.incoming.dir()), alpha * alpha};
+	return scatter_with_pdf(ctx, scatt, surface, 1.0 - 0.5 * alpha);
 }
 
 vec3 glossy::brdf_cos(const ray& r, const hit_result& hit, const ray& scatt) const
@@ -31,7 +34,7 @@ vec3 glossy::brdf_cos(const ray& r, const hit_result& hit, const ray& scatt) con
 		const vec3 color = this->albedo->sample(hit.u, hit.v, hit.pos);
 
 		const auto f = glossy::fresnel(view, half, refract, color, metal); // also ks
-		const auto d = glossy::distribution(half, hit.norm, aa);
+		const auto d = pdf::ggx_distribution(vec3::dot(half, hit.norm), aa);
 		const auto g = glossy::geometry(vn, in, aa);
 
 		// metallic surface doesn't diffuse light hence the (1.0 - metal)

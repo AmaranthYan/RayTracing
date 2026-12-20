@@ -148,7 +148,7 @@ class _debug_unlit : public material
 public:
 	_debug_unlit(const vec3& a) :albedo(a) {}
 
-	virtual bool scatter(const ray& r, const hit_result& hit, scatter_record& scatt) const override
+	virtual bool scatter(const scatter_context& ctx, scatter_record& scatt) const override
 	{
 		return false;
 	}

@@ -3,39 +3,19 @@
 #include "../hittable/hittable.h"
 #include "texture.h"
 #include "../math/pdf.h"
-#include <variant>
+#include <cmath>
+
+struct scatter_context
+{
+	const ray& incoming;
+	const hit_result& hit;
+	const hittable* targets = nullptr;
+};
 
 struct scatter_record
 {
-	void set_specular(const ray& scatt,const vec3& atten)
-	{
-		is_specular = true;
-		spec_scatt = scatt;
-		spec_atten = atten;
-	}
-
-	template<class T>
-	void set_non_specular(const T& sampler, double rate = 0.5)
-	{
-		is_specular = false;
-		distribution.emplace<T>(sampler);
-		sample_rate = rate;
-	}
-
-	const pdf& sample_pdf() const
-	{
-		return std::visit([](const pdf& sampler) -> const pdf& { return sampler; }, distribution);
-	}
-
-	double sample_rate; // Probability of sampling the material when light targets exist.
-	ray spec_scatt;
-	vec3 spec_atten;
-
-	bool is_specular;
-
-private:
-	// Own the active sampler inline. Copies of a record also own their sampler.
-	std::variant<uniform_pdf, cos_pdf, ggx_pdf> distribution;
+	ray scattered;
+	vec3 weight;
 };
 
 __forceinline vec3 refract(const vec3& uv, const vec3& n, double r)
@@ -51,9 +31,25 @@ class material
 public:
 	virtual ~material() = default;
 
-	virtual bool scatter(const ray& r, const hit_result& hit, scatter_record& scatt) const = 0;
+	virtual bool scatter(const scatter_context& ctx, scatter_record& scatt) const = 0;
 	virtual vec3 brdf_cos(const ray& r, const hit_result& hit, const ray& scatt) const { return vec3(0.0, 0.0, 0.0); };
 	virtual vec3 emit(const ray& r, const hit_result& hit) const { return vec3(0.0, 0.0, 0.0); };
+
+protected:
+	template<class Distribution>
+	bool scatter_with_pdf(const scatter_context& ctx, scatter_record& out,
+		const Distribution& surface, double rate = 0.5) const
+	{
+		const auto [direction, probability] = pdf::sample(
+			surface, rate, ctx.targets, ctx.hit.pos, ctx.incoming.tm());
+		if (!(probability > 0.0) || !std::isfinite(probability)) return false;
+
+		const ray scattered(ctx.hit.pos, direction, ctx.incoming.tm());
+		const auto attenuation = brdf_cos(ctx.incoming, ctx.hit, scattered);
+		if (!(attenuation.length_sqr() > 0.0)) return false;
+		out = {scattered, attenuation / probability};
+		return true;
+	}
 };
 
 class lambertian : public material
@@ -63,7 +59,7 @@ public:
 	lambertian(const std::shared_ptr<texture>& a) : albedo(a) {}
 	lambertian(const vec3& c) : lambertian(std::make_shared<solid_color>(c)) {}
 
-	virtual bool scatter(const ray& r, const hit_result& hit, scatter_record& scatt) const override;
+	virtual bool scatter(const scatter_context& ctx, scatter_record& scatt) const override;
 	virtual vec3 brdf_cos(const ray& r, const hit_result& hit, const ray& scatt) const override;
 
 private:
@@ -77,7 +73,7 @@ public:
 	metal(const std::shared_ptr<texture>& a, double f = 0.0) : albedo(a), fuzz(f < 1 ? f : 1) {}
 	metal(const vec3& c, double f = 0.0) : metal(std::make_shared<solid_color>(c), f) {}
 
-	virtual bool scatter(const ray& r, const hit_result& hit, scatter_record& scatt) const override;
+	virtual bool scatter(const scatter_context& ctx, scatter_record& scatt) const override;
 	static __forceinline vec3 reflectance(double cos, const vec3& r0);
 
 private:
@@ -98,7 +94,7 @@ public:
 	dielectric(double r, vec3 ab) : ir(r), absorb(ab) {}
 	dielectric(double r) : dielectric(r, vec3(0.0, 0.0, 0.0)) {}
 
-	virtual bool scatter(const ray& r, const hit_result& hit, scatter_record& scatt) const override;
+	virtual bool scatter(const scatter_context& ctx, scatter_record& scatt) const override;
 	static __forceinline double reflectance(double cos, double ratio);
 	static __forceinline vec3 absorption(const vec3& ab, double d);
 
@@ -128,7 +124,7 @@ public:
 	diffuse_light(const std::shared_ptr<texture>& l) : luminance(l) {}
 	diffuse_light(const vec3& c) : diffuse_light(std::make_shared<solid_color>(c)) {}
 
-	virtual bool scatter(const ray& r, const hit_result& hit, scatter_record& scatt) const override
+	virtual bool scatter(const scatter_context& ctx, scatter_record& scatt) const override
 	{
 		return false;
 	}
@@ -149,7 +145,7 @@ public:
 	isotropic(std::shared_ptr<texture> a) : albedo(a) {}
 	isotropic(const vec3& c) : isotropic(std::make_shared<solid_color>(c)) {}
 
-	virtual bool scatter(const ray& r, const hit_result& hit, scatter_record& scatt) const override;
+	virtual bool scatter(const scatter_context& ctx, scatter_record& scatt) const override;
 	virtual vec3 brdf_cos(const ray& r, const hit_result& hit, const ray& scatt) const override;
 
 private:

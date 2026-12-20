@@ -13,15 +13,6 @@ namespace renderer
 		const hittable* targets;
 		vec3 background;
 
-		direction_sample sample_direction(const scatter_record& record, const vec3& origin, double tm) const
-		{
-			const pdf& surface = record.sample_pdf();
-			if (!targets) return surface.sample(tm);
-
-			const hittable_pdf light(origin, *targets);
-			return mix_pdf(surface, light, record.sample_rate).sample(tm);
-		}
-
 		vec3 color(ray r, int depth) const;
 	};
 
@@ -38,21 +29,9 @@ namespace renderer
 			radiance += throughput * hit.mat->emit(r, hit);
 			if (bounce + 1 == depth) break;
 			scatter_record record{};
-			if (!hit.mat->scatter(r, hit, record)) break;
-			if (record.is_specular)
-			{
-				throughput *= record.spec_atten;
-				r = record.spec_scatt;
-				continue;
-			}
-
-			const auto [direction, probability] = sample_direction(record, hit.pos, r.tm());
-			if (!(probability > 0.0) || !std::isfinite(probability)) break;
-			const ray scattered(hit.pos, direction, r.tm());
-			const auto attenuation = hit.mat->brdf_cos(r, hit, scattered);
-			if (!(attenuation.length_sqr() > 0.0)) break;
-			throughput *= attenuation / probability;
-			r = scattered;
+			if (!hit.mat->scatter({r, hit, targets}, record)) break;
+			throughput *= record.weight;
+			r = record.scattered;
 		}
 		return radiance;
 	}

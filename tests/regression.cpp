@@ -106,40 +106,85 @@ namespace
 		// At shutter close the light and cosine sampler cover disjoint hemispheres.
 		const vec3 origin(4, 0, 0), normal(0, 0, 1);
 		const moving_sphere target({4, 0, 3}, {4, 0, -3}, 0, 1, 1, nullptr);
-		const hittable_pdf light(origin, target);
-		const cos_pdf surface(normal);
-		const mix_pdf mixture(surface, light, .25);
-		check(mix_pdf(surface, light, 0).sample(1).direction.z < 0 &&
-			mix_pdf(surface, light, 1).sample(1).direction.z >= 0, "Mixture endpoints and shutter time");
-		for (int i = 0; i < 1000; ++i)
+		const pdf::cosine surface{normal};
+		check(pdf::sample(surface, 0, &target, origin, 1).direction.z < 0 &&
+			pdf::sample(surface, 1, &target, origin, 1).direction.z >= 0, "Mixture endpoints and shutter time");
+		for (double tm : {0., 1.})
 		{
-			const auto [dir, density] = mixture.sample(1);
-			const auto expected = .25 * surface.value(dir, 1) + .75 * target.pdf(origin, dir, 1);
-			check(density > 0 && std::abs(density - expected) < 1e-10,
-				"Generated direction must use the full weighted density");
+			for (int i = 0; i < 500; ++i)
+			{
+				const auto [dir, density] = pdf::sample(surface, .25, &target, origin, tm);
+				const auto expected = .25 * pdf::value(surface, dir) + .75 * target.pdf(origin, dir, tm);
+				check(density > 0 && std::abs(density - expected) < 1e-10,
+					"Generated direction must use the full weighted density");
+			}
 		}
 	}
+
+	// This sampler is local to the test. No registration in the renderer is needed.
+	struct fixed_pdf { vec3 direction; double density; };
+
+	PDF_VALUE(fixed_pdf, p, dir) { return p.density; }
+	PDF_GENERATE(fixed_pdf, p) { return p.direction; }
+
+	struct test_diffuse : lambertian
+	{
+		test_diffuse() : lambertian(white) {}
+		double density = 0.5;
+
+		bool scatter(const scatter_context& ctx, scatter_record& out) const override
+		{
+			return scatter_with_pdf(ctx, out, fixed_pdf{ctx.hit.norm, density});
+		}
+	};
 
 	void material_sampling()
 	{
 		hit_result hit{};
+		hit.pos = {4, 0, 0};
 		hit.norm = {0, 0, 1};
-		const ray incident({0, 0, 1}, -hit.norm, .5);
+		const ray incident(hit.pos + hit.norm, -hit.norm, .5);
+		const moving_sphere light({0, 0, 3}, {8, 0, 3}, 0, 1, 1, nullptr);
 		scatter_record record{};
-		auto verify = [&](const material& surface, double rate, double density) {
-			check(surface.scatter(incident, hit, record) && !record.is_specular, "Expected material sampler");
-			check(std::abs(record.sample_rate - rate) < 1e-12, "Material sampling weight");
-			check(std::abs(record.sample_pdf().value(hit.norm, incident.tm()) - density) < 1e-10,
+		auto verify = [&](const material& surface, const auto& sampler, double rate, double density) {
+			check(std::abs(pdf::value(sampler, hit.norm) - density) < 1e-10,
 				"Material density at normal incidence");
+			const hittable* options[] = {nullptr, &light};
+			for (const hittable* targets : options)
+			{
+				bool accepted = false;
+				for (int i = 0; i < 32; ++i)
+				{
+					// GGX can reflect below the surface, terminating that path.
+					if (!surface.scatter({incident, hit, targets}, record)) continue;
+					accepted = true;
+					const auto& r = record.scattered;
+					check(near(r.ori(), hit.pos) && r.tm() == incident.tm(), "Scattered origin and time");
+					double p = pdf::value(sampler, r.dir());
+					if (targets) p = rate * p + (1 - rate) * targets->pdf(hit.pos, r.dir(), incident.tm());
+					check(near(record.weight, surface.brdf_cos(incident, hit, r) / p),
+						"Scatter weight must use the full sampling density");
+				}
+				check(accepted, "Expected a valid material sample");
+			}
 		};
 
 		// GGX with roughness zero has alpha = 1/4 and p(n) = 1 / (4 pi alpha^2).
-		verify(glossy(white, 0, .4, .5), .875, 4 / M_PI);
+		verify(glossy(white, 0, .4, .5), pdf::ggx{hit.norm, hit.norm, 1. / 16}, .875, 4 / M_PI);
+		verify(lambertian(white), pdf::cosine{hit.norm}, .5, 1 / M_PI);
+		verify(isotropic(white), pdf::uniform{}, .5, 1 / (4 * M_PI));
+
+		test_diffuse custom;
+		check(custom.scatter({incident, hit}, record) && near(record.scattered.dir(), hit.norm) &&
+			near(record.weight, white * (2 / M_PI)), "Material with a local PDF");
 		const auto copy = record;
-		verify(lambertian(white), .5, 1 / M_PI);
-		verify(isotropic(white), .5, 1 / (4 * M_PI));
-		check(std::abs(copy.sample_pdf().value(hit.norm, incident.tm()) - 4 / M_PI) < 1e-10,
-			"A copied scatter record must retain its own sampler");
+		for (double invalid : {0., -1., infinity})
+		{
+			custom.density = invalid;
+			check(!custom.scatter({incident, hit}, record), "Reject invalid densities");
+		}
+		check(isotropic(white).scatter({incident, hit}, record) && near(copy.weight, white * (2 / M_PI)),
+			"A copied scatter record must retain its sampled weight");
 	}
 
 	void glossy_material()
@@ -310,9 +355,9 @@ namespace
 			return {.125, 0, 0};
 		}
 
-		bool scatter(const ray& r, const hit_result& hit, scatter_record& record) const override
+		bool scatter(const scatter_context& ctx, scatter_record& record) const override
 		{
-			record.set_specular(ray(hit.pos, -r.dir(), r.tm()), {.5, 1, 1});
+			record = {ray(ctx.hit.pos, -ctx.incoming.dir(), ctx.incoming.tm()), {.5, 1, 1}};
 			return true;
 		}
 	};
