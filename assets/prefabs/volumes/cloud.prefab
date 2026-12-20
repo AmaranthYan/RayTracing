@@ -1,0 +1,34 @@
+# Perlin-Worley cloud and its sampling boundary
+Version 1
+
+Parameter "density"    : float 0.08
+Parameter "coverage"   : float 0.81
+Parameter "frequency"  : float 0.0078125
+Parameter "albedo"     : color [1 1 1]
+Parameter "bounds_min" : vec3  [0 260 0]
+Parameter "bounds_max" : vec3  [260 420 260]
+
+World {
+    Medium : cloud {
+        albedo  $albedo
+        density $density
+
+        Noise : perlin_worley {
+            frequency $frequency
+            coverage  $coverage
+            space     world
+        }
+
+        HeightFade {
+            min      280
+            max      400
+            distance 20
+        }
+
+        Boundary : box {
+            min $bounds_min
+            max $bounds_max
+            importance_sample true
+        }
+    }
+}

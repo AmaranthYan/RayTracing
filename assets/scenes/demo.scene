@@ -1,0 +1,48 @@
+# Crystal bunny in a Cornell box
+Version 1
+
+Render {
+    resolution [1200 1200]
+    samples    1024
+    max_depth  50
+    background [0 0 0]
+}
+
+Camera : perspective {
+    position       [278 278 -800]
+    look_at        [278 278 0]
+    up             [0 1 0]
+    vfov           40
+    aperture       0
+    focus_distance 10
+    shutter        [0 0]
+}
+
+Material "crystal" : dielectric {
+    ior        1.5
+    absorption [0.028 0.014 0.01]
+}
+
+World {
+    Instance "../prefabs/rooms/cornell_box.prefab"
+
+    Instance "../prefabs/volumes/cloud.prefab" {
+        Translate 225 0 225
+        Set "density"  0.08
+        Set "coverage" 0.81
+        Set "albedo"   [1 1 1]
+    }
+
+    Instance "../prefabs/objects/bunny.prefab" {
+        Translate 160 24 160
+        Scale 80
+        Rotate 162 0 1 0
+        Set "surface" "crystal"
+
+        # Sample a sphere tangent to the floor at y = 0.
+        SamplingProxy : sphere {
+            center bounds.center
+            radius bounds.center.y
+        }
+    }
+}

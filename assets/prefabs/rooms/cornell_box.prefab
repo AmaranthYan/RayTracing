@@ -1,0 +1,67 @@
+# Open Cornell box with a ceiling emitter
+Version 1
+
+Material "white" : lambertian { albedo [0.73 0.73 0.73] }
+Material "red"   : lambertian { albedo [0.65 0.05 0.05] }
+Material "green" : lambertian { albedo [0.12 0.45 0.15] }
+Material "light" : diffuse_light { emission [15 15 15] }
+
+Parameter "wall_x_min"    : material "red"
+Parameter "wall_x_max"    : material "green"
+Parameter "interior"      : material "white"
+Parameter "ceiling_light" : material "light"
+
+World {
+    # Ceiling light
+    Shape : rectangle {
+        x [213 343]
+        y 554
+        z [227 332]
+        normal [0 -1 0]
+        material $ceiling_light
+        importance_sample true
+    }
+
+    Shape : rectangle {
+        x 555
+        y [0 555]
+        z [0 555]
+        normal [-1 0 0]
+        material $wall_x_max
+    }
+
+    Shape : rectangle {
+        x 0
+        y [0 555]
+        z [0 555]
+        normal [1 0 0]
+        material $wall_x_min
+    }
+
+    # Floor
+    Shape : rectangle {
+        x [0 555]
+        y 0
+        z [0 555]
+        normal [0 1 0]
+        material $interior
+    }
+
+    # Ceiling
+    Shape : rectangle {
+        x [0 555]
+        y 555
+        z [0 555]
+        normal [0 -1 0]
+        material $interior
+    }
+
+    # Back wall
+    Shape : rectangle {
+        x [0 555]
+        y [0 555]
+        z 555
+        normal [0 0 -1]
+        material $interior
+    }
+}

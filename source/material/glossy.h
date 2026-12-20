@@ -1,8 +1,6 @@
 #pragma once
 
 #include "material.h"
-#include "../math/pdf.h"
-#include "../3d/onb.h"
 
 // Cook-Torrance BRDF model was from http://www.codinglabs.net/article_physically_based_rendering_cook_torrance.aspx
 // though I believe the article mistook roughness as alpha, and the last part about importance sampling is wrong,
@@ -58,14 +56,7 @@ __forceinline vec3 glossy::fresnel(const vec3& v, const vec3& h, double ri, cons
 
 __forceinline double glossy::distribution(const vec3& h, const vec3& n, double aa)
 {
-	// GGX Trowbridge-Reitz NDF
-	const auto hn = vec3::dot(h, n);
-	if (hn > 0.0)
-	{
-		const auto den = (aa - 1.0) * hn * hn + 1.0;
-		return aa / (M_PI * den * den);
-	}
-	return 0.0;
+	return ggx_pdf::normal_distribution(vec3::dot(h, n), aa);
 }
 
 __forceinline double glossy::geometry(double vn, double in, double aa)
@@ -76,36 +67,4 @@ __forceinline double glossy::geometry(double vn, double in, double aa)
 		return 2.0 * cosine / (cosine + sqrt(aa + (1.0 - aa) * cosine * cosine));
 	};
 	return vn > 0.0 && in > 0.0 ? g1(vn) * g1(in) : 0.0;
-}
-
-class ggx_pdf : public pdf
-{
-public:
-	ggx_pdf(const vec3& n, const vec3& v, double a) : ortho(n), view(vec3::unit(v)), alpha_sqr(a * a) {}
-
-	virtual double value(const vec3& dir, double tm) const override;
-	virtual vec3 generate(double tm) const override;
-	
-private:
-	static __forceinline vec3 random_half_vector(double aa);
-
-	onb ortho;
-	vec3 view;
-	double alpha_sqr;
-};
-
-__forceinline vec3 ggx_pdf::random_half_vector(double aa)
-{
-	const auto r1 = drand();
-	const auto r2 = drand();
-	const auto phi = 2.0 * M_PI * r1;
-	const auto cos_theta = sqrt((1.0 - r2) / (r2 * (aa - 1.0) + 1.0));
-	const auto sin_theta = sqrt(1.0 - cos_theta * cos_theta);
-
-	return vec3
-	{
-		cos(phi) * sin_theta,
-		sin(phi) * sin_theta,
-		cos_theta,
-	};
 }

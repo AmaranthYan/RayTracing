@@ -1,0 +1,43 @@
+# Ray Tracing: The Rest of Your Life
+Version 1
+
+Render {
+    resolution [600 600]
+    samples    1024
+    max_depth  50
+    background [0 0 0]
+}
+
+Camera : perspective {
+    position       [278 278 -800]
+    look_at        [278 278 0]
+    up             [0 1 0]
+    vfov           40
+    aperture       0
+    focus_distance 10
+    shutter        [0 0]
+}
+
+Material "white" : lambertian { albedo [0.73 0.73 0.73] }
+Material "glass" : dielectric { ior 1.5 }
+
+World {
+    Instance "../prefabs/rooms/cornell_box.prefab" {
+        Set "interior" "white"
+    }
+
+    Shape : box {
+        Translate 265 0 295
+        Rotate 15 0 1 0
+        min [0 0 0]
+        max [165 330 165]
+        material "white"
+    }
+
+    Shape : sphere {
+        center [190 90 190]
+        radius 90
+        material "glass"
+        importance_sample true
+    }
+}

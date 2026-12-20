@@ -182,6 +182,11 @@ __forceinline vec3 vec3::unit(const vec3& v)
 	return v / v.length();
 }
 
+__forceinline vec3 reflect(const vec3& v, const vec3& n)
+{
+	return v - 2 * vec3::dot(v, n) * n;
+}
+
 __forceinline double drand()
 {
 	thread_local auto thread_seed = std::hash<std::thread::id>()(std::this_thread::get_id());

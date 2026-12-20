@@ -1,6 +1,33 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <Filter Include="Scripts">
+      <UniqueIdentifier>{1D56D701-6D76-42DC-B2AF-3F845C18BF23}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scene">
+      <UniqueIdentifier>{8A9A85D4-45F8-4B9B-981C-CC1C3FF8D6EC}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Render">
+      <UniqueIdentifier>{613ECA8F-16FC-44D2-B989-81AD73AC7745}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scene\Handlers">
+      <UniqueIdentifier>{0FEA687F-B6A3-46F0-A8B3-9D568782C61C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Assets">
+      <UniqueIdentifier>{03867677-15AF-47FD-9332-DAA480A76EF0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Assets\Scenes">
+      <UniqueIdentifier>{AD890703-4F21-456A-B1CB-72E9EBDFB678}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Assets\Prefabs">
+      <UniqueIdentifier>{58AB0176-F0B2-4912-9963-8E570FF5BD20}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Assets\Models">
+      <UniqueIdentifier>{5F3F6167-7414-4ECE-8AAD-4E3F828674FB}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Assets\Textures">
+      <UniqueIdentifier>{11C55653-E3ED-4F99-98E6-A3AB0A6E9218}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Source Files">
       <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
       <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
@@ -113,5 +140,47 @@
     <ClCompile Include="source\material\glossy.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="source\scene\scene.h"><Filter>Scene</Filter></ClInclude>
+    <ClInclude Include="source\render\image.h"><Filter>Render</Filter></ClInclude>
+    <ClInclude Include="source\render\path_tracer.h"><Filter>Render</Filter></ClInclude>
+    <ClCompile Include="source\render\image.cpp"><Filter>Render</Filter></ClCompile>
+    <ClCompile Include="source\render\path_tracer.cpp"><Filter>Render</Filter></ClCompile>
+    <ClInclude Include="source\scene\format.h"><Filter>Scene</Filter></ClInclude>
+    <ClInclude Include="source\scene\registry.h"><Filter>Scene</Filter></ClInclude>
+    <ClInclude Include="source\scene\builder.h"><Filter>Scene</Filter></ClInclude>
+    <ClCompile Include="source\scene\registry.cpp"><Filter>Scene</Filter></ClCompile>
+    <ClCompile Include="source\scene\handlers\settings.cpp"><Filter>Scene\Handlers</Filter></ClCompile>
+    <ClCompile Include="source\scene\handlers\transforms.cpp"><Filter>Scene\Handlers</Filter></ClCompile>
+    <ClCompile Include="source\scene\handlers\surfaces.cpp"><Filter>Scene\Handlers</Filter></ClCompile>
+    <ClCompile Include="source\scene\handlers\geometry.cpp"><Filter>Scene\Handlers</Filter></ClCompile>
+    <ClCompile Include="source\scene\handlers\media.cpp"><Filter>Scene\Handlers</Filter></ClCompile>
+    <ClInclude Include="source\scene\resources.h"><Filter>Scene</Filter></ClInclude>
+    <ClInclude Include="source\scene\syntax.h"><Filter>Scene</Filter></ClInclude>
+    <ClCompile Include="source\scene\scene.cpp"><Filter>Scene</Filter></ClCompile>
+    <ClCompile Include="source\scene\resources.cpp"><Filter>Scene</Filter></ClCompile>
+    <ClCompile Include="source\scene\syntax.cpp"><Filter>Scene</Filter></ClCompile>
+    <None Include="source\scene\README.md"><Filter>Scene</Filter></None>
+    <None Include="scripts\render-book1.cmd"><Filter>Scripts</Filter></None>
+    <None Include="scripts\render-book2.cmd"><Filter>Scripts</Filter></None>
+    <None Include="scripts\render-book3.cmd"><Filter>Scripts</Filter></None>
+    <None Include="scripts\render-demo.cmd"><Filter>Scripts</Filter></None>
+    <None Include="scripts\render-glossy.cmd"><Filter>Scripts</Filter></None>
+    <None Include="scripts\render-sah_bvh.cmd"><Filter>Scripts</Filter></None>
+    <None Include="assets\scenes\book1.scene"><Filter>Assets\Scenes</Filter></None>
+    <None Include="assets\scenes\book2.scene"><Filter>Assets\Scenes</Filter></None>
+    <None Include="assets\scenes\book3.scene"><Filter>Assets\Scenes</Filter></None>
+    <None Include="assets\scenes\demo.scene"><Filter>Assets\Scenes</Filter></None>
+    <None Include="assets\scenes\glossy.scene"><Filter>Assets\Scenes</Filter></None>
+    <None Include="assets\scenes\sah_bvh.scene"><Filter>Assets\Scenes</Filter></None>
+    <None Include="assets\prefabs\objects\bunny.prefab"><Filter>Assets\Prefabs</Filter></None>
+    <None Include="assets\prefabs\objects\ground_blocks.prefab"><Filter>Assets\Prefabs</Filter></None>
+    <None Include="assets\prefabs\objects\sphere_cluster.prefab"><Filter>Assets\Prefabs</Filter></None>
+    <None Include="assets\prefabs\objects\sphere_field.prefab"><Filter>Assets\Prefabs</Filter></None>
+    <None Include="assets\prefabs\rooms\cornell_box.prefab"><Filter>Assets\Prefabs</Filter></None>
+    <None Include="assets\prefabs\volumes\cloud.prefab"><Filter>Assets\Prefabs</Filter></None>
+    <None Include="assets\models\bunny.obj"><Filter>Assets\Models</Filter></None>
+    <None Include="assets\textures\earthmap.jpg"><Filter>Assets\Textures</Filter></None>
   </ItemGroup>
 </Project>

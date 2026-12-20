@@ -1,6 +1,8 @@
 #include <atomic>
+#include <chrono>
 #include <cmath>
 #include <fstream>
+#include <future>
 #include <iostream>
 #include <stdexcept>
 #include "3d/bvh.h"
@@ -8,6 +10,9 @@
 #include "hittable/mesh.h"
 #include "material/glossy.h"
 #include "parallel/parallel_tracer.h"
+#include "render/path_tracer.h"
+
+void scene_tests();
 
 namespace
 {
@@ -52,6 +57,25 @@ namespace
 
 	void sampling()
 	{
+		// The scaled rectangle is closer than ray::epsilon in local coordinates only.
+		const vec3 point(0, 0, .01), down(0, 0, -1);
+		auto tiny = make_shared<xy_rect>(-1e-5, 1e-5, -1e-5, 1e-5, 0, true, nullptr);
+		scale light(tiny, {1000, 1000, 1000});
+		xy_rect direct(-.01, .01, -.01, .01, 0, true, nullptr);
+		check(std::abs(light.pdf(point, down, 0) - .25) < 1e-10, "Scaled light PDF at normal incidence");
+		check(light.pdf(point, -down, 0) == 0 && light.pdf(point, {1, 0, 0}, 0) == 0 &&
+			light.pdf({}, down, 0) == 0, "Backward, parallel and zero-distance light samples");
+		for (int i = 0; i < 1000; ++i)
+		{
+			const auto d = light.random(point, 0);
+			const double density = light.pdf(point, d, 0);
+			check(density > 0 && std::abs(density - direct.pdf(point, d, 0)) < 1e-10,
+				"Scaled and equivalent world-space lights must agree on sampled directions");
+		}
+		scale box(make_shared<aligned_box>(vec3(-1e-5, -1e-5, -1e-5), vec3(1e-5, 1e-5, 0), nullptr),
+			{1000, 1000, 1000});
+		check(box.pdf(point, down, 0) > 0, "Scaled box faces must remain sampleable");
+
 		sphere ball(vec3(), 1.);
 		for (double x : {0., .5, 1., 2.})
 		{
@@ -75,6 +99,47 @@ namespace
 			axial += std::abs(d.x) > 2 * std::abs(d.y);
 		}
 		check(std::abs(double(axial) / count - 2 * atan(.5) / M_PI) < .01, "Uniform lens azimuth");
+	}
+
+	void mixed_sampling()
+	{
+		// At shutter close the light and cosine sampler cover disjoint hemispheres.
+		const vec3 origin(4, 0, 0), normal(0, 0, 1);
+		const moving_sphere target({4, 0, 3}, {4, 0, -3}, 0, 1, 1, nullptr);
+		const hittable_pdf light(origin, target);
+		const cos_pdf surface(normal);
+		const mix_pdf mixture(surface, light, .25);
+		check(mix_pdf(surface, light, 0).sample(1).direction.z < 0 &&
+			mix_pdf(surface, light, 1).sample(1).direction.z >= 0, "Mixture endpoints and shutter time");
+		for (int i = 0; i < 1000; ++i)
+		{
+			const auto [dir, density] = mixture.sample(1);
+			const auto expected = .25 * surface.value(dir, 1) + .75 * target.pdf(origin, dir, 1);
+			check(density > 0 && std::abs(density - expected) < 1e-10,
+				"Generated direction must use the full weighted density");
+		}
+	}
+
+	void material_sampling()
+	{
+		hit_result hit{};
+		hit.norm = {0, 0, 1};
+		const ray incident({0, 0, 1}, -hit.norm, .5);
+		scatter_record record{};
+		auto verify = [&](const material& surface, double rate, double density) {
+			check(surface.scatter(incident, hit, record) && !record.is_specular, "Expected material sampler");
+			check(std::abs(record.sample_rate - rate) < 1e-12, "Material sampling weight");
+			check(std::abs(record.sample_pdf().value(hit.norm, incident.tm()) - density) < 1e-10,
+				"Material density at normal incidence");
+		};
+
+		// GGX with roughness zero has alpha = 1/4 and p(n) = 1 / (4 pi alpha^2).
+		verify(glossy(white, 0, .4, .5), .875, 4 / M_PI);
+		const auto copy = record;
+		verify(lambertian(white), .5, 1 / M_PI);
+		verify(isotropic(white), .5, 1 / (4 * M_PI));
+		check(std::abs(copy.sample_pdf().value(hit.norm, incident.tm()) - 4 / M_PI) < 1e-10,
+			"A copied scatter record must retain its own sampler");
 	}
 
 	void glossy_material()
@@ -181,30 +246,120 @@ namespace
 		}
 	}
 
-	std::atomic<unsigned> rays{0};
-
-	vec3 shade(const ray&, const std::shared_ptr<hittable>&, const std::shared_ptr<hittable>&, int)
-	{
-		++rays;
-		return white;
-	}
-
-	void capture(size_t pixel, vec3 value, void* data)
-	{
-		auto& writes = *static_cast<std::vector<unsigned>*>(data);
-		if (pixel >= writes.size() || !near(value, white)) writes[0] += 2;
-		else ++writes[pixel];
-	}
-
-	template<unsigned Samples>
-	void render(parallel_tracer<4, 8>& tracer, unsigned w, unsigned h)
+	void render(const parallel_tracer& tracer, unsigned w, unsigned h, unsigned samples)
 	{
 		std::vector<unsigned> writes(w * h);
-		rays = 0;
+		std::atomic<unsigned> rays{0};
 		const camera cam({0, 0, -5}, vec3(), {0, 1, 0}, 45, 1, 0, 5);
-		tracer.render<Samples, 5>(w, h, cam, nullptr, nullptr, 0, 0, &writes);
-		check(rays == Samples * w * h, "Each frame must use the requested sample budget");
+		tracer.render(w, h, cam, 0, 0, samples,
+			[&](const ray&) { ++rays; return white; },
+			[&](size_t pixel, vec3 value) {
+				check(pixel < writes.size() && near(value, white), "Invalid output pixel");
+				++writes[pixel];
+			});
+		check(rays == samples * w * h, "Each frame must use the requested sample budget");
 		for (auto count : writes) check(count == 1, "Exactly one valid output per pixel");
+	}
+
+	void worker_failure()
+	{
+		const camera cam({0, 0, -5}, vec3(), {0, 1, 0}, 45, 1, 0, 5);
+		std::atomic<unsigned> calls{0};
+		std::promise<void> second_started, first_exited;
+		auto ready = second_started.get_future();
+		auto cancelled = first_exited.get_future();
+		try
+		{
+			parallel_tracer(2).render(256, 128, cam, 0, 1, 64,
+				[&](const ray&) {
+					// Hold the second worker inside its first sample until failure is published.
+					const unsigned call = ++calls;
+					if (call == 1)
+					{
+						first_exited.set_value_at_thread_exit();
+						check(ready.wait_for(std::chrono::seconds(5)) == std::future_status::ready,
+							"Second worker did not start");
+						throw std::runtime_error("shader failed");
+					}
+					if (call == 2)
+					{
+						second_started.set_value();
+						check(cancelled.wait_for(std::chrono::seconds(5)) == std::future_status::ready,
+							"First worker did not exit");
+					}
+					return white;
+				},
+				[](size_t, vec3) {});
+		}
+		catch (const std::runtime_error& error)
+		{
+			check(std::string(error.what()) == "shader failed", "Worker exception");
+			check(calls == 2, "Failed worker must cancel outstanding sample batches immediately");
+			return;
+		}
+		throw std::runtime_error("Missing worker exception");
+	}
+
+	struct emitting_mirror : material
+	{
+		mutable int visits = 0;
+
+		vec3 emit(const ray&, const hit_result&) const override
+		{
+			++visits;
+			return {.125, 0, 0};
+		}
+
+		bool scatter(const ray& r, const hit_result& hit, scatter_record& record) const override
+		{
+			record.set_specular(ray(hit.pos, -r.dir(), r.tm()), {.5, 1, 1});
+			return true;
+		}
+	};
+
+	void rendered_image()
+	{
+		scenes::scene s{};
+		s.width = 3;
+		s.height = 1;
+		s.samples = 5;
+		s.max_depth = 1;
+		s.position = {0, 0, -5};
+		s.up = {0, 1, 0};
+		s.vfov = 45;
+		s.focus_distance = 5;
+		s.world = make_shared<hittable_list>();
+		auto verify = [&](vec3 background, unsigned workers, vec3 expected) {
+			s.background = background;
+			renderer::render(s, workers).save_png("background.png");
+			int w, h, channels;
+			auto pixels = std::unique_ptr<stbi_uc, decltype(&stbi_image_free)>(
+				stbi_load("background.png", &w, &h, &channels, STBI_rgb), stbi_image_free);
+			check(pixels && w == s.width && h == s.height && channels == 3, "PNG dimensions");
+			for (int i = 0; i < w * h * channels; ++i)
+				check(pixels.get()[i] == expected[i % 3], "Rendered RGB value");
+		};
+		verify({0, 0.25, 1}, 0, {0, 128, 255});
+		verify({4, -1, 0.0625}, 3, {255, 0, 64});
+
+		// A diffuse hit at the depth limit contributes no sky. One more bounce
+		// returns the sky multiplied by the albedo (cosine-weighted sampling).
+		s.world->add_hittable(make_shared<xy_rect>(-100, 100, -100, 100, 0, false,
+			make_shared<lambertian>(vec3(.2, .4, .8))));
+		verify(white, 1, {});
+		s.max_depth = 2;
+		verify(white, 1, {114, 161, 228});
+
+		// A camera inside this mirror cannot escape. Its red emission sums to
+		// .125 * (1 + .5 + .25 + ...) = .25, or 128 after gamma correction.
+		s.world->list.clear();
+		auto mirror = make_shared<emitting_mirror>();
+		s.world->add_hittable(make_shared<sphere>(s.position, 10, mirror));
+		s.width = s.samples = 1;
+		s.max_depth = 1000000;
+		verify(white, 1, {128, 0, 0});
+		check(mirror->visits == s.max_depth, "Deep paths must honor the requested bounce count");
+		std::filesystem::remove("background.png");
 	}
 }
 
@@ -212,15 +367,22 @@ int main() try
 {
 	geometry();
 	sampling();
+	mixed_sampling();
+	material_sampling();
 	glossy_material();
 	media();
 	assets();
+	scene_tests();
 
-	parallel_tracer<4, 8> tracer(shade, capture);
-	render<1>(tracer, 2, 2);
-	render<7>(tracer, 4, 2);
-	render<8>(tracer, 97, 41);
-	render<3>(tracer, 1, 1);
+	const parallel_tracer tracer(4, 8);
+	render(tracer, 2, 2, 1);
+	render(tracer, 4, 2, 7);
+	render(tracer, 97, 41, 8);
+	render(tracer, 1, 1, 3);
+	render(parallel_tracer(0, 2), 5, 3, 2);
+	render(parallel_tracer(7, 5), 23, 17, 11);
+	worker_failure();
+	rendered_image();
 	std::cout << "All regression checks passed.\n";
 	return 0;
 }

@@ -70,6 +70,11 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+  </ItemDefinitionGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <LinkIncremental>true</LinkIncremental>
   </PropertyGroup>
@@ -88,7 +93,6 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <LanguageStandard>Default</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -153,9 +157,17 @@
     <ClInclude Include="source\hittable\mesh.h" />
     <ClInclude Include="source\3d\onb.h" />
     <ClInclude Include="source\parallel\parallel_tracer.h" />
+    <ClInclude Include="source\render\image.h" />
+    <ClInclude Include="source\render\path_tracer.h" />
     <ClInclude Include="source\math\noise.h" />
     <ClInclude Include="source\math\pdf.h" />
     <ClInclude Include="source\ray.h" />
+    <ClInclude Include="source\scene\scene.h" />
+    <ClInclude Include="source\scene\format.h" />
+    <ClInclude Include="source\scene\registry.h" />
+    <ClInclude Include="source\scene\builder.h" />
+    <ClInclude Include="source\scene\resources.h" />
+    <ClInclude Include="source\scene\syntax.h" />
     <ClInclude Include="source\material\texture.h" />
     <ClInclude Include="source\math\vec3.h" />
   </ItemGroup>
@@ -163,11 +175,45 @@
     <ClCompile Include="source\3d\bvh.cpp" />
     <ClCompile Include="source\hittable\hittable.cpp" />
     <ClCompile Include="source\main.cpp" />
+    <ClCompile Include="source\render\image.cpp" />
+    <ClCompile Include="source\render\path_tracer.cpp" />
+    <ClCompile Include="source\scene\scene.cpp" />
+    <ClCompile Include="source\scene\registry.cpp" />
+    <ClCompile Include="source\scene\handlers\settings.cpp" />
+    <ClCompile Include="source\scene\handlers\transforms.cpp" />
+    <ClCompile Include="source\scene\handlers\surfaces.cpp" />
+    <ClCompile Include="source\scene\handlers\geometry.cpp" />
+    <ClCompile Include="source\scene\handlers\media.cpp" />
+    <ClCompile Include="source\scene\resources.cpp" />
+    <ClCompile Include="source\scene\syntax.cpp" />
     <ClCompile Include="source\material\glossy.cpp" />
     <ClCompile Include="source\material\material.cpp" />
     <ClCompile Include="source\hittable\medium.cpp" />
     <ClCompile Include="source\hittable\mesh.cpp" />
     <ClCompile Include="source\material\texture.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="source\scene\README.md" />
+    <None Include="scripts\render-book1.cmd" />
+    <None Include="scripts\render-book2.cmd" />
+    <None Include="scripts\render-book3.cmd" />
+    <None Include="scripts\render-demo.cmd" />
+    <None Include="scripts\render-glossy.cmd" />
+    <None Include="scripts\render-sah_bvh.cmd" />
+    <None Include="assets\scenes\book1.scene" />
+    <None Include="assets\scenes\book2.scene" />
+    <None Include="assets\scenes\book3.scene" />
+    <None Include="assets\scenes\demo.scene" />
+    <None Include="assets\scenes\glossy.scene" />
+    <None Include="assets\scenes\sah_bvh.scene" />
+    <None Include="assets\prefabs\objects\bunny.prefab" />
+    <None Include="assets\prefabs\objects\ground_blocks.prefab" />
+    <None Include="assets\prefabs\objects\sphere_cluster.prefab" />
+    <None Include="assets\prefabs\objects\sphere_field.prefab" />
+    <None Include="assets\prefabs\rooms\cornell_box.prefab" />
+    <None Include="assets\prefabs\volumes\cloud.prefab" />
+    <None Include="assets\models\bunny.obj" />
+    <None Include="assets\textures\earthmap.jpg" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

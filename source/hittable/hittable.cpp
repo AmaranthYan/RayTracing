@@ -296,6 +296,21 @@ bool scale::hit(const ray& r, double t_min, double t_max, hit_result& res) const
 	return false;
 }
 
+double scale::pdf(const vec3& p, const vec3& dir, double tm) const
+{
+	// Convert the local density per solid angle to the scaled direction distribution.
+	const vec3 local = dir * inv_ratio;
+	if (local.length_sqr() == 0.0) return 0.0;
+	const double stretch = dir.length() / local.length();
+	return entity->pdf(p * inv_ratio, local, tm) * stretch * stretch * stretch
+		/ std::abs(ratio.x * ratio.y * ratio.z);
+}
+
+vec3 scale::random(const vec3& p, double tm) const
+{
+	return ratio * entity->random(p * inv_ratio, tm);
+}
+
 bool scale::bounding_box(double tm0, double tm1, aabb& bbox) const
 {
 	if (this->entity->bounding_box(tm0, tm1, bbox))

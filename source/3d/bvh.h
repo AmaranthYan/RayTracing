@@ -8,6 +8,9 @@
 
 //#define DEBUG_BVH
 
+// After this many SAH levels, finish with balanced splits to bound recursion.
+#define BVH_MAX_SAH_DEPTH 64
+
 #ifdef DEBUG_BVH
 #define DEBUG_BVH_LEVEL 4
 #endif
@@ -99,7 +102,7 @@ public:
 	bvh() : child{}, box(), time0(), time1() {};
 	bvh(const std::vector<std::shared_ptr<hittable>>& list, double tm0, double tm1);
 	bvh(const std::vector<std::shared_ptr<hittable>>& list) : bvh(list, 0.0, 0.0) {};
-	bvh(decltype(bvh::_constructor_buffer)& _buffer, size_t start, size_t end); // should be private, leave public for std::make_shared
+	bvh(decltype(bvh::_constructor_buffer)& _buffer, size_t start, size_t end, unsigned depth); // public for std::make_shared
 
 	virtual bool hit(const ray& r, double t_min, double t_max, hit_result& res) const override;
 	virtual bool bounding_box(double tm0, double tm1, aabb& bbox) const override

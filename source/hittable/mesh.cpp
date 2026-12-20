@@ -106,20 +106,21 @@ bool mesh::load_from_obj(const char* obj_file)
 			if (record >> token) return fail("Only triangular OBJ faces are supported");
 
 			if (ni[0] >= 0 && ti[0] >= 0)
-				triangles.push_back(std::make_shared<triangle>(vertices, vi, normals, ni, uvs, ti, mat));
+				triangles.push_back(std::make_shared<triangle>(vertices, vi, normals, ni, uvs, ti, nullptr));
 			else if (ni[0] >= 0)
-				triangles.push_back(std::make_shared<triangle>(vertices, vi, normals, ni, mat));
+				triangles.push_back(std::make_shared<triangle>(vertices, vi, normals, ni, nullptr));
 			else if (ti[0] >= 0)
-				triangles.push_back(std::make_shared<triangle>(vertices, vi, uvs, ti, mat));
+				triangles.push_back(std::make_shared<triangle>(vertices, vi, uvs, ti, nullptr));
 			else
-				triangles.push_back(std::make_shared<triangle>(vertices, vi, mat));
+				triangles.push_back(std::make_shared<triangle>(vertices, vi, nullptr));
 		}
 	}
 
 	if (fs.bad()) return fail("Read error");
 	if (triangles.empty()) return fail("No triangles found");
 
-	auto tree = std::make_shared<bvh>(triangles);
+	// Static OBJ faces remain valid throughout any scene's shutter interval.
+	auto tree = std::make_shared<bvh>(triangles, std::numeric_limits<double>::lowest(), std::numeric_limits<double>::max());
 #ifdef DEBUG_BVH
 	bvh::_debug_tint(tree, DEBUG_BVH_LEVEL);
 #endif
@@ -129,7 +130,9 @@ bool mesh::load_from_obj(const char* obj_file)
 
 bool mesh::hit(const ray& r, double t_min, double t_max, hit_result& res) const
 {
-	return faces && faces->hit(r, t_min, t_max, res);
+	if (!faces || !faces->hit(r, t_min, t_max, res)) return false;
+	if (!res.mat) res.mat = mat; // Preserve any DEBUG_BVH tint.
+	return true;
 }
 
 bool mesh::bounding_box(double tm0, double tm1, aabb& bbox) const

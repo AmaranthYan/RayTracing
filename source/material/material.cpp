@@ -19,7 +19,7 @@ __forceinline vec3 random_cos_direction()
 
 bool lambertian::scatter(const ray& r, const hit_result& hit, scatter_record& scatt) const
 {
-	scatt.set_non_specular(std::make_shared<cos_pdf>(hit.norm));
+	scatt.set_non_specular(cos_pdf(hit.norm));
 	return !vec3::is_back(r.dir(), hit.norm);
 }
 
@@ -92,7 +92,7 @@ bool dielectric::scatter(const ray& r, const hit_result& hit, scatter_record& sc
 
 bool isotropic::scatter(const ray& r, const hit_result& hit, scatter_record& scatt) const
 {
-	scatt.set_non_specular(std::make_shared<uniform_pdf>());
+	scatt.set_non_specular(uniform_pdf{});
 	return true;
 }
 

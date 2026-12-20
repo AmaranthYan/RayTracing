@@ -1,0 +1,29 @@
+# Define DEBUG_BVH in source/3d/bvh.h to visualize the bunny's BVH.
+Version 1
+
+Render {
+    resolution [1200 1200]
+    samples    1024
+    max_depth  50
+    background [0 0 0]
+}
+
+Camera : perspective {
+    position       [278 278 -800]
+    look_at        [278 278 0]
+    up             [0 1 0]
+    vfov           40
+    aperture       0
+    focus_distance 10
+    shutter        [0 0]
+}
+
+World {
+    Instance "../prefabs/rooms/cornell_box.prefab"
+
+    Instance "../prefabs/objects/bunny.prefab" {
+        Translate 225 36 275
+        Scale 120
+        Rotate 180 0 1 0
+    }
+}

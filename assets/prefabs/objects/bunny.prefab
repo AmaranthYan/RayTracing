@@ -1,0 +1,15 @@
+# Bunny mesh with an overridable surface
+Version 1
+
+Material "porcelain" : lambertian {
+    albedo [0.73 0.73 0.73]
+}
+
+Parameter "surface" : material "porcelain"
+
+World {
+    Shape : mesh {
+        file     "../../models/bunny.obj"
+        material $surface
+    }
+}

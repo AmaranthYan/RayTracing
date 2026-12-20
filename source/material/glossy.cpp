@@ -4,7 +4,7 @@ bool glossy::scatter(const ray& r, const hit_result& hit, scatter_record& scatt)
 {
 	double rough = this->roughness_metallic_refractive->sample(hit.u, hit.v, hit.pos).r;
 	double alpha = glossy::rough_to_alpha(rough);
-	scatt.set_non_specular(std::make_shared<ggx_pdf>(hit.norm, -r.dir(), alpha), 1.0 - 0.5 * alpha);
+	scatt.set_non_specular(ggx_pdf(hit.norm, -r.dir(), alpha), 1.0 - 0.5 * alpha);
 	return !vec3::is_back(r.dir(), hit.norm);
 }
 
@@ -42,21 +42,4 @@ vec3 glossy::brdf_cos(const ray& r, const hit_result& hit, const ray& scatt) con
 		return diffuse + specular;
 	}
 	return vec3(0.0, 0.0, 0.0);
-}
-
-double ggx_pdf::value(const vec3& dir, double tm) const
-{
-	const vec3 half = vec3::unit(this->view + vec3::unit(dir));
-	// pdf(h) should use NDF * dot(h, n) as the integral over the hemisphere = 1 by NDF definition
-	const vec3 norm = this->ortho.w;
-	const double pdf_h = glossy::distribution(half, norm, this->alpha_sqr) * vec3::dot(half, norm);
-	// convert to pdf of incident direction, pdf(i) = pdf(h) / (4.0 * dot(v, h))
-	const double pdf_i = pdf_h / (4.0 * vec3::dot(this->view, half));
-	return std::max(0.0, pdf_i);
-}
-
-vec3 ggx_pdf::generate(double tm) const
-{
-	const vec3 half = ggx_pdf::random_half_vector(this->alpha_sqr); // generate the half vector h
-	return reflect(-this->view, this->ortho.local(half)); // reflect view using world h as normal
 }

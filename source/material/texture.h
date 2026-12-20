@@ -107,6 +107,7 @@ class image_texture : public texture
 public:
 	image_texture() = default;
 	image_texture(const char* file);
+	bool loaded() const { return static_cast<bool>(data); }
 
 	virtual vec3 sample(double u, double v, const vec3& pos) const override;
 
